@@ -26,36 +26,27 @@ try {
 
     $cancelled = !empty($input['cancelled']);
     $contacts = $input['contacts'] ?? [];
-    if (!is_array($contacts)) $contacts = [];
+    if (!is_array($contacts)) {
+        $contacts = [];
+    }
 
     // Retrieve session data if available
     $session = null;
-    $stmt = $db->prepare("SELECT * FROM `sos_sessions` WHERE `session_id` = ? LIMIT 1");
-    if ($stmt) {
-        $stmt->bind_param('s', $sessionId);
-        $stmt->execute();
-        $res = $stmt->get_result();
-        if ($res && $res->num_rows > 0) {
-            $session = $res->fetch_assoc();
-        }
-        $stmt->close();
-    }
+    $stmt = $db->prepare("SELECT * FROM sos_sessions WHERE session_id = :session_id LIMIT 1");
+    $stmt->execute(['session_id' => $sessionId]);
+    $session = $stmt->fetch(PDO::FETCH_ASSOC);
 
     $lat = $session['latitude'] ?? ($input['lat'] ?? null);
     $lon = $session['longitude'] ?? ($input['lon'] ?? null);
 
     // If still null, fetch the latest coordinate from sos_location_logs
     if ($lat === null || $lon === null) {
-        $locStmt = $db->prepare("SELECT latitude, longitude FROM `sos_location_logs` WHERE `session_id` = ? ORDER BY id DESC LIMIT 1");
-        if ($locStmt) {
-            $locStmt->bind_param('s', $sessionId);
-            $locStmt->execute();
-            $locRes = $locStmt->get_result();
-            if ($locRes && $row = $locRes->fetch_assoc()) {
-                $lat = (float)$row['latitude'];
-                $lon = (float)$row['longitude'];
-            }
-            $locStmt->close();
+        $locStmt = $db->prepare("SELECT latitude, longitude FROM sos_location_logs WHERE session_id = :session_id ORDER BY id DESC LIMIT 1");
+        $locStmt->execute(['session_id' => $sessionId]);
+        $row = $locStmt->fetch(PDO::FETCH_ASSOC);
+        if ($row) {
+            $lat = (float)$row['latitude'];
+            $lon = (float)$row['longitude'];
         }
     }
 
@@ -64,12 +55,21 @@ try {
     $contactsJson = json_encode($contacts);
 
     // Update session record
-    $updateStmt = $db->prepare("UPDATE `sos_sessions` SET `status` = ?, `cancelled` = ?, `contacts_json` = ?, `updated_at` = CURRENT_TIMESTAMP WHERE `session_id` = ?");
-    if ($updateStmt) {
-        $updateStmt->bind_param('siss', $status, $cancelledInt, $contactsJson, $sessionId);
-        $updateStmt->execute();
-        $updateStmt->close();
-    }
+    $updateStmt = $db->prepare("
+        UPDATE sos_sessions
+        SET
+            status = :status,
+            cancelled = :cancelled,
+            contacts_json = :contacts_json,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE session_id = :session_id
+    ");
+    $updateStmt->execute([
+        'status'        => $status,
+        'cancelled'     => $cancelledInt,
+        'contacts_json' => $contactsJson,
+        'session_id'    => $sessionId
+    ]);
 
     // Build contactsAttempted response
     $contactsAttempted = [];
@@ -79,7 +79,7 @@ try {
         $phone = is_array($c) ? ($c['phone'] ?? '') : (string)$c;
         if (empty($phone)) continue;
 
-        // Clean phone number for WhatsApp link (digits only, retain country code if present)
+        // Clean phone number for WhatsApp link
         $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
 
         if ($cancelled) {
@@ -95,29 +95,30 @@ try {
         $waLink = "https://wa.me/{$cleanPhone}?text=" . urlencode($msg);
 
         $contactsAttempted[] = [
-            'phone' => $phone,
-            'cleanPhone' => $cleanPhone,
+            'phone'          => $phone,
+            'cleanPhone'     => $cleanPhone,
             'locationResult' => ($lat !== null && $lon !== null) ? true : false,
-            'textResult' => 'sent',
-            'callResult' => 'available',
-            'waLink' => $waLink,
-            'message' => $msg
+            'textResult'     => 'sent',
+            'callResult'     => 'available',
+            'waLink'         => $waLink,
+            'message'        => $msg
         ];
     }
 
     respondJson([
-        'sessionId' => $sessionId,
-        'status' => $status,
-        'cancelled' => $cancelled,
-        'location' => [
-            'lat' => $lat,
-            'lon' => $lon,
+        'sessionId'         => $sessionId,
+        'status'            => $status,
+        'cancelled'         => $cancelled,
+        'location'          => [
+            'lat'     => $lat,
+            'lon'     => $lon,
             'mapsUrl' => $mapsUrl
         ],
         'contactsAttempted' => $contactsAttempted
     ]);
 
 } catch (Throwable $e) {
-    respondJson(['error' => $e->getMessage()], 500);
+    error_log("SOS Complete Error: " . $e->getMessage());
+    respondJson(['error' => 'Failed to complete SOS session.'], 500);
 }
 ?>

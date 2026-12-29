@@ -3,38 +3,22 @@ header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/db.php';
 
-/*
- * This file uses the existing db.php from your HEALTHCARE project.
- * It accepts JSON from index.html and stores the citizen in MySQL.
- */
-
-function getDbConnection() {
-    global $conn, $con, $mysqli, $db;
-
-    if (isset($conn) && $conn instanceof mysqli) return $conn;
-    if (isset($con) && $con instanceof mysqli) return $con;
-    if (isset($mysqli) && $mysqli instanceof mysqli) return $mysqli;
-    if (isset($db) && $db instanceof mysqli) return $db;
-
-    throw new Exception('No mysqli connection found in db.php. Your db.php should create $conn = new mysqli(...).');
-}
-
 function respond($success, $message, $user = null, $status = 200) {
     http_response_code($status);
     echo json_encode([
         'success' => $success,
         'message' => $message,
-        'user' => $user
+        'user'    => $user
     ]);
     exit;
 }
 
 try {
-    $db = getDbConnection();
-    $input = json_decode(file_get_contents('php://input'), true);
+    $rawInput = file_get_contents('php://input');
+    $input = json_decode($rawInput, true);
 
     if (!is_array($input)) {
-        respond(false, 'Invalid request data.', null, 400);
+        $input = $_POST;
     }
 
     $name = trim($input['name'] ?? '');
@@ -86,17 +70,12 @@ try {
         respond(false, 'Invalid blood group.', null, 422);
     }
 
-    // Check duplicate email or phone.
-    $check = $db->prepare('SELECT id FROM citizens WHERE email = ? OR phone = ? LIMIT 1');
-    if (!$check) throw new Exception($db->error);
-    $check->bind_param('ss', $email, $phone);
-    $check->execute();
-    $result = $check->get_result();
-
-    if ($result->num_rows > 0) {
+    // Check duplicate email or phone
+    $check = $pdo->prepare('SELECT id FROM citizens WHERE email = :email OR phone = :phone LIMIT 1');
+    $check->execute(['email' => $email, 'phone' => $phone]);
+    if ($check->fetch()) {
         respond(false, 'This email or mobile number is already registered. Please login instead.', null, 409);
     }
-    $check->close();
 
     $citizenId = 'CIT-' . strtoupper(bin2hex(random_bytes(4))) . '-IN';
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
@@ -106,73 +85,71 @@ try {
          national_id_reference, blood_group, weight_kg, sos_contact, known_conditions,
          country, state, district, mandal, village, pincode,
          is_donor, donor_availability, donor_last_date, donor_consent)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULLIF(?, \'\'), ?)';
+        VALUES
+        (:citizen_id, :name, :email, :phone, :password_hash, :dob, :gender,
+         :national_id, :blood, :weight, :sos_contact, :conditions,
+         :country, :state, :district, :mandal, :village, :pincode,
+         :is_donor, :donor_availability, NULLIF(:donor_last_date, \'\')::date, :donor_consent)';
 
-    $stmt = $db->prepare($sql);
-    if (!$stmt) throw new Exception($db->error);
-
-    $stmt->bind_param(
-        'sssssssssdssssssssissi',
-        $citizenId,
-        $name,
-        $email,
-        $phone,
-        $passwordHash,
-        $dob,
-        $gender,
-        $nationalId,
-        $blood,
-        $weight,
-        $sosContact,
-        $conditions,
-        $country,
-        $state,
-        $district,
-        $mandal,
-        $village,
-        $pincode,
-        $isDonor,
-        $donorAvailability,
-        $donorLastDate,
-        $donorConsent
-    );
-
-    if (!$stmt->execute()) {
-        if ($stmt->errno == 1062) {
-            respond(false, 'Email, mobile number, or citizen ID already exists.', null, 409);
-        }
-        throw new Exception($stmt->error);
-    }
-
-    $stmt->close();
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        'citizen_id'         => $citizenId,
+        'name'               => $name,
+        'email'              => $email,
+        'phone'              => $phone,
+        'password_hash'      => $passwordHash,
+        'dob'                => $dob,
+        'gender'             => $gender,
+        'national_id'        => $nationalId,
+        'blood'              => $blood,
+        'weight'             => $weight,
+        'sos_contact'        => $sosContact,
+        'conditions'         => $conditions,
+        'country'            => $country,
+        'state'              => $state,
+        'district'           => $district,
+        'mandal'             => $mandal,
+        'village'            => $village,
+        'pincode'            => $pincode,
+        'is_donor'           => $isDonor,
+        'donor_availability' => $donorAvailability,
+        'donor_last_date'    => ($donorLastDate !== '' ? $donorLastDate : null),
+        'donor_consent'      => $donorConsent
+    ]);
 
     $user = [
-        'id' => $citizenId,
-        'name' => $name,
-        'email' => $email,
-        'phone' => '+91 ' . substr($phone, 0, 5) . ' ' . substr($phone, 5),
-        'rawPhone' => $phone,
-        'dob' => $dob,
-        'gender' => $gender,
-        'bloodGroup' => $blood,
-        'weight' => (string)$weight,
-        'conditions' => $conditions,
-        'sosContact' => $sosContact,
-        'country' => $country,
-        'state' => $state,
-        'district' => $district,
-        'mandal' => $mandal,
-        'village' => $village,
-        'pincode' => $pincode,
-        'isDonor' => (bool)$isDonor,
+        'id'                => $citizenId,
+        'name'              => $name,
+        'email'             => $email,
+        'phone'             => '+91 ' . substr($phone, 0, 5) . ' ' . substr($phone, 5),
+        'rawPhone'          => $phone,
+        'dob'               => $dob,
+        'gender'            => $gender,
+        'bloodGroup'        => $blood,
+        'weight'            => (string)$weight,
+        'conditions'        => $conditions,
+        'sosContact'        => $sosContact,
+        'country'           => $country,
+        'state'             => $state,
+        'district'          => $district,
+        'mandal'            => $mandal,
+        'village'           => $village,
+        'pincode'           => $pincode,
+        'isDonor'           => (bool)$isDonor,
         'donorAvailability' => $donorAvailability,
         'donorLastDonation' => $donorLastDate,
-        'medicalRecords' => []
+        'medicalRecords'    => []
     ];
 
     respond(true, 'Registration saved successfully.', $user, 201);
 
+} catch (PDOException $e) {
+    if ($e->getCode() === '23505') {
+        respond(false, 'Email, mobile number, or citizen ID already exists.', null, 409);
+    }
+    error_log("Citizen Registration DB Error: " . $e->getMessage());
+    respond(false, 'Server error: An unexpected database error occurred.', null, 500);
 } catch (Throwable $e) {
+    error_log("Citizen Registration Error: " . $e->getMessage());
     respond(false, 'Server error: ' . $e->getMessage(), null, 500);
 }
-?>

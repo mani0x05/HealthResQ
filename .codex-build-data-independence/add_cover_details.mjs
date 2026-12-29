@@ -1,0 +1,22 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { FileBlob, PresentationFile } from "@oai/artifact-tool";
+
+const workspace="C:/xampp/htdocs/HEALTHCARE";
+const skill="C:/Users/oppo/.codex/plugins/cache/openai-primary-runtime/presentations/26.1025.11240/skills/presentations";
+const python="C:/Users/oppo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe";
+const source=path.join(workspace,"deliverables","data_independence_with_code.pptx");
+const output=path.join(workspace,"deliverables","data_independence_with_code_with_details.pptx");
+const candidate=path.join(workspace,".codex-build-data-independence","details-candidate.pptx");
+const deck=await PresentationFile.importPptx(await FileBlob.load(source));
+const slide=deck.slides.items[0];
+const details=slide.shapes.add({geometry:"textbox",position:{left:76,top:448,width:580,height:88},fill:"none",line:{style:"solid",fill:"none",width:0}});
+details.text="Name: B. Suraj\nRoll No: 25H51A6771\nSection: CSD-B";
+details.text.style={fontFamily:"Aptos",fontSize:17,color:"#1A365D",bold:true};
+const check=await deck.inspect({select:"$.slides[0].elements[?(@.text == 'Name: B. Suraj\\nRoll No: 25H51A6771\\nSection: CSD-B')]",include:["id","text","position","style"]});
+if(check.recordCount!==1)throw new Error("Cover details could not be verified.");
+const {finalizePresentation}=await import(pathToFileURL(path.join(skill,"container_tools","artifact_tool_utils.mjs")).href);
+await fs.mkdir(path.join(workspace,".codex-finalizer"),{recursive:true});
+await (await PresentationFile.exportPptx(deck)).save(candidate);
+await finalizePresentation({explicitTotalSlideCount:10,requiredNativeTableOwnerSlides:[],workspaceDir:workspace,candidatePath:candidate,finalPath:output,pythonExecutable:python,integrityValidatorPath:path.join(skill,"container_tools","inspect_presentation_package_integrity.py"),layoutValidatorPath:path.join(skill,"container_tools","inspect_presentation_layout_geometry.py"),layoutArgs:["--expected-slide-size-emu","12192000,6858000","--validate-bullet-geometry","--validate-heading-fit"],fontPolicy:{basis:"design",families:["Aptos","Cascadia Mono"]},verifyArtifactToolImport:true,receiptPath:path.join(workspace,".codex-finalizer","data-independence-with-details.validation.json")});

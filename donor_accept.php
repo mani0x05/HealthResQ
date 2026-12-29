@@ -1,7 +1,6 @@
 <?php
 
-include "db.php";
-
+require_once __DIR__ . "/db.php";
 
 /*
 ====================================================
@@ -9,17 +8,11 @@ GET DONOR ID
 ====================================================
 */
 
-$donor_id = isset($_GET['donor_id'])
-    ? (int)$_GET['donor_id']
-    : 0;
-
+$donor_id = isset($_GET['donor_id']) ? (int)$_GET['donor_id'] : 0;
 
 if ($donor_id <= 0) {
-
     die("Invalid donor.");
-
 }
-
 
 /*
 ====================================================
@@ -27,131 +20,45 @@ CHECK DONOR
 ====================================================
 */
 
-$sql = "
-    SELECT
-        id,
-        name,
-        available,
-        next_available_at
-    FROM donors
-    WHERE id = ?
-";
+try {
+    $stmt = $pdo->prepare("SELECT id, name, available, next_available_at FROM donors WHERE id = :id");
+    $stmt->execute(['id' => $donor_id]);
+    $donor = $stmt->fetch(PDO::FETCH_ASSOC);
 
+    if (!$donor) {
+        die("Donor not found.");
+    }
 
-$stmt = $conn->prepare($sql);
+    /*
+    ====================================================
+    START 3-MONTH COOLDOWN (PostgreSQL PDO)
+    ====================================================
+    */
 
-$stmt->bind_param(
-    "i",
-    $donor_id
-);
+    $sql = "
+        UPDATE donors
+        SET
+            accepted_at = NOW(),
+            next_available_at = NOW() + INTERVAL '3 months',
+            available = 0
+        WHERE id = :id
+        RETURNING next_available_at
+    ";
 
-$stmt->execute();
+    $upStmt = $pdo->prepare($sql);
+    $upStmt->execute(['id' => $donor_id]);
+    $next_available = $upStmt->fetchColumn();
 
-$result = $stmt->get_result();
+    if (!$next_available) {
+        $next_available = date('Y-m-d H:i:s', strtotime('+3 months'));
+    }
 
-$donor = $result->fetch_assoc();
-
-$stmt->close();
-
-
-if (!$donor) {
-
-    die("Donor not found.");
-
+} catch (PDOException $e) {
+    error_log("Donor Accept Error: " . $e->getMessage());
+    die("Unable to update donor status. Please try again later.");
 }
-
-
-/*
-====================================================
-START 3-MONTH COOLDOWN
-====================================================
-
-The date starts NOW.
-
-accepted_at:
-    current date/time
-
-next_available_at:
-    current date/time + 3 months
-
-available:
-    0
-
-====================================================
-*/
-
-$sql = "
-    UPDATE donors
-
-    SET
-        accepted_at = NOW(),
-
-        next_available_at =
-            DATE_ADD(NOW(), INTERVAL 3 MONTH),
-
-        available = 0
-
-    WHERE id = ?
-";
-
-
-$stmt = $conn->prepare($sql);
-
-$stmt->bind_param(
-    "i",
-    $donor_id
-);
-
-
-if (!$stmt->execute()) {
-
-    die(
-        "Unable to update donor: " .
-        htmlspecialchars($stmt->error)
-    );
-
-}
-
-
-$stmt->close();
-
-
-/*
-====================================================
-GET NEW NEXT AVAILABLE DATE
-====================================================
-*/
-
-$sql = "
-    SELECT
-        next_available_at
-    FROM donors
-    WHERE id = ?
-";
-
-
-$stmt = $conn->prepare($sql);
-
-$stmt->bind_param(
-    "i",
-    $donor_id
-);
-
-$stmt->execute();
-
-$result = $stmt->get_result();
-
-$data = $result->fetch_assoc();
-
-$stmt->close();
-
-
-$next_available =
-    $data['next_available_at'];
-
 
 ?>
-
 
 <!DOCTYPE html>
 

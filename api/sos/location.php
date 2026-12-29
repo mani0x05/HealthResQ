@@ -33,30 +33,46 @@ try {
     }
 
     // Insert breadcrumb log
-    $locStmt = $db->prepare("INSERT INTO `sos_location_logs` (`session_id`, `latitude`, `longitude`, `update_number`) VALUES (?, ?, ?, ?)");
-    if ($locStmt) {
-        $locStmt->bind_param('sddi', $sessionId, $lat, $lon, $updateNumber);
-        $locStmt->execute();
-        $locStmt->close();
-    }
+    $locSql = "
+        INSERT INTO sos_location_logs
+            (session_id, latitude, longitude, update_number)
+        VALUES
+            (:session_id, :latitude, :longitude, :update_number)
+    ";
+    $locStmt = $db->prepare($locSql);
+    $locStmt->execute([
+        'session_id'    => $sessionId,
+        'latitude'      => $lat,
+        'longitude'     => $lon,
+        'update_number' => $updateNumber
+    ]);
 
     // Update active session latest coordinates
-    $upStmt = $db->prepare("UPDATE `sos_sessions` SET `latitude` = ?, `longitude` = ?, `updated_at` = CURRENT_TIMESTAMP WHERE `session_id` = ?");
-    if ($upStmt) {
-        $upStmt->bind_param('dds', $lat, $lon, $sessionId);
-        $upStmt->execute();
-        $upStmt->close();
-    }
+    $upSql = "
+        UPDATE sos_sessions
+        SET
+            latitude = :latitude,
+            longitude = :longitude,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE session_id = :session_id
+    ";
+    $upStmt = $db->prepare($upSql);
+    $upStmt->execute([
+        'latitude'   => $lat,
+        'longitude'  => $lon,
+        'session_id' => $sessionId
+    ]);
 
     respondJson([
-        'success' => true,
-        'sessionId' => $sessionId,
+        'success'      => true,
+        'sessionId'    => $sessionId,
         'updateNumber' => $updateNumber,
-        'lat' => $lat,
-        'lon' => $lon
+        'lat'          => $lat,
+        'lon'          => $lon
     ]);
 
 } catch (Throwable $e) {
-    respondJson(['error' => $e->getMessage()], 500);
+    error_log("SOS Location Error: " . $e->getMessage());
+    respondJson(['error' => 'Failed to update SOS location.'], 500);
 }
 ?>

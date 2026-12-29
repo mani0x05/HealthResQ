@@ -1,265 +1,259 @@
-// C:\xampp\htdocs\HEALTHCARE\pharmacy\modules\medicines.js
-// Medicine Catalog Search, Live Inventory Matching, and Proximity Sorter
+// pharmacy/modules/medicines.js
+// Loads medicines_1000.json into the existing Pharmacy & Drugs tab with Fuzzy Matching
 
 class MedicinesModule {
   constructor() {
-    this.catalog = [
-      { id: 'm1', name: 'Dolo 650', generic: 'Paracetamol 650mg', category: 'Analgesic / Antipyretic', price: 32, mfr: 'Micro Labs', uses: 'Fever, Body Ache, Headache' },
-      { id: 'm2', name: 'Pan 40', generic: 'Pantoprazole Gastro-Resistant 40mg', category: 'Proton Pump Inhibitor (PPI)', price: 145, mfr: 'Alkem Laboratories', uses: 'Acidity, Heartburn, Peptic Ulcers' },
-      { id: 'm3', name: 'Azithral 500', generic: 'Azithromycin 500mg', category: 'Macrolide Antibiotic', price: 120, mfr: 'Alembic Pharma', uses: 'Throat, Chest & Sinus Infections' },
-      { id: 'm4', name: 'Augmentin 625 Duo', generic: 'Amoxicillin + Potassium Clavulanate', category: 'Broad Spectrum Antibiotic', price: 185, mfr: 'GSK India', uses: 'Severe Bacterial Infections' },
-      { id: 'm5', name: 'Okacet / Cetirizine 10mg', generic: 'Cetirizine Hydrochloride 10mg', category: 'Antihistamine / Anti-Allergy', price: 25, mfr: 'Cipla', uses: 'Runny Nose, Sneezing, Hives' },
-      { id: 'm6', name: 'Glycomet 500', generic: 'Metformin Hydrochloride 500mg', category: 'Antidiabetic Biguanide', price: 42, mfr: 'USV Limited', uses: 'Blood Sugar Control in Type 2 Diabetes' },
-      { id: 'm7', name: 'Telma 40', generic: 'Telmisartan 40mg', category: 'Antihypertensive ARB', price: 92, mfr: 'Glenmark Pharma', uses: 'High Blood Pressure & Cardiac Risk' },
-      { id: 'm8', name: 'Atorva 10', generic: 'Atorvastatin Calcium 10mg', category: 'Statin / Lipid Lowering', price: 85, mfr: 'Zydus Cadila', uses: 'High Cholesterol & Arterial Plaque' }
-    ];
-
+    this.medicines = [];
+    this.filtered = [];
+    this.selectedMed = null;
+    this.searchTimer = null;
     this.pharmacies = [
-      { id: 'apollo', name: 'Apollo Pharmacy 24x7', address: 'Banjara Hills Rd No. 12, Hyderabad', lat: 17.4150, lng: 78.4380, phone: '+919876543201', rating: 4.8, open247: true },
-      { id: 'medplus', name: 'MedPlus Pharmacy', address: 'Jubilee Hills Check Post, Hyderabad', lat: 17.4290, lng: 78.4110, phone: '+919876543202', rating: 4.6, open247: true },
-      { id: 'sri-sai', name: 'Sri Sai Medicals', address: 'SR Nagar Main Road, Hyderabad', lat: 17.4420, lng: 78.4480, phone: '+919876543203', rating: 4.4, open247: false },
-      { id: 'care-pharm', name: 'Care Pharmacy & Surgical', address: 'Somajiguda Circle, Hyderabad', lat: 17.4240, lng: 78.4590, phone: '+919876543204', rating: 4.7, open247: true }
+      { name: 'Apollo Pharmacy 24x7 - Jubilee Hills', distance: 1.2, rating: 4.8, priceFactor: 1.0, eta: '15 mins' },
+      { name: 'MedPlus 24x7 - Banjara Hills', distance: 2.1, rating: 4.6, priceFactor: 0.96, eta: '22 mins' },
+      { name: 'Wellness Forever - Madhapur', distance: 3.4, rating: 4.7, priceFactor: 1.02, eta: '28 mins' },
+      { name: 'Frank Ross Pharmacy - Ameerpet', distance: 4.8, rating: 4.5, priceFactor: 0.94, eta: '35 mins' }
     ];
-
-    this.selectedDrug = this.catalog[0];
-    this.debounceTimer = null;
-
     this.init();
   }
 
-  init() {
-    this.bindSearch();
-    this.renderCatalog(this.catalog);
+  async init() {
+    await this.loadCatalog();
+    this.bindEvents();
+    this.renderResults(this.medicines.slice(0, 50));
     this.renderPharmacies();
   }
 
-  bindSearch() {
-    const input = document.getElementById('searchMedicineInput');
-    if (input) {
-      input.addEventListener('input', () => {
-        clearTimeout(this.debounceTimer);
-        this.debounceTimer = setTimeout(() => {
-          this.handleSearch(input.value.trim().toLowerCase());
+  async loadCatalog() {
+    const container = document.getElementById('medicineSearchResults');
+    if (container) {
+      container.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);">Loading 1,000 medicines...</div>`;
+    }
+
+    try {
+      const res = await fetch('medicines_1000.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      this.medicines = await res.json();
+      this.filtered = [...this.medicines];
+      console.log(`MedicinesModule loaded ${this.medicines.length} medicines.`);
+    } catch (err) {
+      console.error('Failed to load medicines_1000.json:', err);
+      this.medicines = [];
+      this.filtered = [];
+      if (container) {
+        container.innerHTML = `<div style="text-align:center;padding:24px;color:#ef4444;">Failed to load medicines_1000.json. Make sure it is inside the pharmacy/ folder.</div>`;
+      }
+    }
+  }
+
+  // Normalize text (strip punctuation, extra spaces)
+  normalize(str) {
+    return (str || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // Levenshtein similarity score (0.0 to 1.0)
+  similarity(a, b) {
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    const m = a.length;
+    const n = b.length;
+    const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+        );
+      }
+    }
+    return 1 - dp[m][n] / Math.max(m, n);
+  }
+
+  // Score a medicine against the search query (exact + fuzzy)
+  getMatchScore(med, rawQuery) {
+    const q = this.normalize(rawQuery);
+    if (!q) return 1;
+
+    const name = this.normalize(med.name);
+    const dosage = this.normalize(med.dosage);
+    const category = this.normalize(med.category);
+
+    // 1. Exact substring match gets highest priority
+    if (name.includes(q)) return 1.0;
+    if (dosage.includes(q) || category.includes(q)) return 0.92;
+
+    // 2. Fuzzy word-by-word matching for typos
+    const queryWords = q.split(' ').filter((w) => w.length >= 2);
+    const targetWords = `${name} ${dosage} ${category}`.split(' ').filter((w) => w.length >= 2);
+
+    let totalBest = 0;
+    for (const qw of queryWords) {
+      let bestForWord = 0;
+      for (const tw of targetWords) {
+        const score = this.similarity(qw, tw);
+        if (score > bestForWord) bestForWord = score;
+      }
+      totalBest += bestForWord;
+    }
+
+    return totalBest / queryWords.length;
+  }
+
+  bindEvents() {
+    const searchInput = document.getElementById('searchMedicineInput');
+    const sortSelect = document.getElementById('sortPharmaciesSelect');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(this.searchTimer);
+        const query = e.target.value.trim();
+
+        this.searchTimer = setTimeout(() => {
+          if (!query) {
+            this.filtered = [...this.medicines];
+          } else {
+            // Threshold 0.65 catches most 1-2 letter typos without too much noise
+            this.filtered = this.medicines
+              .map((med) => ({ med, score: this.getMatchScore(med, query) }))
+              .filter((item) => item.score >= 0.65)
+              .sort((a, b) => b.score - a.score)
+              .map((item) => item.med);
+          }
+          // Show up to 60 matching items for smooth scrolling
+          this.renderResults(this.filtered.slice(0, 60));
         }, 300);
       });
     }
 
-    const sortSelect = document.getElementById('sortPharmaciesSelect');
     if (sortSelect) {
-      sortSelect.addEventListener('change', () => {
-        this.renderPharmacies();
-      });
+      sortSelect.addEventListener('change', () => this.renderPharmacies());
     }
   }
 
-  handleSearch(term) {
-    if (!term) {
-      this.renderCatalog(this.catalog);
-      return;
-    }
-
-    // Match catalog + localStorage dashboard inventory
-    let matches = this.catalog.filter(d =>
-      d.name.toLowerCase().includes(term) ||
-      d.generic.toLowerCase().includes(term) ||
-      d.uses.toLowerCase().includes(term)
-    );
-
-    // Merge dashboard inventories if present
-    try {
-      const savedInventories = JSON.parse(localStorage.getItem('pharmacy_inventories') || '{}');
-      Object.keys(savedInventories).forEach(pharmId => {
-        const inv = savedInventories[pharmId];
-        Object.keys(inv).forEach(medKey => {
-          const item = inv[medKey];
-          if (item && item.displayName && item.displayName.toLowerCase().includes(term)) {
-            if (!matches.find(m => m.name.toLowerCase() === item.displayName.toLowerCase())) {
-              matches.push({
-                id: 'custom_' + medKey,
-                name: item.displayName,
-                generic: 'Custom Pharmacist Inventory Item',
-                category: 'Local Pharmacy Stock',
-                price: parseFloat(item.price) || 50,
-                mfr: 'Local Verified Stock',
-                uses: 'Added via Pharmacy Dashboard'
-              });
-            }
-          }
-        });
-      });
-    } catch (e) {}
-
-    this.renderCatalog(matches);
-  }
-
-  renderCatalog(items) {
+  renderResults(items) {
     const container = document.getElementById('medicineSearchResults');
     if (!container) return;
 
-    if (items.length === 0) {
-      container.innerHTML = `
-        <div style="text-align:center;padding:30px 10px;color:var(--text-muted);">
-          <i class="fa-solid fa-triangle-exclamation" style="font-size:32px;color:var(--warning);margin-bottom:10px;display:block;"></i>
-          <strong>No matching drugs found</strong>
-          <p style="font-size:0.8rem;margin-top:4px;">Try searching for "Dolo", "Pan", or "Cetirizine"</p>
-        </div>
-      `;
+    if (!items || items.length === 0) {
+      container.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);">No matching medicines found.</div>`;
       return;
     }
 
-    container.innerHTML = '';
-    items.forEach(d => {
-      const isSel = this.selectedDrug && this.selectedDrug.id === d.id;
-      const card = document.createElement('div');
-      card.className = `drug-card ${isSel ? 'selected' : ''}`;
-      card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-          <div>
-            <div style="font-weight:800;font-size:1.05rem;color:var(--text-main);">${d.name}</div>
-            <div style="font-size:0.8rem;color:var(--secondary);font-weight:600;margin-top:2px;">${d.generic}</div>
+    const totalMatches = this.filtered.length;
+    let html = `
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;font-weight:600;">
+        Showing ${items.length} of ${totalMatches} medicine${totalMatches !== 1 ? 's' : ''}
+      </div>
+    `;
+
+    items.forEach((med, idx) => {
+      const price = Number(med.price || 0).toFixed(2);
+      const isSelected = this.selectedMed && this.selectedMed.name === med.name;
+
+      html += `
+        <div class="medicine-result-card" data-idx="${idx}"
+             style="padding:12px;margin-bottom:10px;border:1px solid ${isSelected ? 'var(--primary)' : 'var(--border)'};border-radius:var(--radius-md);background:${isSelected ? '#fef2f2' : '#fff'};cursor:pointer;transition:0.2s;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <div style="font-weight:800;font-size:0.92rem;color:var(--text-main);">${med.name}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${med.dosage || 'Standard Pack'}</div>
+              <span class="badge-tag badge-info" style="font-size:0.68rem;margin-top:6px;display:inline-block;">${med.category || 'General'}</span>
+            </div>
+            <div style="text-align:right;min-width:75px;">
+              <div style="font-weight:800;color:var(--primary);font-size:0.95rem;">₹${price}</div>
+              <button class="btn-add-cart" data-idx="${idx}"
+                      style="margin-top:6px;padding:4px 10px;font-size:0.75rem;border:none;border-radius:6px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer;">
+                + Add
+              </button>
+            </div>
           </div>
-          <span style="font-size:1.1rem;font-weight:800;color:var(--primary);">₹${d.price}</span>
-        </div>
-        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">
-          <strong>Uses:</strong> ${d.uses} &bull; <strong>Mfg:</strong> ${d.mfr}
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn-primary" style="padding:6px 12px;font-size:0.75rem;" onclick="event.stopPropagation(); window.MedicinesModule.selectDrug('${d.id}')">
-            <i class="fa-solid fa-check"></i> Select
-          </button>
-          <button class="btn-outline" style="padding:6px 12px;font-size:0.75rem;" onclick="event.stopPropagation(); window.MedicinesModule.addToPrescriptionCart('${d.id}')">
-            <i class="fa-solid fa-cart-plus"></i> Add to Cart
-          </button>
         </div>
       `;
-      card.addEventListener('click', () => this.selectDrug(d.id));
-      container.appendChild(card);
     });
-  }
 
-  selectDrug(drugId) {
-    this.selectedDrug = this.catalog.find(d => d.id === drugId) || this.selectedDrug;
-    this.renderCatalog(this.catalog);
-    this.renderPharmacies();
-    window.app.showToast('Drug Selected', `Showing stock availability for ${this.selectedDrug.name}`, 'info');
-  }
+    container.innerHTML = html;
 
-  addToPrescriptionCart(drugId) {
-    const item = this.catalog.find(d => d.id === drugId) || this.selectedDrug;
-    if (window.PrescriptionModule && item) {
-      window.PrescriptionModule.addToCart({
-        name: item.name,
-        dosage: item.generic,
-        price: item.price,
-        qty: 1
+    // Bind card selection (updates pharmacy list)
+    container.querySelectorAll('.medicine-result-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.classList.contains('btn-add-cart')) return;
+        const med = items[Number(card.dataset.idx)];
+        this.selectedMed = med;
+        this.renderResults(items);
+        this.renderPharmacies();
       });
-      window.app.showToast('Item Added', `${item.name} added to your prescription order cart.`, 'success');
-    }
-  }
+    });
 
-  // Calculate Haversine distance in KM
-  calcDistance(lat1, lon1, lat2, lon2) {
-    const R = 6371;
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a =
-      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-      Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return parseFloat((R * c).toFixed(1));
+    // Bind "+ Add" button to send item straight into Prescription Cart
+    container.querySelectorAll('.btn-add-cart').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const med = items[Number(btn.dataset.idx)];
+        if (window.PrescriptionModule) {
+          window.PrescriptionModule.addToCart({
+            name: med.name,
+            dosage: med.dosage || 'Standard Pack',
+            price: Number(med.price) || 0,
+            qty: 1
+          });
+        }
+        if (window.app?.showToast) {
+          window.app.showToast('Added to Cart', `${med.name} (₹${Number(med.price || 0).toFixed(2)}) added to your order.`, 'success');
+        }
+      });
+    });
   }
 
   renderPharmacies() {
     const container = document.getElementById('pharmacyAvailabilityList');
+    const sortBy = document.getElementById('sortPharmaciesSelect')?.value || 'distance';
     if (!container) return;
 
-    const uCoords = window.app ? window.app.userCoords : { lat: 17.4208, lng: 78.4350 };
-    const sortMode = document.getElementById('sortPharmaciesSelect')?.value || 'distance';
+    const basePrice = this.selectedMed ? Number(this.selectedMed.price || 0) : 0;
 
-    let list = this.pharmacies.map(p => {
-      const dist = this.calcDistance(uCoords.lat, uCoords.lng, p.lat, p.lng);
-      // Check if stock exists in localStorage
-      let inStock = true;
-      let stockQty = 25 + Math.floor(Math.random() * 50);
-
-      try {
-        const savedInventories = JSON.parse(localStorage.getItem('pharmacy_inventories') || '{}');
-        if (savedInventories[p.id] && this.selectedDrug) {
-          const key = this.selectedDrug.name.toLowerCase().trim();
-          if (savedInventories[p.id][key]) {
-            stockQty = savedInventories[p.id][key].quantity;
-            inStock = stockQty > 0;
-          }
-        }
-      } catch (e) {}
-
-      return {
-        ...p,
-        distanceKm: dist,
-        inStock: inStock,
-        stockQty: stockQty,
-        itemPrice: this.selectedDrug ? this.selectedDrug.price : 40
-      };
+    const list = [...this.pharmacies].sort((a, b) => {
+      if (sortBy === 'price') return a.priceFactor - b.priceFactor;
+      if (sortBy === 'rating') return b.rating - a.rating;
+      return a.distance - b.distance;
     });
 
-    if (sortMode === 'distance') {
-      list.sort((a, b) => a.distanceKm - b.distanceKm);
-    } else if (sortMode === 'price') {
-      list.sort((a, b) => a.itemPrice - b.itemPrice);
-    } else if (sortMode === 'rating') {
-      list.sort((a, b) => b.rating - a.rating);
-    }
+    let headerHtml = this.selectedMed
+      ? `<div style="margin-bottom:14px;padding:12px;background:#f8fafc;border-radius:var(--radius-md);border:1px solid var(--border);">
+           <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">CHECKING LIVE STOCK FOR:</div>
+           <div style="font-weight:800;font-size:1rem;color:var(--text-main);">${this.selectedMed.name} <span style="font-weight:500;font-size:0.85rem;color:var(--text-muted);">(${this.selectedMed.dosage || 'Standard'})</span></div>
+         </div>`
+      : `<div style="margin-bottom:14px;font-size:0.85rem;color:var(--text-muted);">Select any medicine on the left to compare prices across nearby 24x7 pharmacies.</div>`;
 
-    container.innerHTML = `
-      <div style="background:#f8fafc;padding:12px 16px;border-radius:var(--radius-md);margin-bottom:16px;font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;">
-        <span>Availability for: <strong style="color:var(--primary);">${this.selectedDrug ? this.selectedDrug.name : 'All Medicines'}</strong></span>
-        <a href="pharmacy_dashboard.html" style="color:var(--secondary);font-weight:700;text-decoration:none;">
-          <i class="fa-solid fa-gears"></i> Open Pharmacy Owner Dashboard
-        </a>
-      </div>
-    `;
+    const cardsHtml = list.map((p) => {
+      const displayPrice = this.selectedMed
+        ? `<div style="font-weight:800;font-size:1.1rem;color:var(--primary);">₹${(basePrice * p.priceFactor).toFixed(2)}</div>`
+        : `<span class="badge-tag badge-success">24x7 Open</span>`;
 
-    list.forEach(p => {
-      const card = document.createElement('div');
-      card.className = 'pharmacy-stock-card';
-      const mapsLink = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
-
-      card.innerHTML = `
-        <div style="flex:1;min-width:240px;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <h4 style="font-size:1.05rem;font-weight:800;color:var(--text-main);">${p.name}</h4>
-            ${p.open247 ? '<span class="badge-tag badge-success">24x7 OPEN</span>' : '<span class="badge-tag badge-warning">Closes 10 PM</span>'}
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:16px;border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:12px;background:#fff;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-weight:800;font-size:0.98rem;color:var(--text-main);">${p.name}</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;display:flex;gap:14px;flex-wrap:wrap;">
+              <span><i class="fa-solid fa-location-dot" style="color:var(--primary);"></i> ${p.distance} km away</span>
+              <span><i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${p.rating}</span>
+              <span><i class="fa-solid fa-clock" style="color:var(--success);"></i> Delivery: ${p.eta}</span>
+            </div>
           </div>
-          <div style="font-size:0.85rem;color:var(--text-muted);margin-top:4px;">
-            <i class="fa-solid fa-location-dot" style="color:var(--primary);"></i> ${p.address}
-          </div>
-          <div style="font-size:0.8rem;margin-top:6px;display:flex;gap:16px;color:var(--text-main);">
-            <span><i class="fa-solid fa-route" style="color:var(--secondary);"></i> <strong>${p.distanceKm} km</strong> away</span>
-            <span><i class="fa-solid fa-star" style="color:#eab308;"></i> <strong>${p.rating} / 5.0</strong></span>
-            <span style="color:${p.inStock ? 'var(--success)' : 'var(--danger)'};font-weight:700;">
-              ${p.inStock ? `&bull; ${p.stockQty} in stock` : '&bull; Out of stock'}
-            </span>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
-          <div style="font-size:1.15rem;font-weight:800;color:var(--text-main);">₹${p.itemPrice}</div>
-          <div style="display:flex;gap:8px;">
-            <a href="${mapsLink}" target="_blank" class="btn-outline" style="padding:6px 12px;font-size:0.8rem;text-decoration:none;">
-              <i class="fa-solid fa-diamond-turn-right"></i> Navigate
-            </a>
-            <a href="tel:${p.phone}" class="btn-primary" style="padding:6px 12px;font-size:0.8rem;text-decoration:none;">
-              <i class="fa-solid fa-phone"></i> Call
-            </a>
+          <div style="text-align:right;">
+            ${displayPrice}
+            ${this.selectedMed ? `<div style="font-size:0.75rem;color:var(--success);font-weight:700;margin-top:2px;">In Stock</div>` : ''}
           </div>
         </div>
       `;
-      container.appendChild(card);
-    });
-  }
+    }).join('');
 
-  onTabActivated() {
-    this.renderPharmacies();
+    container.innerHTML = headerHtml + cardsHtml;
   }
 }
 

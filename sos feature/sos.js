@@ -1,7 +1,7 @@
 /**
- * SosController — Emergency SOS Logic for HealthResQ Healthcare Portal (WhatsApp edition).
+ * SosController — Emergency SOS Logic for HealthResQ Healthcare Portal (Supabase edition).
  * Handles countdown overlay, audio alert, GPS breadcrumb streaming,
- * MySQL backend sessions, and WhatsApp dispatch.
+ * Supabase PostgreSQL sessions, and WhatsApp dispatch.
  */
 export class SosController {
   constructor() {
@@ -23,15 +23,7 @@ export class SosController {
   }
 
   _resolveApiBase() {
-    const saved = localStorage.getItem('sos_api_url');
-    if (saved && saved.trim() !== '') return saved.trim();
-
-    // Auto-detect XAMPP /HEALTHCARE path
-    const origin = window.location.origin;
-    if (window.location.pathname.toLowerCase().includes('/healthcare')) {
-      return origin + '/HEALTHCARE';
-    }
-    return '';
+    return localStorage.getItem('sos_api_url') || 'supabase';
   }
 
   _loadContacts() {
@@ -42,12 +34,10 @@ export class SosController {
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
 
-      // Fallback: check logged-in HealthResQ citizen session
       const userSessionStr = localStorage.getItem('healthresq_user_session');
       if (userSessionStr) {
         const user = JSON.parse(userSessionStr);
         if (user && user.sosContact) {
-          // Extract phone number from e.g. "Priya Sharma (+91 98765 43211)"
           const digits = user.sosContact.replace(/[^0-9+]/g, '');
           if (digits) {
             const initialList = [{ phone: digits.startsWith('+') ? digits : ('+91' + digits) }];
@@ -70,7 +60,7 @@ export class SosController {
     this._bindNativeBridge();
     this._renderContactList();
     this._prefillCitizenInfo();
-    console.log('[SOS] Controller initialized. API Base:', this.apiBase, 'Mode:', this.mode);
+    console.log('[SOS] Controller initialized (Supabase). Mode:', this.mode);
   }
 
   _prefillCitizenInfo() {
@@ -95,12 +85,9 @@ export class SosController {
     }
   }
 
-  // ─── Trigger ─────────────────────────────────────────────────────────────
-
   async trigger(gestureType = 'keyboard_shortcut') {
     if (this._triggered) return;
     this._triggered = true;
-    console.log('[SOS] Triggered:', gestureType);
     this._playBeep(880, 0.25);
     this._showOverlay();
     this._startLocationWatch();
@@ -108,16 +95,12 @@ export class SosController {
     this._startCountdown();
   }
 
-  // ─── Sound FX ────────────────────────────────────────────────────────────
-
   _playBeep(freq = 880, duration = 0.2) {
     try {
       if (!this._audioCtx) {
         this._audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
-      if (this._audioCtx.state === 'suspended') {
-        this._audioCtx.resume();
-      }
+      if (this._audioCtx.state === 'suspended') this._audioCtx.resume();
       const osc = this._audioCtx.createOscillator();
       const gain = this._audioCtx.createGain();
       osc.type = 'sine';
@@ -128,12 +111,8 @@ export class SosController {
       gain.connect(this._audioCtx.destination);
       osc.start();
       osc.stop(this._audioCtx.currentTime + duration);
-    } catch (e) {
-      // AudioContext may be restricted before user interaction
-    }
+    } catch (e) {}
   }
-
-  // ─── Keyboard shortcut (Testing mode) ────────────────────────────────────
 
   _registerKeyboardShortcut() {
     window.addEventListener('keydown', (e) => {
@@ -142,10 +121,7 @@ export class SosController {
         this.trigger('keyboard_shortcut');
       }
     });
-    console.log('[SOS] Keyboard shortcut active: Shift + Win/Ctrl + Enter');
   }
-
-  // ─── Native WebView bridge ────────────────────────────────────────────────
 
   _bindNativeBridge() {
     window.addEventListener('message', (e) => {
@@ -154,8 +130,6 @@ export class SosController {
       }
     });
   }
-
-  // ─── Overlay ──────────────────────────────────────────────────────────────
 
   _showOverlay() {
     document.getElementById('overlay').classList.add('active');
@@ -167,8 +141,6 @@ export class SosController {
   _hideOverlay() {
     document.getElementById('overlay').classList.remove('active');
   }
-
-  // ─── Countdown ────────────────────────────────────────────────────────────
 
   _startCountdown() {
     this._remaining = this.countdownSecs;
@@ -190,18 +162,11 @@ export class SosController {
     this._timer = null;
   }
 
-  // ─── GPS Location ─────────────────────────────────────────────────────────
-
   _startLocationWatch() {
-    if (!navigator.geolocation) {
-      console.warn('[SOS] Geolocation not supported by browser.');
-      return;
-    }
+    if (!navigator.geolocation) return;
     this._locationWatcher = navigator.geolocation.watchPosition(
       (pos) => {
-        const newLoc = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        this._lastLocation = newLoc;
-        console.log('[SOS] GPS updated:', newLoc);
+        this._lastLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         if (this._sessionId) this._postLocationUpdate();
       },
       (err) => console.warn('[SOS] GPS watch error:', err.message),
@@ -217,20 +182,21 @@ export class SosController {
   }
 
   async _postLocationUpdate() {
-    if (!this._sessionId || !this._lastLocation) return;
+    if (!this._sessionId || !this._lastLocation || !window.supabaseClient) return;
     this._locationUpdates++;
     try {
-      await this._fetch(`/api/sos/location/${this._sessionId}`, 'POST', {
-        sessionId: this._sessionId,
-        ...this._lastLocation,
-        updateNumber: this._locationUpdates,
-      }, `/api/sos/location.php?sessionId=${encodeURIComponent(this._sessionId)}`);
+      await window.supabaseClient
+        .from('sos_location_logs')
+        .insert([{
+          session_id: this._sessionId,
+          latitude: this._lastLocation.lat,
+          longitude: this._lastLocation.lon,
+          update_number: this._locationUpdates
+        }]);
     } catch (e) {
-      console.warn('[SOS] Location update post failed:', e.message);
+      console.warn('[SOS] Location update failed:', e.message);
     }
   }
-
-  // ─── API calls ────────────────────────────────────────────────────────────
 
   async _postTrigger(gestureType) {
     try {
@@ -240,44 +206,68 @@ export class SosController {
         citizenId = user.id || null;
       } catch (e) {}
 
-      const body = {
-        device:      this._detectDevice(),
-        gestureType,
-        timestamp:   Math.floor(Date.now() / 1000),
-        location:    this._lastLocation,
-        senderPhone: this.senderPhone,
-        citizenId:   citizenId
-      };
-      const res = await this._fetch('/api/sos/trigger', 'POST', body, '/api/sos/trigger.php');
-      if (res && res.sessionId) {
-        this._sessionId    = res.sessionId;
-        this.countdownSecs = res.countdownSeconds ?? this.countdownSecs;
-        document.getElementById('countdown').textContent = this.countdownSecs;
-      }
+      this._sessionId = 'sos_' + Math.random().toString(16).slice(2, 18);
+
+      await window.supabaseClient
+        .from('sos_sessions')
+        .insert([{
+          session_id: this._sessionId,
+          citizen_id: citizenId,
+          sender_phone: this.senderPhone || null,
+          gesture_type: gestureType,
+          device: this._detectDevice(),
+          latitude: this._lastLocation ? this._lastLocation.lat : null,
+          longitude: this._lastLocation ? this._lastLocation.lon : null,
+          status: 'triggered',
+          cancelled: 0
+        }]);
     } catch (err) {
-      console.error('[SOS] Trigger API failed:', err);
+      console.error('[SOS] Trigger failed:', err);
     }
   }
 
   async _complete(cancelled) {
     this._stopLocationWatch();
     try {
-      const body = {
-        cancelled,
-        contacts: this.contacts,
-        lat: this._lastLocation ? this._lastLocation.lat : null,
-        lon: this._lastLocation ? this._lastLocation.lon : null
-      };
+      const status = cancelled ? 'cancelled' : 'completed';
+      const lat = this._lastLocation ? this._lastLocation.lat : null;
+      const lon = this._lastLocation ? this._lastLocation.lon : null;
 
-      const path = this._sessionId
-        ? `/api/sos/complete/${this._sessionId}`
-        : '/api/sos/complete/unknown';
-      const fallbackPath = this._sessionId
-        ? `/api/sos/complete.php?sessionId=${encodeURIComponent(this._sessionId)}`
-        : '/api/sos/complete.php';
+      if (this._sessionId && window.supabaseClient) {
+        await window.supabaseClient
+          .from('sos_sessions')
+          .update({
+            status,
+            cancelled: cancelled ? 1 : 0,
+            latitude: lat,
+            longitude: lon,
+            contacts_json: JSON.stringify(this.contacts)
+          })
+          .eq('session_id', this._sessionId);
+      }
 
-      const res = await this._fetch(path, 'POST', body, fallbackPath);
-      this._showFeedback(res, cancelled);
+      const mapsUrl = (lat !== null && lon !== null)
+        ? `https://www.google.com/maps?q=${lat},${lon}`
+        : null;
+
+      const contactsAttempted = this.contacts.map(c => {
+        const phone = (c.phone || c).replace(/[^0-9]/g, '');
+        const msg = mapsUrl
+          ? `EMERGENCY SOS! I need help immediately. Live location: ${mapsUrl}`
+          : `EMERGENCY SOS! I need help immediately.`;
+        return {
+          phone: c.phone || c,
+          locationResult: !!mapsUrl,
+          waLink: `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        };
+      });
+
+      this._showFeedback({
+        sessionId: this._sessionId,
+        status,
+        contactsAttempted,
+        location: { lat, lon, mapsUrl }
+      }, cancelled);
     } catch (err) {
       this._showFeedback({ error: err.message }, cancelled);
     } finally {
@@ -286,32 +276,6 @@ export class SosController {
       this._locationUpdates = 0;
     }
   }
-
-  async _fetch(path, method, body, fallbackDirectPath = null) {
-    const url = (this.apiBase || '') + path;
-    const headers = { 'Content-Type': 'application/json' };
-    if (this.idToken) headers['Authorization'] = `Bearer ${this.idToken}`;
-
-    try {
-      const res = await fetch(url, { method, headers, body: JSON.stringify(body) });
-      if (!res.ok && res.status === 404 && fallbackDirectPath) {
-        // Fallback to direct PHP endpoint if URL rewriting is not configured
-        const fallbackUrl = (this.apiBase || '') + fallbackDirectPath;
-        const fallbackRes = await fetch(fallbackUrl, { method, headers, body: JSON.stringify(body) });
-        return fallbackRes.json();
-      }
-      return res.json();
-    } catch (e) {
-      if (fallbackDirectPath) {
-        const fallbackUrl = (this.apiBase || '') + fallbackDirectPath;
-        const fallbackRes = await fetch(fallbackUrl, { method, headers, body: JSON.stringify(body) });
-        return fallbackRes.json();
-      }
-      throw e;
-    }
-  }
-
-  // ─── Feedback UI ──────────────────────────────────────────────────────────
 
   _showFeedback(data, cancelled) {
     const panel = document.getElementById('status-panel');
@@ -341,11 +305,7 @@ export class SosController {
           const waAction = c.waLink
             ? ` <a href="${c.waLink}" target="_blank" class="wa-action-btn" title="Send WhatsApp alert now">Open WhatsApp 📲</a>`
             : '';
-          add(
-            `${locIcon} <strong>${c.phone}</strong> — WhatsApp Alert Ready! ${waAction}`,
-            'ok',
-            true
-          );
+          add(`${locIcon} <strong>${c.phone}</strong> — WhatsApp Alert Ready! ${waAction}`, 'ok', true);
         });
       }
 
@@ -363,15 +323,11 @@ export class SosController {
     panel.scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ─── Helpers ──────────────────────────────────────────────────────────────
-
   _detectDevice() {
     if (/android/i.test(navigator.userAgent)) return 'android';
     if (/ipad|iphone|ipod/i.test(navigator.userAgent)) return 'ios';
     return 'web';
   }
-
-  // ─── UI bindings ──────────────────────────────────────────────────────────
 
   _bindSosButton() {
     const btn = document.getElementById('sos-btn');
@@ -409,7 +365,6 @@ export class SosController {
         let phone = input.value.trim();
         if (!phone) return;
         if (!phone.startsWith('+') && phone.length === 10) phone = '+91' + phone;
-
         if (!this.contacts.find(c => (c.phone || c) === phone)) {
           this.contacts.push({ phone });
           this._saveContacts();
@@ -433,7 +388,6 @@ export class SosController {
         localStorage.setItem('sos_id_token',     this.idToken);
         localStorage.setItem('sos_sender_phone', this.senderPhone);
         localStorage.setItem('sos_mode',         this.mode);
-
         alert('Settings saved successfully!');
       });
     }
@@ -463,7 +417,6 @@ export class SosController {
   }
 }
 
-// Native WebView bridge
 window.SosBridge = {
   trigger: (gestureType) => window.__sosCtrl?.trigger(gestureType ?? 'power_volume_up'),
 };

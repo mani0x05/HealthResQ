@@ -1,10 +1,9 @@
 <?php
 
-include "db.php";
+require_once __DIR__ . "/db.php";
 
 $message = "";
 $success = false;
-
 
 /* =====================================================
    FORM SUBMISSION
@@ -12,49 +11,26 @@ $success = false;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-
     /* =================================================
        GET FORM VALUES
     ================================================= */
 
-    $name =
-        trim($_POST['name'] ?? '');
-
-    $age =
-        trim($_POST['age'] ?? '');
-
-    $gender =
-        trim($_POST['gender'] ?? '');
-
-    $blood_group =
-        trim($_POST['blood_group'] ?? '');
-
-    $phone =
-        trim($_POST['phone'] ?? '');
-
-    $email =
-        trim($_POST['email'] ?? '');
-
-    $city =
-        trim($_POST['city'] ?? '');
-
+    $name = trim($_POST['name'] ?? '');
+    $age = trim($_POST['age'] ?? '');
+    $gender = trim($_POST['gender'] ?? '');
+    $blood_group = trim($_POST['blood_group'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $city = trim($_POST['city'] ?? '');
 
     /* =================================================
        OPTIONAL VALUES
     ================================================= */
 
-    $state =
-        trim($_POST['state'] ?? '');
-
-    $pin_code =
-        trim($_POST['pin_code'] ?? '');
-
-    $village =
-        trim($_POST['village'] ?? '');
-
-    $available =
-        trim($_POST['available'] ?? 'Yes');
-
+    $state = trim($_POST['state'] ?? '');
+    $pin_code = trim($_POST['pin_code'] ?? '');
+    $village = trim($_POST['village'] ?? '');
+    $available = trim($_POST['available'] ?? 'Yes');
 
     /* =================================================
        VALIDATION
@@ -68,156 +44,74 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $phone === "" ||
         $city === ""
     ) {
-
-        $message =
-            "Please fill all required fields.";
-
-    }
-
-
-    elseif (
+        $message = "Please fill all required fields.";
+    } elseif (
         !is_numeric($age) ||
         $age < 18 ||
         $age > 65
     ) {
-
-        $message =
-            "Age must be between 18 and 65.";
-
-    }
-
-
-    elseif (
-        !preg_match(
-            '/^[0-9]{10}$/',
-            $phone
-        )
+        $message = "Age must be between 18 and 65.";
+    } elseif (
+        !preg_match('/^[0-9]{10}$/', $phone)
     ) {
-
-        $message =
-            "Please enter a valid 10-digit mobile number.";
-
-    }
-
-
-    elseif (
+        $message = "Please enter a valid 10-digit mobile number.";
+    } elseif (
         $email !== "" &&
-        !filter_var(
-            $email,
-            FILTER_VALIDATE_EMAIL
-        )
+        !filter_var($email, FILTER_VALIDATE_EMAIL)
     ) {
-
-        $message =
-            "Please enter a valid email address.";
-
-    }
-
-
-    else {
-
+        $message = "Please enter a valid email address.";
+    } else {
 
         /* =============================================
-           INSERT DONOR
-           
-           IMPORTANT:
-           city is stored in donors.city
+           INSERT DONOR (PDO PostgreSQL)
         ============================================= */
+        try {
+            $sql = "
+                INSERT INTO donors
+                (
+                    name,
+                    age,
+                    gender,
+                    blood_group,
+                    phone,
+                    email,
+                    city,
+                    available
+                )
+                VALUES
+                (
+                    :name,
+                    :age,
+                    :gender,
+                    :blood_group,
+                    :phone,
+                    :email,
+                    :city,
+                    1
+                )
+            ";
 
-        $sql = "
-            INSERT INTO donors
-            (
-                name,
-                age,
-                gender,
-                blood_group,
-                phone,
-                email,
-                city
-            )
-            VALUES
-            (
-                ?,
-                ?,
-                ?,
-                ?,
-                ?,
-                ?,
-                ?
-            )
-        ";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                'name'        => $name,
+                'age'         => (int)$age,
+                'gender'      => $gender,
+                'blood_group' => $blood_group,
+                'phone'       => $phone,
+                'email'       => $email,
+                'city'        => $city
+            ]);
 
+            header("Location: donor_success.php");
+            exit();
 
-        $stmt =
-            $conn->prepare($sql);
-
-
-        if (!$stmt) {
-
-            $message =
-                "Database Error: " .
-                $conn->error;
-
+        } catch (Throwable $e) {
+            error_log("Donor Registration Error: " . $e->getMessage());
+            $message = "Registration failed. Please try again.";
         }
-
-
-        else {
-
-
-            $age =
-                (int)$age;
-
-
-            /* =========================================
-               BIND VALUES
-            ========================================= */
-
-            $stmt->bind_param(
-                "sisssss",
-                $name,
-                $age,
-                $gender,
-                $blood_group,
-                $phone,
-                $email,
-                $city
-            );
-
-
-            /* =========================================
-               EXECUTE
-            ========================================= */
-
-            if ($stmt->execute()) {
-
-                header(
-                    "Location: donor_success.php"
-                );
-
-                exit();
-
-            }
-
-
-            else {
-
-                $message =
-                    "Registration failed: " .
-                    $stmt->error;
-
-            }
-
-
-            $stmt->close();
-
-        }
-
     }
-
 }
-
 ?>
-
 
 <!DOCTYPE html>
 

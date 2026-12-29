@@ -1,21 +1,40 @@
-// C:\xampp\htdocs\HEALTHCARE\pharmacy\modules\prescription.js
-// Prescription OCR Extractor, Drag & Drop Scanner, and Itemized Order Cart
+// pharmacy/modules/prescription.js
+// Real Prescription OCR Extractor (Tesseract.js) + 1000-Medicine Dataset Lookup
 
 class PrescriptionModule {
   constructor() {
-    this.cart = [
-      { name: 'Dolo 650', dosage: 'Paracetamol 650mg (10 Tabs)', price: 32, qty: 1 },
-      { name: 'Pan 40', dosage: 'Pantoprazole 40mg (15 Tabs)', price: 145, qty: 1 }
-    ];
-
+    this.cart = [];
+    this.catalog = [];
     this.isScanning = false;
     this.init();
   }
 
-  init() {
+  async init() {
     this.bindDropzone();
     this.bindCheckout();
     this.renderCart();
+    await this.loadCatalog();
+  }
+
+  async loadCatalog() {
+    try {
+      const res = await fetch('medicines_1000.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      this.catalog = await res.json();
+      console.log(`Loaded ${this.catalog.length} medicines from medicines_1000.json`);
+    } catch (err) {
+      console.error('Failed to load medicines_1000.json:', err);
+      // Fallback core items so OCR still works even if fetch fails
+      this.catalog = [
+        { id: 1, name: 'Paracetamol', dosage: '500mg (10 Tabs)', category: 'Fever & Pain', price: 20 },
+        { id: 2, name: 'Dolo 650', dosage: 'Paracetamol 650mg (15 Tabs)', category: 'Fever & Pain', price: 32 },
+        { id: 9, name: 'Cetirizine', dosage: '10mg (10 Tabs)', category: 'Allergy', price: 20 },
+        { id: 21, name: 'Omeprazole', dosage: '20mg (15 Caps)', category: 'Acidity & GERD', price: 65 },
+        { id: 26, name: 'Pan 40', dosage: 'Pantoprazole 40mg (15 Tabs)', category: 'Acidity & GERD', price: 145 },
+        { id: 43, name: 'Azithral 500', dosage: 'Azithromycin 500mg (5 Tabs)', category: 'Antibiotic', price: 120 },
+        { id: 48, name: 'Augmentin 625', dosage: 'Amoxicillin + Clavulanate (10 Tabs)', category: 'Antibiotic', price: 185 }
+      ];
+    }
   }
 
   bindDropzone() {
@@ -50,12 +69,149 @@ class PrescriptionModule {
     }
   }
 
-  processPrescriptionFile(file) {
-    if (!file) return;
-    this.simulatePrescriptionOcr(file.name);
+  async processPrescriptionFile(file) {
+
+    if (!file || this.isScanning) return;
+
+    if (typeof Tesseract === 'undefined') {
+      window.app.showToast('OCR Library Missing', 'Add Tesseract.js script to pharmacy.html.', 'error');
+      return;
+    }
+
+    if (this.catalog.length === 0) {
+      await this.loadCatalog();
+    }
+
+    this.isScanning = true;
+    const wrap = document.getElementById('ocrStatusWrap');
+    const bar = document.getElementById('ocrProgressBar');
+    const text = document.getElementById('ocrStatusText');
+
+    if (wrap) wrap.style.display = 'block';
+    if (bar) bar.style.width = '10%';
+    if (text) text.textContent = 'Initializing OCR engine...';
+
+    try {
+      const result = await Tesseract.recognize(file, 'eng', {
+        logger: (m) => {
+          if (m.status === 'recognizing text' && bar && text) {
+            const pct = Math.round((m.progress || 0) * 100);
+            bar.style.width = `${Math.max(15, pct)}%`;
+            text.textContent = `Reading prescription text... ${pct}%`;
+          }
+        }
+      });
+
+      const rawText = (result.data && result.data.text) ? result.data.text : '';
+      const lowerText = rawText.toLowerCase();
+      console.log('Extracted Prescription OCR Text:\n', rawText);
+
+      // Match against medicines_1000.json (earlier/core generic items are matched first)
+      const matched = [];
+      const seenKeys = new Set();
+
+      for (const med of this.catalog) {
+        const medName = (med.name || '').toLowerCase();
+        const firstWord = medName.split(' ')[0];
+
+        // Skip very short generic tokens that could cause false positives
+        if (!firstWord || firstWord.length < 4) continue;
+
+        // Avoid duplicate brand variants of the exact same base medicine
+        if (seenKeys.has(firstWord)) continue;
+
+        const exactMatch = lowerText.includes(medName);
+        const wordRegex = new RegExp(`\\b${firstWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+        const wordMatch = wordRegex.test(lowerText);
+
+        if (exactMatch || wordMatch) {
+          seenKeys.add(firstWord);
+          matched.push({
+            name: med.name,
+            dosage: med.dosage || 'Standard Pack',
+            price: Number(med.price) || 0,
+            qty: 1
+          });
+        }
+      }
+
+      if (matched.length > 0) {
+        this.cart = matched;
+        this.renderCart();
+        if (bar) bar.style.width = '100%';
+        if (text) text.textContent = `✅ Found ${matched.length} medicine(s) in prescription!`;
+        window.app.showToast('Prescription Extracted', `Added ${matched.length} verified medicine(s) with prices to your cart.`, 'success');
+      } else {
+        if (bar) bar.style.width = '100%';
+        if (text) text.textContent = '⚠️ No matching medicines detected. Check Console (F12).';
+        window.app.showToast('No Matches Found', 'Could not match OCR text to dataset. Check Console (F12) for raw text.', 'warning');
+      }
+    } catch (err) {
+      console.error('OCR Error:', err);
+      if (text) text.textContent = '❌ Failed to scan image.';
+      window.app.showToast('OCR Error', 'Unable to read the uploaded prescription image.', 'error');
+    } finally {
+      this.isScanning = false;
+      setTimeout(() => {
+        if (wrap) wrap.style.display = 'none';
+      }, 4000);
+    }
+    // Normalize common OCR mistakes (e.g., 0->o, 1->l, strip punctuation)
+      const normalize = (s) =>
+        (s || '')
+          .toLowerCase()
+          .replace(/[0]/g, 'o')
+          .replace(/[1|]/g, 'l')
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+      // Simple Levenshtein similarity (0 to 1)
+      const similarity = (a, b) => {
+        if (!a || !b) return 0;
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            dp[i][j] = Math.min(
+              dp[i - 1][j] + 1,
+              dp[i][j - 1] + 1,
+              dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+            );
+          }
+        }
+        return 1 - dp[m][n] / Math.max(m, n);
+      };
+
+      const cleanText = normalize(rawText);
+      const ocrTokens = cleanText.split(' ').filter((w) => w.length >= 4);
+
+      const matched = [];
+      const seenNames = new Set();
+
+      for (const med of this.catalog) {
+        const medClean = normalize(med.name);
+        const firstWord = medClean.split(' ')[0];
+        if (!firstWord || firstWord.length < 4 || seenNames.has(medClean)) continue;
+
+        const exactHit = cleanText.includes(medClean) || cleanText.includes(firstWord);
+        const fuzzyHit = !exactHit && ocrTokens.some((tok) => similarity(tok, firstWord) >= 0.78);
+
+        if (exactHit || fuzzyHit) {
+          seenNames.add(medClean);
+          matched.push({
+            name: med.name,
+            dosage: med.dosage || 'Standard Pack',
+            price: Number(med.price) || 0,
+            qty: 1
+          });
+        }
+      }
   }
 
-  simulatePrescriptionOcr(fileName = 'sample') {
+  simulatePrescriptionOcr() {
     if (this.isScanning) return;
     this.isScanning = true;
 
@@ -64,45 +220,37 @@ class PrescriptionModule {
     const text = document.getElementById('ocrStatusText');
 
     if (wrap) wrap.style.display = 'block';
-    if (bar) bar.style.width = '10%';
-    if (text) text.textContent = 'Preprocessing prescription image resolution...';
-
-    setTimeout(() => {
-      if (bar) bar.style.width = '45%';
-      if (text) text.textContent = 'Extracting handwritten entities & Rx headers...';
-    }, 800);
-
-    setTimeout(() => {
-      if (bar) bar.style.width = '80%';
-      if (text) text.textContent = 'Matching with Indian National Formulary & FDA index...';
-    }, 1700);
+    if (bar) bar.style.width = '20%';
+    if (text) text.textContent = 'Loading sample prescription...';
 
     setTimeout(() => {
       if (bar) bar.style.width = '100%';
-      if (text) text.textContent = '✅ Extraction complete! Items populated to cart.';
+      if (text) text.textContent = '✅ Sample Rx loaded!';
 
-      // Add detected prescription drugs
-      this.addToCart({ name: 'Azithral 500', dosage: 'Azithromycin 500mg (5 Tabs)', price: 120, qty: 1 });
-      this.addToCart({ name: 'Augmentin 625', dosage: 'Amoxicillin + Clavulanate (10 Tabs)', price: 185, qty: 1 });
-
-      window.app.showToast('Prescription Extracted', 'Added 2 verified Rx medicines to your cart.', 'success');
+      this.cart = [
+        { name: 'Dolo 650', dosage: 'Paracetamol 650mg (15 Tabs)', price: 32, qty: 1 },
+        { name: 'Pan 40', dosage: 'Pantoprazole 40mg (15 Tabs)', price: 145, qty: 1 },
+        { name: 'Azithral 500', dosage: 'Azithromycin 500mg (5 Tabs)', price: 120, qty: 1 }
+      ];
+      this.renderCart();
+      window.app.showToast('Sample Rx Loaded', 'Added 3 sample Rx medicines to your cart.', 'success');
       this.isScanning = false;
 
       setTimeout(() => {
         if (wrap) wrap.style.display = 'none';
-      }, 3500);
-    }, 2600);
+      }, 2500);
+    }, 900);
   }
 
   addToCart(item) {
-    const existing = this.cart.find(c => c.name.toLowerCase() === item.name.toLowerCase());
+    const existing = this.cart.find((c) => c.name.toLowerCase() === item.name.toLowerCase());
     if (existing) {
       existing.qty += (item.qty || 1);
     } else {
       this.cart.push({
         name: item.name,
         dosage: item.dosage || 'Standard Unit',
-        price: item.price || 50,
+        price: Number(item.price) || 50,
         qty: item.qty || 1
       });
     }
@@ -156,7 +304,7 @@ class PrescriptionModule {
         <div style="flex:1;">
           <div style="font-weight:800;color:var(--text-main);">${item.name}</div>
           <div style="font-size:0.75rem;color:var(--text-muted);">${item.dosage}</div>
-          <div style="font-weight:700;color:var(--primary);font-size:0.85rem;margin-top:2px;">₹${item.price} each</div>
+          <div style="font-weight:700;color:var(--primary);font-size:0.85rem;margin-top:2px;">₹${item.price.toFixed(2)} each</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <button class="cart-qty-btn" onclick="window.PrescriptionModule.updateQty(${idx}, -1)">-</button>
@@ -192,7 +340,6 @@ class PrescriptionModule {
         const grandTotal = document.getElementById('cartGrandTotal')?.textContent || '₹0.00';
         window.app.showToast('Order Placed Successfully', `Prescription dispatched to Apollo 24x7! Total: ${grandTotal}. ETA: ~25 mins.`, 'success');
 
-        // Clear cart after checkout
         this.cart = [];
         this.renderCart();
       });

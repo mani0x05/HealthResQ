@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MedPortal 108 - Emergency Ambulance & Medicine Network | HealthResQ</title>
+  <title>HealthResQ- Pharmacy & Medicine Network | HealthResQ</title>
   
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,12 +28,12 @@
           <span>Portal Home</span>
         </a>
 
-        <div class="brand-wrapper" onclick="window.app.switchTab('ambulance')">
+        <div class="brand-wrapper" onclick="window.app.switchTab('medicines')">
           <div class="brand-icon">
             <i class="fa-solid fa-heart-pulse"></i>
           </div>
           <div>
-            <div class="brand-title">Med<span>Portal</span> 108</div>
+            <div class="brand-title">Health<span>ResQ</span></div>
             <div class="brand-tag">Apex Emergency & Pharmacy Grid</div>
           </div>
         </div>
@@ -56,19 +56,14 @@
   <!-- Sticky Top Navigation Tabs -->
   <nav class="tabs-navigation">
     <div class="tabs-container">
-      <button class="nav-tab active" data-tab="ambulance">
-        <i class="fa-solid fa-truck-medical"></i>
-        <span>Ambulance Ride</span>
+      <button class="nav-tab active" data-tab="medicines">
+        <i class="fa-solid fa-prescription-bottle-medical"></i>
+        <span>Pharmacy & Drugs</span>
       </button>
 
       <button class="nav-tab" data-tab="tracking">
         <i class="fa-solid fa-map-location-dot"></i>
         <span>Live GPS Tracking</span>
-      </button>
-
-      <button class="nav-tab" data-tab="medicines">
-        <i class="fa-solid fa-prescription-bottle-medical"></i>
-        <span>Pharmacy & Drugs</span>
       </button>
 
       <button class="nav-tab" data-tab="prescription">
@@ -86,189 +81,8 @@
   <!-- Main SPA Content Area -->
   <main class="spa-main">
 
-    <!-- ================= TAB 1: AMBULANCE IN-RIDE ================= -->
-    <section id="view-ambulance" class="tab-view active">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:24px;">
-        
-        <!-- Left: Ride Status & Telemetry -->
-        <div>
-          <div class="card-panel">
-            <div class="section-title-wrap">
-              <div class="section-title">
-                <i class="fa-solid fa-shield-heart"></i>
-                Active Ride Telemetry
-              </div>
-              <span id="rideStatusPill" class="badge-tag badge-danger">EN ROUTE</span>
-            </div>
-
-            <!-- Ride Code Joiner -->
-            <div style="display:flex;gap:10px;margin-bottom:20px;">
-              <input type="text" id="inputRideCode" value="RIDE-HYD-108" placeholder="Enter Ride Code" 
-                     style="flex:1;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);font-weight:700;font-size:0.95rem;text-transform:uppercase;">
-              <button id="btnJoinRide" class="btn-primary" style="padding:10px 18px;">
-                <i class="fa-solid fa-link"></i> Link Ride
-              </button>
-            </div>
-
-            <!-- Driver & Vehicle Details -->
-            <div style="background:#f8fafc;border-radius:var(--radius-md);padding:16px;border:1px solid var(--border);margin-bottom:20px;">
-              <div style="display:flex;align-items:center;gap:14px;">
-                <div style="width:52px;height:52px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--text-muted);">
-                  <i class="fa-solid fa-user-doctor"></i>
-                </div>
-                <div style="flex:1;">
-                  <div id="driverName" style="font-weight:800;font-size:1.1rem;color:var(--text-main);">Rajesh Goud</div>
-                  <div style="font-size:0.85rem;color:var(--text-muted);">Lead Paramedic & Emergency Driver</div>
-                  <div style="font-size:0.85rem;margin-top:2px;">
-                    <a id="driverPhone" href="tel:+919876543210" style="color:var(--secondary);font-weight:700;text-decoration:none;">
-                      <i class="fa-solid fa-phone"></i> +91-9876543210
-                    </a>
-                  </div>
-                </div>
-                <div style="text-align:right;">
-                  <span id="ambulanceNumber" style="font-family:monospace;font-weight:800;font-size:0.95rem;background:#fee2e2;color:var(--primary);padding:4px 8px;border-radius:6px;">
-                    TS-09-EM-1081
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Destination & ETA Card -->
-            <div style="background:#ffffff;border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;margin-bottom:20px;box-shadow:var(--shadow-sm);">
-              <div style="display:flex;align-items:center;justify-content:space-between;">
-                <div>
-                  <div style="font-size:0.8rem;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Destination Hospital</div>
-                  <div id="destHospitalName" style="font-size:1.1rem;font-weight:800;color:var(--text-main);margin-top:2px;">Apollo Hospitals - Jubilee Hills</div>
-                </div>
-                <div id="destHospitalEta" class="badge-tag badge-warning" style="font-size:0.95rem;padding:6px 14px;">
-                  ETA: ~5 min
-                </div>
-              </div>
-            </div>
-
-            <!-- Live Vitals Stream -->
-            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;text-align:center;">
-              <div style="background:#f1f5f9;padding:12px;border-radius:var(--radius-md);">
-                <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">HEART RATE</div>
-                <div id="vitalHeartRate" style="font-size:1.25rem;font-weight:800;color:var(--danger);margin-top:4px;">88 BPM</div>
-              </div>
-              <div style="background:#f1f5f9;padding:12px;border-radius:var(--radius-md);">
-                <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">BLOOD PRESSURE</div>
-                <div id="vitalBp" style="font-size:1.25rem;font-weight:800;color:var(--secondary);margin-top:4px;">124/82</div>
-              </div>
-              <div style="background:#f1f5f9;padding:12px;border-radius:var(--radius-md);">
-                <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">SPO2 OXYGEN</div>
-                <div id="vitalSpo2" style="font-size:1.25rem;font-weight:800;color:var(--success);margin-top:4px;">98%</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Right: Periodic Vitals Feedback & Hospital Rerouter -->
-        <div>
-          <!-- 60s Periodic Feedback Card -->
-          <div class="card-panel">
-            <div class="section-title-wrap">
-              <div class="section-title">
-                <i class="fa-solid fa-notes-medical"></i>
-                In-Ride Vitals Check
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-muted);">
-                <span>Next due in:</span>
-                <span id="feedbackTimerBadge" class="badge-tag badge-warning" style="font-weight:800;">60s</span>
-              </div>
-            </div>
-
-            <form id="formInRideFeedback">
-              <!-- Pain Scale Slider -->
-              <div style="margin-bottom:16px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <label style="font-size:0.88rem;font-weight:700;">Pain Severity Scale (1 - 10)</label>
-                  <span id="painValueBadge" class="badge-tag badge-warning">4</span>
-                </div>
-                <input type="range" id="inputPainScale" min="1" max="10" value="4" style="width:100%;accent-color:var(--primary);">
-              </div>
-
-              <!-- Consciousness -->
-              <div style="margin-bottom:16px;">
-                <label style="display:block;font-size:0.88rem;font-weight:700;margin-bottom:6px;">Patient Consciousness</label>
-                <select id="selectConsciousness" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:var(--radius-md);font-weight:600;">
-                  <option value="alert">Alert & Responsive</option>
-                  <option value="voice">Responds to Voice</option>
-                  <option value="pain">Responds Only to Pain</option>
-                  <option value="unresponsive">Unresponsive</option>
-                </select>
-              </div>
-
-              <!-- Breathing -->
-              <div style="margin-bottom:16px;">
-                <label style="display:block;font-size:0.88rem;font-weight:700;margin-bottom:6px;">Breathing Status</label>
-                <select id="selectBreathing" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:var(--radius-md);font-weight:600;">
-                  <option value="normal">Normal & Stable</option>
-                  <option value="shallow">Shallow / Rapid</option>
-                  <option value="labored">Labored / Dyspnea</option>
-                  <option value="none">Severe Respiratory Distress</option>
-                </select>
-              </div>
-
-              <!-- Emergency Notes -->
-              <div style="margin-bottom:18px;">
-                <label style="display:block;font-size:0.88rem;font-weight:700;margin-bottom:6px;">Paramedic / Patient Notes</label>
-                <input type="text" id="inputFeedbackNotes" placeholder="e.g. Chest discomfort improving with oxygen" 
-                       style="width:100%;padding:10px;border:1px solid var(--border);border-radius:var(--radius-md);font-size:0.88rem;">
-              </div>
-
-              <button type="submit" class="btn-primary" style="width:100%;">
-                <i class="fa-solid fa-paper-plane"></i> Submit Vitals to Trauma Command
-              </button>
-            </form>
-          </div>
-
-          <!-- Nearby Hospital Rerouter (Within 20km) -->
-          <div class="card-panel">
-            <div class="section-title-wrap">
-              <div class="section-title">
-                <i class="fa-solid fa-hospital-user"></i>
-                Reroute Destination (Within 20 KM)
-              </div>
-            </div>
-            <div id="nearbyHospitalsList">
-              <!-- Rendered dynamically by AmbulanceModule -->
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= TAB 2: LIVE TRACKING ================= -->
-    <section id="view-tracking" class="tab-view">
-      <div class="card-panel" style="position:relative;padding:0;overflow:hidden;">
-        <!-- Dynamic ETA countdown pill -->
-        <div id="etaPill" class="eta-pill">
-          <i class="fa-solid fa-route"></i>
-          <span id="etaPillText">ETA: ~5 MINS</span>
-        </div>
-
-        <!-- Leaflet Map Container -->
-        <div id="trackingMap"></div>
-      </div>
-      
-      <div style="display:flex;justify-content:space-between;align-items:center;background:#ffffff;padding:16px 24px;border-radius:var(--radius-md);border:1px solid var(--border);flex-wrap:wrap;gap:12px;">
-        <div style="display:flex;gap:20px;font-size:0.9rem;flex-wrap:wrap;">
-          <div><i class="fa-solid fa-circle" style="color:var(--primary);font-size:0.6rem;"></i> <strong>Vehicle:</strong> TS-09-EM-1081</div>
-          <div><i class="fa-solid fa-location-arrow" style="color:var(--secondary);font-size:0.8rem;"></i> <strong>Speed:</strong> 48 km/h</div>
-          <div><i class="fa-solid fa-signal" style="color:var(--success);font-size:0.8rem;"></i> <strong>Telemetry:</strong> Live GPS Active</div>
-        </div>
-        <button class="btn-outline" onclick="window.TrackingModule.playArrivalChime()">
-          <i class="fa-solid fa-volume-high"></i> Test Arrival Chime
-        </button>
-      </div>
-    </section>
-
-    <!-- ================= TAB 3: MEDICINES & PHARMACIES ================= -->
-    <section id="view-medicines" class="tab-view">
+    <!-- ================= TAB 1: MEDICINES & PHARMACIES ================= -->
+    <section id="view-medicines" class="tab-view active">
       <div style="display:grid;grid-template-columns:360px 1fr;gap:24px;">
         
         <!-- Left: Search & Filter Panel -->
@@ -316,7 +130,32 @@
       </div>
     </section>
 
-    <!-- ================= TAB 4: PRESCRIPTION OCR ================= -->
+    <!-- ================= TAB 2: LIVE TRACKING ================= -->
+    <section id="view-tracking" class="tab-view">
+      <div class="card-panel" style="position:relative;padding:0;overflow:hidden;">
+        <!-- Dynamic ETA countdown pill -->
+        <div id="etaPill" class="eta-pill">
+          <i class="fa-solid fa-route"></i>
+          <span id="etaPillText">ETA: ~5 MINS</span>
+        </div>
+
+        <!-- Leaflet Map Container -->
+        <div id="trackingMap"></div>
+      </div>
+      
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#ffffff;padding:16px 24px;border-radius:var(--radius-md);border:1px solid var(--border);flex-wrap:wrap;gap:12px;">
+        <div style="display:flex;gap:20px;font-size:0.9rem;flex-wrap:wrap;">
+          <div><i class="fa-solid fa-circle" style="color:var(--primary);font-size:0.6rem;"></i> <strong>Vehicle:</strong> TS-09-EM-1081</div>
+          <div><i class="fa-solid fa-location-arrow" style="color:var(--secondary);font-size:0.8rem;"></i> <strong>Speed:</strong> 48 km/h</div>
+          <div><i class="fa-solid fa-signal" style="color:var(--success);font-size:0.8rem;"></i> <strong>Telemetry:</strong> Live GPS Active</div>
+        </div>
+        <button class="btn-outline" onclick="window.TrackingModule.playArrivalChime()">
+          <i class="fa-solid fa-volume-high"></i> Test Arrival Chime
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: PRESCRIPTION OCR ================= -->
     <section id="view-prescription" class="tab-view">
       <div style="display:grid;grid-template-columns:1fr 400px;gap:24px;">
         
@@ -402,7 +241,7 @@
       </div>
     </section>
 
-    <!-- ================= TAB 5: CAMERA DRUG SCANNER ================= -->
+    <!-- ================= TAB 4: CAMERA DRUG SCANNER ================= -->
     <section id="view-camera" class="tab-view">
       <div style="max-width:680px;margin:0 auto;">
         
@@ -484,8 +323,8 @@
 
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="app.js"></script>
-  <script src="modules/ambulance.js"></script>
   <script src="modules/tracking.js"></script>
   <script src="modules/medicines.js"></script>
   <script src="modules/prescription.js"></script>

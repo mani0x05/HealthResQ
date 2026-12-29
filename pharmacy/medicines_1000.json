@@ -1,0 +1,7002 @@
+[
+  {
+    "id": 1,
+    "name": "Paracetamol",
+    "dosage": "500mg (10 Tabs)",
+    "category": "Fever & Pain",
+    "price": 20.0
+  },
+  {
+    "id": 2,
+    "name": "Dolo 650",
+    "dosage": "Paracetamol 650mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 32.0
+  },
+  {
+    "id": 3,
+    "name": "Crocin Advance",
+    "dosage": "Paracetamol 500mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 28.0
+  },
+  {
+    "id": 4,
+    "name": "Calpol 500",
+    "dosage": "Paracetamol 500mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 24.0
+  },
+  {
+    "id": 5,
+    "name": "Calpol 650",
+    "dosage": "Paracetamol 650mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 31.0
+  },
+  {
+    "id": 6,
+    "name": "Pacimol 500",
+    "dosage": "Paracetamol 500mg (10 Tabs)",
+    "category": "Fever & Pain",
+    "price": 18.0
+  },
+  {
+    "id": 7,
+    "name": "Sumo L",
+    "dosage": "Paracetamol 650mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 30.0
+  },
+  {
+    "id": 8,
+    "name": "Pyrigesic 650",
+    "dosage": "Paracetamol 650mg (10 Tabs)",
+    "category": "Fever & Pain",
+    "price": 22.0
+  },
+  {
+    "id": 9,
+    "name": "Cetirizine",
+    "dosage": "10mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 20.0
+  },
+  {
+    "id": 10,
+    "name": "Cetzine",
+    "dosage": "Cetirizine 10mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 22.0
+  },
+  {
+    "id": 11,
+    "name": "Okacet",
+    "dosage": "Cetirizine 10mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 19.0
+  },
+  {
+    "id": 12,
+    "name": "Alerid",
+    "dosage": "Cetirizine 10mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 21.0
+  },
+  {
+    "id": 13,
+    "name": "Levocetirizine",
+    "dosage": "5mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 35.0
+  },
+  {
+    "id": 14,
+    "name": "Levocet",
+    "dosage": "Levocetirizine 5mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 42.0
+  },
+  {
+    "id": 15,
+    "name": "Xyzal",
+    "dosage": "Levocetirizine 5mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 75.0
+  },
+  {
+    "id": 16,
+    "name": "Allegra 120",
+    "dosage": "Fexofenadine 120mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 185.0
+  },
+  {
+    "id": 17,
+    "name": "Allegra 180",
+    "dosage": "Fexofenadine 180mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 225.0
+  },
+  {
+    "id": 18,
+    "name": "Montair LC",
+    "dosage": "Montelukast + Levocetirizine (10 Tabs)",
+    "category": "Allergy",
+    "price": 195.0
+  },
+  {
+    "id": 19,
+    "name": "Montek LC",
+    "dosage": "Montelukast + Levocetirizine (10 Tabs)",
+    "category": "Allergy",
+    "price": 180.0
+  },
+  {
+    "id": 20,
+    "name": "Monticope",
+    "dosage": "Montelukast + Levocetirizine (10 Tabs)",
+    "category": "Allergy",
+    "price": 110.0
+  },
+  {
+    "id": 21,
+    "name": "Omeprazole",
+    "dosage": "20mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 65.0
+  },
+  {
+    "id": 22,
+    "name": "Omez",
+    "dosage": "Omeprazole 20mg (20 Caps)",
+    "category": "Acidity & GERD",
+    "price": 62.0
+  },
+  {
+    "id": 23,
+    "name": "Omez D",
+    "dosage": "Omeprazole + Domperidone (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 175.0
+  },
+  {
+    "id": 24,
+    "name": "Ocid 20",
+    "dosage": "Omeprazole 20mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 55.0
+  },
+  {
+    "id": 25,
+    "name": "Pantoprazole",
+    "dosage": "40mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 95.0
+  },
+  {
+    "id": 26,
+    "name": "Pan 40",
+    "dosage": "Pantoprazole 40mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 145.0
+  },
+  {
+    "id": 27,
+    "name": "Pan D",
+    "dosage": "Pantoprazole + Domperidone (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 199.0
+  },
+  {
+    "id": 28,
+    "name": "Pantocid 40",
+    "dosage": "Pantoprazole 40mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 140.0
+  },
+  {
+    "id": 29,
+    "name": "Pantocid DSR",
+    "dosage": "Pantoprazole + Domperidone (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 210.0
+  },
+  {
+    "id": 30,
+    "name": "Rabeprazole",
+    "dosage": "20mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 75.0
+  },
+  {
+    "id": 31,
+    "name": "Razo 20",
+    "dosage": "Rabeprazole 20mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 185.0
+  },
+  {
+    "id": 32,
+    "name": "Rablet 20",
+    "dosage": "Rabeprazole 20mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 160.0
+  },
+  {
+    "id": 33,
+    "name": "Rablet D",
+    "dosage": "Rabeprazole + Domperidone (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 195.0
+  },
+  {
+    "id": 34,
+    "name": "Esomeprazole",
+    "dosage": "40mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 110.0
+  },
+  {
+    "id": 35,
+    "name": "Nexpro 40",
+    "dosage": "Esomeprazole 40mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 155.0
+  },
+  {
+    "id": 36,
+    "name": "Sompraz 40",
+    "dosage": "Esomeprazole 40mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 165.0
+  },
+  {
+    "id": 37,
+    "name": "Ranitidine",
+    "dosage": "150mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 18.0
+  },
+  {
+    "id": 38,
+    "name": "Aciloc 150",
+    "dosage": "Ranitidine 150mg (30 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 45.0
+  },
+  {
+    "id": 39,
+    "name": "Rantac 150",
+    "dosage": "Ranitidine 150mg (30 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 42.0
+  },
+  {
+    "id": 40,
+    "name": "Gelusil MPS",
+    "dosage": "Antacid Syrup (200ml)",
+    "category": "Acidity & GERD",
+    "price": 125.0
+  },
+  {
+    "id": 41,
+    "name": "Digene Gel",
+    "dosage": "Antacid Syrup Mint (200ml)",
+    "category": "Acidity & GERD",
+    "price": 138.0
+  },
+  {
+    "id": 42,
+    "name": "Azithromycin",
+    "dosage": "500mg (5 Tabs)",
+    "category": "Antibiotic",
+    "price": 115.0
+  },
+  {
+    "id": 43,
+    "name": "Azithral 500",
+    "dosage": "Azithromycin 500mg (5 Tabs)",
+    "category": "Antibiotic",
+    "price": 120.0
+  },
+  {
+    "id": 44,
+    "name": "Azee 500",
+    "dosage": "Azithromycin 500mg (5 Tabs)",
+    "category": "Antibiotic",
+    "price": 118.0
+  },
+  {
+    "id": 45,
+    "name": "Amoxicillin",
+    "dosage": "500mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 78.0
+  },
+  {
+    "id": 46,
+    "name": "Mox 500",
+    "dosage": "Amoxicillin 500mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 110.0
+  },
+  {
+    "id": 47,
+    "name": "Novamox 500",
+    "dosage": "Amoxicillin 500mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 105.0
+  },
+  {
+    "id": 48,
+    "name": "Augmentin 625",
+    "dosage": "Amoxicillin + Clavulanate (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 185.0
+  },
+  {
+    "id": 49,
+    "name": "Moxikind CV 625",
+    "dosage": "Amoxicillin + Clavulanate (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 165.0
+  },
+  {
+    "id": 50,
+    "name": "Clavam 625",
+    "dosage": "Amoxicillin + Clavulanate (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 190.0
+  },
+  {
+    "id": 51,
+    "name": "Cefixime",
+    "dosage": "200mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 105.0
+  },
+  {
+    "id": 52,
+    "name": "Taxim O 200",
+    "dosage": "Cefixime 200mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 115.0
+  },
+  {
+    "id": 53,
+    "name": "Zifi 200",
+    "dosage": "Cefixime 200mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 112.0
+  },
+  {
+    "id": 54,
+    "name": "Ciprofloxacin",
+    "dosage": "500mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 48.0
+  },
+  {
+    "id": 55,
+    "name": "Ciplox 500",
+    "dosage": "Ciprofloxacin 500mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 52.0
+  },
+  {
+    "id": 56,
+    "name": "Ofloxacin",
+    "dosage": "200mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 68.0
+  },
+  {
+    "id": 57,
+    "name": "Oflox 200",
+    "dosage": "Ofloxacin 200mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 75.0
+  },
+  {
+    "id": 58,
+    "name": "Oflox OZ",
+    "dosage": "Ofloxacin + Ornidazole (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 135.0
+  },
+  {
+    "id": 59,
+    "name": "Doxycycline",
+    "dosage": "100mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 60.0
+  },
+  {
+    "id": 60,
+    "name": "Doxt SL",
+    "dosage": "Doxycycline 100mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 95.0
+  },
+  {
+    "id": 61,
+    "name": "Metronidazole",
+    "dosage": "400mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 24.0
+  },
+  {
+    "id": 62,
+    "name": "Flagyl 400",
+    "dosage": "Metronidazole 400mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 28.0
+  },
+  {
+    "id": 63,
+    "name": "Cefuroxime",
+    "dosage": "500mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 320.0
+  },
+  {
+    "id": 64,
+    "name": "Ceftum 500",
+    "dosage": "Cefuroxime 500mg (4 Tabs)",
+    "category": "Antibiotic",
+    "price": 195.0
+  },
+  {
+    "id": 65,
+    "name": "Ibuprofen",
+    "dosage": "400mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 30.0
+  },
+  {
+    "id": 66,
+    "name": "Brufen 400",
+    "dosage": "Ibuprofen 400mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 32.0
+  },
+  {
+    "id": 67,
+    "name": "Combiflam",
+    "dosage": "Ibuprofen + Paracetamol (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 48.0
+  },
+  {
+    "id": 68,
+    "name": "Ibugesic Plus",
+    "dosage": "Ibuprofen + Paracetamol (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 45.0
+  },
+  {
+    "id": 69,
+    "name": "Diclofenac",
+    "dosage": "50mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 25.0
+  },
+  {
+    "id": 70,
+    "name": "Voveran 50",
+    "dosage": "Diclofenac 50mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 95.0
+  },
+  {
+    "id": 71,
+    "name": "Aceclofenac",
+    "dosage": "100mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 42.0
+  },
+  {
+    "id": 72,
+    "name": "Zerodol SP",
+    "dosage": "Aceclofenac + Paracetamol + Serratio (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 118.0
+  },
+  {
+    "id": 73,
+    "name": "Zerodol P",
+    "dosage": "Aceclofenac + Paracetamol (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 65.0
+  },
+  {
+    "id": 74,
+    "name": "Hifenac P",
+    "dosage": "Aceclofenac + Paracetamol (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 92.0
+  },
+  {
+    "id": 75,
+    "name": "Naproxen",
+    "dosage": "500mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 85.0
+  },
+  {
+    "id": 76,
+    "name": "Naprosyn 500",
+    "dosage": "Naproxen 500mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 130.0
+  },
+  {
+    "id": 77,
+    "name": "Etoricoxib",
+    "dosage": "90mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 145.0
+  },
+  {
+    "id": 78,
+    "name": "Nucoxia 90",
+    "dosage": "Etoricoxib 90mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 220.0
+  },
+  {
+    "id": 79,
+    "name": "Metformin",
+    "dosage": "500mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 28.0
+  },
+  {
+    "id": 80,
+    "name": "Glycomet 500",
+    "dosage": "Metformin 500mg (20 Tabs)",
+    "category": "Diabetes",
+    "price": 42.0
+  },
+  {
+    "id": 81,
+    "name": "Glycomet GP 1",
+    "dosage": "Glimepiride + Metformin (15 Tabs)",
+    "category": "Diabetes",
+    "price": 125.0
+  },
+  {
+    "id": 82,
+    "name": "Glycomet GP 2",
+    "dosage": "Glimepiride + Metformin (15 Tabs)",
+    "category": "Diabetes",
+    "price": 185.0
+  },
+  {
+    "id": 83,
+    "name": "Glimepiride",
+    "dosage": "2mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 55.0
+  },
+  {
+    "id": 84,
+    "name": "Amaryl 1mg",
+    "dosage": "Glimepiride 1mg (15 Tabs)",
+    "category": "Diabetes",
+    "price": 85.0
+  },
+  {
+    "id": 85,
+    "name": "Amaryl 2mg",
+    "dosage": "Glimepiride 2mg (15 Tabs)",
+    "category": "Diabetes",
+    "price": 145.0
+  },
+  {
+    "id": 86,
+    "name": "Sitagliptin",
+    "dosage": "100mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 160.0
+  },
+  {
+    "id": 87,
+    "name": "Janumet 50/500",
+    "dosage": "Sitagliptin + Metformin (15 Tabs)",
+    "category": "Diabetes",
+    "price": 295.0
+  },
+  {
+    "id": 88,
+    "name": "Teneligliptin",
+    "dosage": "20mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 95.0
+  },
+  {
+    "id": 89,
+    "name": "Ziten 20",
+    "dosage": "Teneligliptin 20mg (15 Tabs)",
+    "category": "Diabetes",
+    "price": 165.0
+  },
+  {
+    "id": 90,
+    "name": "Amlodipine",
+    "dosage": "5mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 38.0
+  },
+  {
+    "id": 91,
+    "name": "Amlong 5",
+    "dosage": "Amlodipine 5mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 48.0
+  },
+  {
+    "id": 92,
+    "name": "Telmisartan",
+    "dosage": "40mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 75.0
+  },
+  {
+    "id": 93,
+    "name": "Telma 40",
+    "dosage": "Telmisartan 40mg (30 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 240.0
+  },
+  {
+    "id": 94,
+    "name": "Telma H",
+    "dosage": "Telmisartan + HCTZ (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 215.0
+  },
+  {
+    "id": 95,
+    "name": "Losartan",
+    "dosage": "50mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 52.0
+  },
+  {
+    "id": 96,
+    "name": "Losar 50",
+    "dosage": "Losartan 50mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 110.0
+  },
+  {
+    "id": 97,
+    "name": "Metoprolol",
+    "dosage": "50mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 65.0
+  },
+  {
+    "id": 98,
+    "name": "Metolar XR 50",
+    "dosage": "Metoprolol 50mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 120.0
+  },
+  {
+    "id": 99,
+    "name": "Atorvastatin",
+    "dosage": "10mg (15 Tabs)",
+    "category": "Cholesterol",
+    "price": 75.0
+  },
+  {
+    "id": 100,
+    "name": "Atorva 10",
+    "dosage": "Atorvastatin 10mg (15 Tabs)",
+    "category": "Cholesterol",
+    "price": 88.0
+  },
+  {
+    "id": 101,
+    "name": "Atorva 20",
+    "dosage": "Atorvastatin 20mg (15 Tabs)",
+    "category": "Cholesterol",
+    "price": 165.0
+  },
+  {
+    "id": 102,
+    "name": "Rosuvastatin",
+    "dosage": "10mg (10 Tabs)",
+    "category": "Cholesterol",
+    "price": 95.0
+  },
+  {
+    "id": 103,
+    "name": "Rosuvas 10",
+    "dosage": "Rosuvastatin 10mg (15 Tabs)",
+    "category": "Cholesterol",
+    "price": 210.0
+  },
+  {
+    "id": 104,
+    "name": "Ecosprin 75",
+    "dosage": "Aspirin 75mg (14 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 6.0
+  },
+  {
+    "id": 105,
+    "name": "Ecosprin AV 75",
+    "dosage": "Aspirin + Atorvastatin (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 58.0
+  },
+  {
+    "id": 106,
+    "name": "Clopidogrel",
+    "dosage": "75mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 95.0
+  },
+  {
+    "id": 107,
+    "name": "Clopilet 75",
+    "dosage": "Clopidogrel 75mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 112.0
+  },
+  {
+    "id": 108,
+    "name": "Levothyroxine",
+    "dosage": "50mcg (100 Tabs)",
+    "category": "Thyroid",
+    "price": 115.0
+  },
+  {
+    "id": 109,
+    "name": "Thyronorm 50",
+    "dosage": "Levothyroxine 50mcg (120 Tabs)",
+    "category": "Thyroid",
+    "price": 132.0
+  },
+  {
+    "id": 110,
+    "name": "Thyronorm 75",
+    "dosage": "Levothyroxine 75mcg (120 Tabs)",
+    "category": "Thyroid",
+    "price": 155.0
+  },
+  {
+    "id": 111,
+    "name": "Thyronorm 100",
+    "dosage": "Levothyroxine 100mcg (120 Tabs)",
+    "category": "Thyroid",
+    "price": 168.0
+  },
+  {
+    "id": 112,
+    "name": "Eltroxin 50",
+    "dosage": "Levothyroxine 50mcg (120 Tabs)",
+    "category": "Thyroid",
+    "price": 128.0
+  },
+  {
+    "id": 113,
+    "name": "Vitamin C",
+    "dosage": "500mg (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 35.0
+  },
+  {
+    "id": 114,
+    "name": "Limcee",
+    "dosage": "Vitamin C 500mg (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 25.0
+  },
+  {
+    "id": 115,
+    "name": "Celin 500",
+    "dosage": "Vitamin C 500mg (25 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 42.0
+  },
+  {
+    "id": 116,
+    "name": "Becosules",
+    "dosage": "B-Complex + Vitamin C (20 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 55.0
+  },
+  {
+    "id": 117,
+    "name": "Neurobion Forte",
+    "dosage": "Vitamin B12 + B-Complex (30 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 42.0
+  },
+  {
+    "id": 118,
+    "name": "Shelcal 500",
+    "dosage": "Calcium + Vitamin D3 (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 138.0
+  },
+  {
+    "id": 119,
+    "name": "Calcimax Forte",
+    "dosage": "Calcium + Magnesium + D3 (30 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 215.0
+  },
+  {
+    "id": 120,
+    "name": "Uprise D3 60K",
+    "dosage": "Cholecalciferol 60000 IU (4 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 132.0
+  },
+  {
+    "id": 121,
+    "name": "Zincovit",
+    "dosage": "Multivitamin + Zinc (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 110.0
+  },
+  {
+    "id": 122,
+    "name": "Revital H",
+    "dosage": "Multivitamin (10 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 115.0
+  },
+  {
+    "id": 123,
+    "name": "Supradyn Daily",
+    "dosage": "Multivitamin (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 58.0
+  },
+  {
+    "id": 124,
+    "name": "Evion 400",
+    "dosage": "Vitamin E 400mg (10 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 38.0
+  },
+  {
+    "id": 125,
+    "name": "Ondansetron",
+    "dosage": "4mg (10 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 42.0
+  },
+  {
+    "id": 126,
+    "name": "Emeset 4",
+    "dosage": "Ondansetron 4mg (10 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 58.0
+  },
+  {
+    "id": 127,
+    "name": "Domperidone",
+    "dosage": "10mg (10 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 28.0
+  },
+  {
+    "id": 128,
+    "name": "Domstal 10",
+    "dosage": "Domperidone 10mg (10 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 34.0
+  },
+  {
+    "id": 129,
+    "name": "Loperamide",
+    "dosage": "2mg (10 Tabs)",
+    "category": "Digestive",
+    "price": 22.0
+  },
+  {
+    "id": 130,
+    "name": "Eldoper",
+    "dosage": "Loperamide 2mg (10 Caps)",
+    "category": "Digestive",
+    "price": 26.0
+  },
+  {
+    "id": 131,
+    "name": "ORS Electral",
+    "dosage": "Oral Rehydration Salts (21.8g)",
+    "category": "Hydration",
+    "price": 22.0
+  },
+  {
+    "id": 132,
+    "name": "Enterogermina",
+    "dosage": "Probiotic Respules (5x5ml)",
+    "category": "Digestive",
+    "price": 265.0
+  },
+  {
+    "id": 133,
+    "name": "Econorm",
+    "dosage": "Saccharomyces boulardii (1 Sachet)",
+    "category": "Digestive",
+    "price": 55.0
+  },
+  {
+    "id": 134,
+    "name": "Duphalac",
+    "dosage": "Lactulose Syrup (150ml)",
+    "category": "Digestive",
+    "price": 185.0
+  },
+  {
+    "id": 135,
+    "name": "Cremaffin Plus",
+    "dosage": "Laxative Syrup (225ml)",
+    "category": "Digestive",
+    "price": 260.0
+  },
+  {
+    "id": 136,
+    "name": "Meftal Spas",
+    "dosage": "Mefenamic Acid + Dicyclomine (10 Tabs)",
+    "category": "Pain & Cramps",
+    "price": 52.0
+  },
+  {
+    "id": 137,
+    "name": "Cyclopam",
+    "dosage": "Dicyclomine + Paracetamol (10 Tabs)",
+    "category": "Pain & Cramps",
+    "price": 58.0
+  },
+  {
+    "id": 138,
+    "name": "Drotin M",
+    "dosage": "Drotaverine + Mefenamic Acid (10 Tabs)",
+    "category": "Pain & Cramps",
+    "price": 125.0
+  },
+  {
+    "id": 139,
+    "name": "Sinarest",
+    "dosage": "Paracetamol + Phenylephrine + CPM (10 Tabs)",
+    "category": "Cold & Cough",
+    "price": 68.0
+  },
+  {
+    "id": 140,
+    "name": "Cheston Cold",
+    "dosage": "Cetirizine + Paracetamol + Phenylephrine (10 Tabs)",
+    "category": "Cold & Cough",
+    "price": 58.0
+  },
+  {
+    "id": 141,
+    "name": "Wikoryl",
+    "dosage": "Cold Relief (10 Tabs)",
+    "category": "Cold & Cough",
+    "price": 55.0
+  },
+  {
+    "id": 142,
+    "name": "Ascoril LS",
+    "dosage": "Expectorant Syrup (100ml)",
+    "category": "Cold & Cough",
+    "price": 128.0
+  },
+  {
+    "id": 143,
+    "name": "Benadryl DR",
+    "dosage": "Dry Cough Syrup (100ml)",
+    "category": "Cold & Cough",
+    "price": 132.0
+  },
+  {
+    "id": 144,
+    "name": "Grilinctus",
+    "dosage": "Cough Syrup (100ml)",
+    "category": "Cold & Cough",
+    "price": 125.0
+  },
+  {
+    "id": 145,
+    "name": "Alex Syrup",
+    "dosage": "Dry Cough Syrup (100ml)",
+    "category": "Cold & Cough",
+    "price": 135.0
+  },
+  {
+    "id": 146,
+    "name": "Otrivin Oxy",
+    "dosage": "Oxymetazoline Nasal Spray (10ml)",
+    "category": "Cold & Cough",
+    "price": 98.0
+  },
+  {
+    "id": 147,
+    "name": "Salbutamol",
+    "dosage": "4mg (10 Tabs)",
+    "category": "Respiratory",
+    "price": 16.0
+  },
+  {
+    "id": 148,
+    "name": "Asthalin Inhaler",
+    "dosage": "Salbutamol 100mcg (200 MD)",
+    "category": "Respiratory",
+    "price": 165.0
+  },
+  {
+    "id": 149,
+    "name": "Budecort Inhaler",
+    "dosage": "Budesonide 200mcg (200 MD)",
+    "category": "Respiratory",
+    "price": 345.0
+  },
+  {
+    "id": 150,
+    "name": "Foracort 200",
+    "dosage": "Formoterol + Budesonide (120 MD)",
+    "category": "Respiratory",
+    "price": 390.0
+  },
+  {
+    "id": 151,
+    "name": "Betadine",
+    "dosage": "Povidone Iodine Ointment (20g)",
+    "category": "First Aid & Skin",
+    "price": 115.0
+  },
+  {
+    "id": 152,
+    "name": "Soframycin",
+    "dosage": "Framycetin Skin Cream (30g)",
+    "category": "First Aid & Skin",
+    "price": 58.0
+  },
+  {
+    "id": 153,
+    "name": "Neosporin",
+    "dosage": "Antibiotic Powder (10g)",
+    "category": "First Aid & Skin",
+    "price": 85.0
+  },
+  {
+    "id": 154,
+    "name": "Burnol",
+    "dosage": "Antiseptic Burn Cream (20g)",
+    "category": "First Aid & Skin",
+    "price": 75.0
+  },
+  {
+    "id": 155,
+    "name": "Volini Gel",
+    "dosage": "Diclofenac Pain Relief Gel (30g)",
+    "category": "Pain & Inflammation",
+    "price": 115.0
+  },
+  {
+    "id": 156,
+    "name": "Moov Cream",
+    "dosage": "Pain Relief Cream (30g)",
+    "category": "Pain & Inflammation",
+    "price": 125.0
+  },
+  {
+    "id": 157,
+    "name": "Candid B",
+    "dosage": "Clotrimazole + Beclomethasone (20g)",
+    "category": "First Aid & Skin",
+    "price": 145.0
+  },
+  {
+    "id": 158,
+    "name": "Fluconazole",
+    "dosage": "150mg (1 Tab)",
+    "category": "Antifungal",
+    "price": 18.0
+  },
+  {
+    "id": 159,
+    "name": "Forcan 150",
+    "dosage": "Fluconazole 150mg (1 Tab)",
+    "category": "Antifungal",
+    "price": 20.0
+  },
+  {
+    "id": 160,
+    "name": "Itraconazole",
+    "dosage": "100mg (10 Caps)",
+    "category": "Antifungal",
+    "price": 140.0
+  },
+  {
+    "id": 161,
+    "name": "Canditral 100",
+    "dosage": "Itraconazole 100mg (10 Caps)",
+    "category": "Antifungal",
+    "price": 165.0
+  },
+  {
+    "id": 162,
+    "name": "Prednisolone",
+    "dosage": "10mg (10 Tabs)",
+    "category": "Steroid",
+    "price": 22.0
+  },
+  {
+    "id": 163,
+    "name": "Wysolone 10",
+    "dosage": "Prednisolone 10mg (15 Tabs)",
+    "category": "Steroid",
+    "price": 28.0
+  },
+  {
+    "id": 164,
+    "name": "Deflazacort",
+    "dosage": "6mg (10 Tabs)",
+    "category": "Steroid",
+    "price": 95.0
+  },
+  {
+    "id": 165,
+    "name": "Defcort 6",
+    "dosage": "Deflazacort 6mg (10 Tabs)",
+    "category": "Steroid",
+    "price": 125.0
+  },
+  {
+    "id": 166,
+    "name": "Alprazolam",
+    "dosage": "0.25mg (10 Tabs)",
+    "category": "Neurology",
+    "price": 28.0
+  },
+  {
+    "id": 167,
+    "name": "Escitalopram",
+    "dosage": "10mg (10 Tabs)",
+    "category": "Neurology",
+    "price": 85.0
+  },
+  {
+    "id": 168,
+    "name": "Gabapentin",
+    "dosage": "300mg (10 Caps)",
+    "category": "Neurology",
+    "price": 145.0
+  },
+  {
+    "id": 169,
+    "name": "Pregabalin",
+    "dosage": "75mg (10 Caps)",
+    "category": "Neurology",
+    "price": 155.0
+  },
+  {
+    "id": 170,
+    "name": "Moxifloxacin Eye Drops",
+    "dosage": "0.5% (5ml)",
+    "category": "Eye Care",
+    "price": 125.0
+  },
+  {
+    "id": 171,
+    "name": "Refresh Tears",
+    "dosage": "Carboxymethylcellulose (10ml)",
+    "category": "Eye Care",
+    "price": 155.0
+  },
+  {
+    "id": 172,
+    "name": "Ciplox Eye Drops",
+    "dosage": "Ciprofloxacin 0.3% (10ml)",
+    "category": "Eye Care",
+    "price": 24.0
+  },
+  {
+    "id": 173,
+    "name": "Apex Paracetamol 250mg",
+    "dosage": "Paracetamol 250mg (10 Tabs)",
+    "category": "Fever & Pain",
+    "price": 13.5
+  },
+  {
+    "id": 174,
+    "name": "Cipla Dolo 100mg",
+    "dosage": "Dolo 100mg (30g Gel)",
+    "category": "Fever & Pain",
+    "price": 30.4
+  },
+  {
+    "id": 175,
+    "name": "Sun Crocin 20mg",
+    "dosage": "Crocin 20mg (100ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 30.94
+  },
+  {
+    "id": 176,
+    "name": "DrReddy Calpol 1000mg",
+    "dosage": "Calpol 1000mg (10 Caps)",
+    "category": "Fever & Pain",
+    "price": 40.19
+  },
+  {
+    "id": 177,
+    "name": "Lupin Calpol 650mg",
+    "dosage": "Calpol 650mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 54.9
+  },
+  {
+    "id": 178,
+    "name": "Mankind Pacimol 40mg",
+    "dosage": "Pacimol 40mg (10ml Drops)",
+    "category": "Fever & Pain",
+    "price": 16.77
+  },
+  {
+    "id": 179,
+    "name": "Alkem Sumo 5mg",
+    "dosage": "Sumo 5mg (200ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 35.2
+  },
+  {
+    "id": 180,
+    "name": "Abbott Pyrigesic 500mg",
+    "dosage": "Pyrigesic 500mg (15 Caps)",
+    "category": "Fever & Pain",
+    "price": 33.0
+  },
+  {
+    "id": 181,
+    "name": "Zydus Cetirizine 200mg",
+    "dosage": "Cetirizine 200mg (20 Tabs)",
+    "category": "Allergy",
+    "price": 35.91
+  },
+  {
+    "id": 182,
+    "name": "Torrent Cetzine 10mg",
+    "dosage": "Cetzine 10mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 16.94
+  },
+  {
+    "id": 183,
+    "name": "Macleods Okacet 250mg",
+    "dosage": "Okacet 250mg (30g Gel)",
+    "category": "Allergy",
+    "price": 16.03
+  },
+  {
+    "id": 184,
+    "name": "Intas Alerid 100mg",
+    "dosage": "Alerid 100mg (100ml Syrup)",
+    "category": "Allergy",
+    "price": 20.75
+  },
+  {
+    "id": 185,
+    "name": "Glenmark Levocetirizine 20mg",
+    "dosage": "Levocetirizine 20mg (10 Caps)",
+    "category": "Allergy",
+    "price": 32.73
+  },
+  {
+    "id": 186,
+    "name": "Ipca Levocet 1000mg",
+    "dosage": "Levocet 1000mg (15 Tabs)",
+    "category": "Allergy",
+    "price": 89.52
+  },
+  {
+    "id": 187,
+    "name": "Micro Xyzal 650mg",
+    "dosage": "Xyzal 650mg (10ml Drops)",
+    "category": "Allergy",
+    "price": 109.11
+  },
+  {
+    "id": 188,
+    "name": "Emcure Allegra 40mg",
+    "dosage": "Allegra 40mg (200ml Syrup)",
+    "category": "Allergy",
+    "price": 284.71
+  },
+  {
+    "id": 189,
+    "name": "Alembic Allegra 5mg",
+    "dosage": "Allegra 5mg (15 Caps)",
+    "category": "Allergy",
+    "price": 208.41
+  },
+  {
+    "id": 190,
+    "name": "Aristo Montair 500mg",
+    "dosage": "Montair 500mg (20 Tabs)",
+    "category": "Allergy",
+    "price": 351.0
+  },
+  {
+    "id": 191,
+    "name": "Wockhardt Montek 200mg",
+    "dosage": "Montek 200mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 179.55
+  },
+  {
+    "id": 192,
+    "name": "Biocon Monticope 10mg",
+    "dosage": "Monticope 10mg (30g Gel)",
+    "category": "Allergy",
+    "price": 105.88
+  },
+  {
+    "id": 193,
+    "name": "Apex Omeprazole 250mg",
+    "dosage": "Omeprazole 250mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 57.04
+  },
+  {
+    "id": 194,
+    "name": "Cipla Omez 100mg",
+    "dosage": "Omez 100mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 51.83
+  },
+  {
+    "id": 195,
+    "name": "Sun Omez 20mg",
+    "dosage": "Omez 20mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 208.25
+  },
+  {
+    "id": 196,
+    "name": "DrReddy Ocid 1000mg",
+    "dosage": "Ocid 1000mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 96.3
+  },
+  {
+    "id": 197,
+    "name": "Lupin Pantoprazole 650mg",
+    "dosage": "Pantoprazole 650mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 228.33
+  },
+  {
+    "id": 198,
+    "name": "Mankind Pan 40mg",
+    "dosage": "Pan 40mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 176.18
+  },
+  {
+    "id": 199,
+    "name": "Alkem Pan 5mg",
+    "dosage": "Pan 5mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 221.19
+  },
+  {
+    "id": 200,
+    "name": "Abbott Pantocid 500mg",
+    "dosage": "Pantocid 500mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 140.0
+  },
+  {
+    "id": 201,
+    "name": "Zydus Pantocid 200mg",
+    "dosage": "Pantocid 200mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 261.84
+  },
+  {
+    "id": 202,
+    "name": "Torrent Rabeprazole 10mg",
+    "dosage": "Rabeprazole 10mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 75.08
+  },
+  {
+    "id": 203,
+    "name": "Macleods Razo 250mg",
+    "dosage": "Razo 250mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 137.36
+  },
+  {
+    "id": 204,
+    "name": "Intas Rablet 100mg",
+    "dosage": "Rablet 100mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 170.24
+  },
+  {
+    "id": 205,
+    "name": "Glenmark Rablet 20mg",
+    "dosage": "Rablet 20mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 190.61
+  },
+  {
+    "id": 206,
+    "name": "Ipca Esomeprazole 1000mg",
+    "dosage": "Esomeprazole 1000mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 318.2
+  },
+  {
+    "id": 207,
+    "name": "Micro Nexpro 650mg",
+    "dosage": "Nexpro 650mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 294.11
+  },
+  {
+    "id": 208,
+    "name": "Emcure Sompraz 40mg",
+    "dosage": "Sompraz 40mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 240.57
+  },
+  {
+    "id": 209,
+    "name": "Alembic Ranitidine 5mg",
+    "dosage": "Ranitidine 5mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 12.0
+  },
+  {
+    "id": 210,
+    "name": "Aristo Aciloc 500mg",
+    "dosage": "Aciloc 500mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 56.25
+  },
+  {
+    "id": 211,
+    "name": "Wockhardt Rantac 200mg",
+    "dosage": "Rantac 200mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 54.46
+  },
+  {
+    "id": 212,
+    "name": "Biocon Gelusil 10mg",
+    "dosage": "Gelusil 10mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 105.88
+  },
+  {
+    "id": 213,
+    "name": "Apex Digene 250mg",
+    "dosage": "Digene 250mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 130.41
+  },
+  {
+    "id": 214,
+    "name": "Cipla Azithromycin 100mg",
+    "dosage": "Azithromycin 100mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 100.51
+  },
+  {
+    "id": 215,
+    "name": "Sun Azithral 20mg",
+    "dosage": "Azithral 20mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 193.8
+  },
+  {
+    "id": 216,
+    "name": "DrReddy Azee 1000mg",
+    "dosage": "Azee 1000mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 269.48
+  },
+  {
+    "id": 217,
+    "name": "Lupin Amoxicillin 650mg",
+    "dosage": "Amoxicillin 650mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 177.61
+  },
+  {
+    "id": 218,
+    "name": "Mankind Mox 40mg",
+    "dosage": "Mox 40mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 89.1
+  },
+  {
+    "id": 219,
+    "name": "Alkem Novamox 5mg",
+    "dosage": "Novamox 5mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 81.05
+  },
+  {
+    "id": 220,
+    "name": "Abbott Augmentin 500mg",
+    "dosage": "Augmentin 500mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 240.5
+  },
+  {
+    "id": 221,
+    "name": "Zydus Moxikind 200mg",
+    "dosage": "Moxikind 200mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 181.05
+  },
+  {
+    "id": 222,
+    "name": "Torrent Clavam 10mg",
+    "dosage": "Clavam 10mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 204.82
+  },
+  {
+    "id": 223,
+    "name": "Macleods Cefixime 250mg",
+    "dosage": "Cefixime 250mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 81.51
+  },
+  {
+    "id": 224,
+    "name": "Intas Taxim 100mg",
+    "dosage": "Taxim 100mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 166.06
+  },
+  {
+    "id": 225,
+    "name": "Glenmark Zifi 20mg",
+    "dosage": "Zifi 20mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 142.8
+  },
+  {
+    "id": 226,
+    "name": "Ipca Ciprofloxacin 1000mg",
+    "dosage": "Ciprofloxacin 1000mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 131.54
+  },
+  {
+    "id": 227,
+    "name": "Micro Ciplox 650mg",
+    "dosage": "Ciplox 650mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 65.78
+  },
+  {
+    "id": 228,
+    "name": "Emcure Ofloxacin 40mg",
+    "dosage": "Ofloxacin 40mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 68.85
+  },
+  {
+    "id": 229,
+    "name": "Alembic Oflox 5mg",
+    "dosage": "Oflox 5mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 60.21
+  },
+  {
+    "id": 230,
+    "name": "Aristo Oflox 500mg",
+    "dosage": "Oflox 500mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 148.5
+  },
+  {
+    "id": 231,
+    "name": "Wockhardt Doxycycline 200mg",
+    "dosage": "Doxycycline 200mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 83.79
+  },
+  {
+    "id": 232,
+    "name": "Biocon Doxt 10mg",
+    "dosage": "Doxt 10mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 84.12
+  },
+  {
+    "id": 233,
+    "name": "Apex Metronidazole 250mg",
+    "dosage": "Metronidazole 250mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 30.78
+  },
+  {
+    "id": 234,
+    "name": "Cipla Flagyl 100mg",
+    "dosage": "Flagyl 100mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 31.92
+  },
+  {
+    "id": 235,
+    "name": "Sun Cefuroxime 20mg",
+    "dosage": "Cefuroxime 20mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 489.6
+  },
+  {
+    "id": 236,
+    "name": "DrReddy Ceftum 1000mg",
+    "dosage": "Ceftum 1000mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 296.89
+  },
+  {
+    "id": 237,
+    "name": "Lupin Ibuprofen 650mg",
+    "dosage": "Ibuprofen 650mg (30g Gel)",
+    "category": "Pain & Inflammation",
+    "price": 47.44
+  },
+  {
+    "id": 238,
+    "name": "Mankind Brufen 40mg",
+    "dosage": "Brufen 40mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 33.7
+  },
+  {
+    "id": 239,
+    "name": "Alkem Combiflam 5mg",
+    "dosage": "Combiflam 5mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 32.6
+  },
+  {
+    "id": 240,
+    "name": "Abbott Ibugesic 500mg",
+    "dosage": "Ibugesic 500mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 63.0
+  },
+  {
+    "id": 241,
+    "name": "Zydus Diclofenac 200mg",
+    "dosage": "Diclofenac 200mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 28.68
+  },
+  {
+    "id": 242,
+    "name": "Torrent Voveran 10mg",
+    "dosage": "Voveran 10mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 138.99
+  },
+  {
+    "id": 243,
+    "name": "Macleods Aceclofenac 250mg",
+    "dosage": "Aceclofenac 250mg (15 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 42.52
+  },
+  {
+    "id": 244,
+    "name": "Intas Zerodol 100mg",
+    "dosage": "Zerodol 100mg (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 161.42
+  },
+  {
+    "id": 245,
+    "name": "Glenmark Zerodol 20mg",
+    "dosage": "Zerodol 20mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 55.25
+  },
+  {
+    "id": 246,
+    "name": "Ipca Hifenac 1000mg",
+    "dosage": "Hifenac 1000mg (30g Gel)",
+    "category": "Pain & Inflammation",
+    "price": 175.09
+  },
+  {
+    "id": 247,
+    "name": "Micro Naproxen 650mg",
+    "dosage": "Naproxen 650mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 139.78
+  },
+  {
+    "id": 248,
+    "name": "Emcure Naprosyn 40mg",
+    "dosage": "Naprosyn 40mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 115.83
+  },
+  {
+    "id": 249,
+    "name": "Alembic Etoricoxib 5mg",
+    "dosage": "Etoricoxib 5mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 125.35
+  },
+  {
+    "id": 250,
+    "name": "Aristo Nucoxia 500mg",
+    "dosage": "Nucoxia 500mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 253.0
+  },
+  {
+    "id": 251,
+    "name": "Wockhardt Metformin 200mg",
+    "dosage": "Metformin 200mg (200ml Syrup)",
+    "category": "Diabetes",
+    "price": 53.07
+  },
+  {
+    "id": 252,
+    "name": "Biocon Glycomet 10mg",
+    "dosage": "Glycomet 10mg (15 Caps)",
+    "category": "Diabetes",
+    "price": 48.51
+  },
+  {
+    "id": 253,
+    "name": "Apex Glycomet 250mg",
+    "dosage": "Glycomet 250mg (20 Tabs)",
+    "category": "Diabetes",
+    "price": 151.88
+  },
+  {
+    "id": 254,
+    "name": "Cipla Glycomet 100mg",
+    "dosage": "Glycomet 100mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 140.6
+  },
+  {
+    "id": 255,
+    "name": "Sun Glimepiride 20mg",
+    "dosage": "Glimepiride 20mg (30g Gel)",
+    "category": "Diabetes",
+    "price": 58.44
+  },
+  {
+    "id": 256,
+    "name": "DrReddy Amaryl 1000mg",
+    "dosage": "Amaryl 1000mg (100ml Syrup)",
+    "category": "Diabetes",
+    "price": 168.24
+  },
+  {
+    "id": 257,
+    "name": "Lupin Amaryl 650mg",
+    "dosage": "Amaryl 650mg (10 Caps)",
+    "category": "Diabetes",
+    "price": 201.77
+  },
+  {
+    "id": 258,
+    "name": "Mankind Sitagliptin 40mg",
+    "dosage": "Sitagliptin 40mg (15 Tabs)",
+    "category": "Diabetes",
+    "price": 181.44
+  },
+  {
+    "id": 259,
+    "name": "Alkem Janumet 5mg",
+    "dosage": "Janumet 5mg (10ml Drops)",
+    "category": "Diabetes",
+    "price": 209.49
+  },
+  {
+    "id": 260,
+    "name": "Abbott Teneligliptin 500mg",
+    "dosage": "Teneligliptin 500mg (200ml Syrup)",
+    "category": "Diabetes",
+    "price": 180.5
+  },
+  {
+    "id": 261,
+    "name": "Zydus Ziten 200mg",
+    "dosage": "Ziten 200mg (15 Caps)",
+    "category": "Diabetes",
+    "price": 246.88
+  },
+  {
+    "id": 262,
+    "name": "Torrent Amlodipine 10mg",
+    "dosage": "Amlodipine 10mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 52.67
+  },
+  {
+    "id": 263,
+    "name": "Macleods Amlong 250mg",
+    "dosage": "Amlong 250mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 32.4
+  },
+  {
+    "id": 264,
+    "name": "Intas Telmisartan 100mg",
+    "dosage": "Telmisartan 100mg (30g Gel)",
+    "category": "Blood Pressure & Heart",
+    "price": 71.25
+  },
+  {
+    "id": 265,
+    "name": "Glenmark Telma 20mg",
+    "dosage": "Telma 20mg (100ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 265.2
+  },
+  {
+    "id": 266,
+    "name": "Ipca Telma 1000mg",
+    "dosage": "Telma 1000mg (10 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 360.07
+  },
+  {
+    "id": 267,
+    "name": "Micro Losartan 650mg",
+    "dosage": "Losartan 650mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 92.09
+  },
+  {
+    "id": 268,
+    "name": "Emcure Losar 40mg",
+    "dosage": "Losar 40mg (10ml Drops)",
+    "category": "Blood Pressure & Heart",
+    "price": 102.47
+  },
+  {
+    "id": 269,
+    "name": "Alembic Metoprolol 5mg",
+    "dosage": "Metoprolol 5mg (200ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 76.26
+  },
+  {
+    "id": 270,
+    "name": "Aristo Metolar 500mg",
+    "dosage": "Metolar 500mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 180.0
+  },
+  {
+    "id": 271,
+    "name": "Wockhardt Atorvastatin 200mg",
+    "dosage": "Atorvastatin 200mg (20 Tabs)",
+    "category": "Cholesterol",
+    "price": 134.66
+  },
+  {
+    "id": 272,
+    "name": "Biocon Atorva 10mg",
+    "dosage": "Atorva 10mg (10 Tabs)",
+    "category": "Cholesterol",
+    "price": 67.76
+  },
+  {
+    "id": 273,
+    "name": "Apex Atorva 250mg",
+    "dosage": "Atorva 250mg (30g Gel)",
+    "category": "Cholesterol",
+    "price": 139.22
+  },
+  {
+    "id": 274,
+    "name": "Cipla Rosuvastatin 100mg",
+    "dosage": "Rosuvastatin 100mg (100ml Syrup)",
+    "category": "Cholesterol",
+    "price": 93.86
+  },
+  {
+    "id": 275,
+    "name": "Sun Rosuvas 20mg",
+    "dosage": "Rosuvas 20mg (10 Caps)",
+    "category": "Cholesterol",
+    "price": 196.35
+  },
+  {
+    "id": 276,
+    "name": "DrReddy Ecosprin 1000mg",
+    "dosage": "Ecosprin 1000mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 12.79
+  },
+  {
+    "id": 277,
+    "name": "Lupin Ecosprin 650mg",
+    "dosage": "Ecosprin 650mg (10ml Drops)",
+    "category": "Blood Pressure & Heart",
+    "price": 84.38
+  },
+  {
+    "id": 278,
+    "name": "Mankind Clopidogrel 40mg",
+    "dosage": "Clopidogrel 40mg (200ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 146.2
+  },
+  {
+    "id": 279,
+    "name": "Alkem Clopilet 5mg",
+    "dosage": "Clopilet 5mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 103.74
+  },
+  {
+    "id": 280,
+    "name": "Abbott Levothyroxine 500mg",
+    "dosage": "Levothyroxine 500mg (20 Tabs)",
+    "category": "Thyroid",
+    "price": 207.0
+  },
+  {
+    "id": 281,
+    "name": "Zydus Thyronorm 200mg",
+    "dosage": "Thyronorm 200mg (10 Tabs)",
+    "category": "Thyroid",
+    "price": 131.67
+  },
+  {
+    "id": 282,
+    "name": "Torrent Thyronorm 10mg",
+    "dosage": "Thyronorm 10mg (30g Gel)",
+    "category": "Thyroid",
+    "price": 149.19
+  },
+  {
+    "id": 283,
+    "name": "Macleods Thyronorm 250mg",
+    "dosage": "Thyronorm 250mg (100ml Syrup)",
+    "category": "Thyroid",
+    "price": 147.42
+  },
+  {
+    "id": 284,
+    "name": "Intas Eltroxin 100mg",
+    "dosage": "Eltroxin 100mg (10 Caps)",
+    "category": "Thyroid",
+    "price": 107.01
+  },
+  {
+    "id": 285,
+    "name": "Glenmark Vitamin 20mg",
+    "dosage": "Vitamin 20mg (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 41.65
+  },
+  {
+    "id": 286,
+    "name": "Ipca Limcee 1000mg",
+    "dosage": "Limcee 1000mg (10ml Drops)",
+    "category": "Vitamins & Supplements",
+    "price": 43.77
+  },
+  {
+    "id": 287,
+    "name": "Micro Celin 650mg",
+    "dosage": "Celin 650mg (200ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 100.95
+  },
+  {
+    "id": 288,
+    "name": "Emcure Becosules 40mg",
+    "dosage": "Becosules 40mg (15 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 66.83
+  },
+  {
+    "id": 289,
+    "name": "Alembic Neurobion 5mg",
+    "dosage": "Neurobion 5mg (20 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 46.68
+  },
+  {
+    "id": 290,
+    "name": "Aristo Shelcal 500mg",
+    "dosage": "Shelcal 500mg (10 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 138.0
+  },
+  {
+    "id": 291,
+    "name": "Wockhardt Calcimax 200mg",
+    "dosage": "Calcimax 200mg (30g Gel)",
+    "category": "Vitamins & Supplements",
+    "price": 268.08
+  },
+  {
+    "id": 292,
+    "name": "Biocon Uprise 10mg",
+    "dosage": "Uprise 10mg (100ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 132.13
+  },
+  {
+    "id": 293,
+    "name": "Apex Zincovit 250mg",
+    "dosage": "Zincovit 250mg (10 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 81.68
+  },
+  {
+    "id": 294,
+    "name": "Cipla Revital 100mg",
+    "dosage": "Revital 100mg (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 122.36
+  },
+  {
+    "id": 295,
+    "name": "Sun Supradyn 20mg",
+    "dosage": "Supradyn 20mg (10ml Drops)",
+    "category": "Vitamins & Supplements",
+    "price": 56.69
+  },
+  {
+    "id": 296,
+    "name": "DrReddy Evion 1000mg",
+    "dosage": "Evion 1000mg (200ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 109.92
+  },
+  {
+    "id": 297,
+    "name": "Lupin Ondansetron 650mg",
+    "dosage": "Ondansetron 650mg (15 Caps)",
+    "category": "Nausea & Vomiting",
+    "price": 79.69
+  },
+  {
+    "id": 298,
+    "name": "Mankind Emeset 40mg",
+    "dosage": "Emeset 40mg (20 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 84.56
+  },
+  {
+    "id": 299,
+    "name": "Alkem Domperidone 5mg",
+    "dosage": "Domperidone 5mg (10 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 17.29
+  },
+  {
+    "id": 300,
+    "name": "Abbott Domstal 500mg",
+    "dosage": "Domstal 500mg (30g Gel)",
+    "category": "Nausea & Vomiting",
+    "price": 42.5
+  },
+  {
+    "id": 301,
+    "name": "Zydus Loperamide 200mg",
+    "dosage": "Loperamide 200mg (100ml Syrup)",
+    "category": "Digestive",
+    "price": 28.53
+  },
+  {
+    "id": 302,
+    "name": "Torrent Eldoper 10mg",
+    "dosage": "Eldoper 10mg (10 Caps)",
+    "category": "Digestive",
+    "price": 22.02
+  },
+  {
+    "id": 303,
+    "name": "Macleods ORS 250mg",
+    "dosage": "ORS 250mg (15 Tabs)",
+    "category": "Hydration",
+    "price": 20.79
+  },
+  {
+    "id": 304,
+    "name": "Intas Enterogermina 100mg",
+    "dosage": "Enterogermina 100mg (10ml Drops)",
+    "category": "Digestive",
+    "price": 231.61
+  },
+  {
+    "id": 305,
+    "name": "Glenmark Econorm 20mg",
+    "dosage": "Econorm 20mg (200ml Syrup)",
+    "category": "Digestive",
+    "price": 88.83
+  },
+  {
+    "id": 306,
+    "name": "Ipca Duphalac 1000mg",
+    "dosage": "Duphalac 1000mg (15 Caps)",
+    "category": "Digestive",
+    "price": 422.49
+  },
+  {
+    "id": 307,
+    "name": "Micro Cremaffin 650mg",
+    "dosage": "Cremaffin 650mg (20 Tabs)",
+    "category": "Digestive",
+    "price": 592.02
+  },
+  {
+    "id": 308,
+    "name": "Emcure Meftal 40mg",
+    "dosage": "Meftal 40mg (10 Tabs)",
+    "category": "Pain & Cramps",
+    "price": 42.12
+  },
+  {
+    "id": 309,
+    "name": "Alembic Cyclopam 5mg",
+    "dosage": "Cyclopam 5mg (30g Gel)",
+    "category": "Pain & Cramps",
+    "price": 44.77
+  },
+  {
+    "id": 310,
+    "name": "Aristo Drotin 500mg",
+    "dosage": "Drotin 500mg (100ml Syrup)",
+    "category": "Pain & Cramps",
+    "price": 162.5
+  },
+  {
+    "id": 311,
+    "name": "Wockhardt Sinarest 200mg",
+    "dosage": "Sinarest 200mg (10 Caps)",
+    "category": "Cold & Cough",
+    "price": 74.61
+  },
+  {
+    "id": 312,
+    "name": "Biocon Cheston 10mg",
+    "dosage": "Cheston 10mg (15 Tabs)",
+    "category": "Cold & Cough",
+    "price": 62.52
+  },
+  {
+    "id": 313,
+    "name": "Apex Wikoryl 250mg",
+    "dosage": "Wikoryl 250mg (10ml Drops)",
+    "category": "Cold & Cough",
+    "price": 42.69
+  },
+  {
+    "id": 314,
+    "name": "Cipla Ascoril 100mg",
+    "dosage": "Ascoril 100mg (200ml Syrup)",
+    "category": "Cold & Cough",
+    "price": 184.83
+  },
+  {
+    "id": 315,
+    "name": "Sun Benadryl 20mg",
+    "dosage": "Benadryl 20mg (15 Caps)",
+    "category": "Cold & Cough",
+    "price": 168.3
+  },
+  {
+    "id": 316,
+    "name": "DrReddy Grilinctus 1000mg",
+    "dosage": "Grilinctus 1000mg (20 Tabs)",
+    "category": "Cold & Cough",
+    "price": 342.56
+  },
+  {
+    "id": 317,
+    "name": "Lupin Alex 650mg",
+    "dosage": "Alex 650mg (10 Tabs)",
+    "category": "Cold & Cough",
+    "price": 170.78
+  },
+  {
+    "id": 318,
+    "name": "Mankind Otrivin 40mg",
+    "dosage": "Otrivin 40mg (30g Gel)",
+    "category": "Cold & Cough",
+    "price": 99.23
+  },
+  {
+    "id": 319,
+    "name": "Alkem Salbutamol 5mg",
+    "dosage": "Salbutamol 5mg (100ml Syrup)",
+    "category": "Respiratory",
+    "price": 12.84
+  },
+  {
+    "id": 320,
+    "name": "Abbott Asthalin 500mg",
+    "dosage": "Asthalin 500mg (10 Caps)",
+    "category": "Respiratory",
+    "price": 181.5
+  },
+  {
+    "id": 321,
+    "name": "Zydus Budecort 200mg",
+    "dosage": "Budecort 200mg (15 Tabs)",
+    "category": "Respiratory",
+    "price": 481.79
+  },
+  {
+    "id": 322,
+    "name": "Torrent Foracort 10mg",
+    "dosage": "Foracort 10mg (10ml Drops)",
+    "category": "Respiratory",
+    "price": 345.35
+  },
+  {
+    "id": 323,
+    "name": "Macleods Betadine 250mg",
+    "dosage": "Betadine 250mg (200ml Syrup)",
+    "category": "First Aid & Skin",
+    "price": 147.49
+  },
+  {
+    "id": 324,
+    "name": "Intas Soframycin 100mg",
+    "dosage": "Soframycin 100mg (15 Caps)",
+    "category": "First Aid & Skin",
+    "price": 66.12
+  },
+  {
+    "id": 325,
+    "name": "Glenmark Neosporin 20mg",
+    "dosage": "Neosporin 20mg (20 Tabs)",
+    "category": "First Aid & Skin",
+    "price": 130.05
+  },
+  {
+    "id": 326,
+    "name": "Ipca Burnol 1000mg",
+    "dosage": "Burnol 1000mg (10 Tabs)",
+    "category": "First Aid & Skin",
+    "price": 114.19
+  },
+  {
+    "id": 327,
+    "name": "Micro Volini 650mg",
+    "dosage": "Volini 650mg (30g Gel)",
+    "category": "Pain & Inflammation",
+    "price": 181.84
+  },
+  {
+    "id": 328,
+    "name": "Emcure Moov 40mg",
+    "dosage": "Moov 40mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 131.62
+  },
+  {
+    "id": 329,
+    "name": "Alembic Candid 5mg",
+    "dosage": "Candid 5mg (10 Caps)",
+    "category": "First Aid & Skin",
+    "price": 98.49
+  },
+  {
+    "id": 330,
+    "name": "Aristo Fluconazole 500mg",
+    "dosage": "Fluconazole 500mg (15 Tabs)",
+    "category": "Antifungal",
+    "price": 25.2
+  },
+  {
+    "id": 331,
+    "name": "Wockhardt Forcan 200mg",
+    "dosage": "Forcan 200mg (10ml Drops)",
+    "category": "Antifungal",
+    "price": 22.94
+  },
+  {
+    "id": 332,
+    "name": "Biocon Itraconazole 10mg",
+    "dosage": "Itraconazole 10mg (200ml Syrup)",
+    "category": "Antifungal",
+    "price": 204.82
+  },
+  {
+    "id": 333,
+    "name": "Apex Canditral 250mg",
+    "dosage": "Canditral 250mg (15 Caps)",
+    "category": "Antifungal",
+    "price": 167.06
+  },
+  {
+    "id": 334,
+    "name": "Cipla Prednisolone 100mg",
+    "dosage": "Prednisolone 100mg (20 Tabs)",
+    "category": "Steroid",
+    "price": 30.1
+  },
+  {
+    "id": 335,
+    "name": "Sun Wysolone 20mg",
+    "dosage": "Wysolone 20mg (10 Tabs)",
+    "category": "Steroid",
+    "price": 23.8
+  },
+  {
+    "id": 336,
+    "name": "DrReddy Deflazacort 1000mg",
+    "dosage": "Deflazacort 1000mg (30g Gel)",
+    "category": "Steroid",
+    "price": 180.8
+  },
+  {
+    "id": 337,
+    "name": "Lupin Defcort 650mg",
+    "dosage": "Defcort 650mg (100ml Syrup)",
+    "category": "Steroid",
+    "price": 205.56
+  },
+  {
+    "id": 338,
+    "name": "Mankind Alprazolam 40mg",
+    "dosage": "Alprazolam 40mg (10 Caps)",
+    "category": "Neurology",
+    "price": 24.95
+  },
+  {
+    "id": 339,
+    "name": "Alkem Escitalopram 5mg",
+    "dosage": "Escitalopram 5mg (15 Tabs)",
+    "category": "Neurology",
+    "price": 73.48
+  },
+  {
+    "id": 340,
+    "name": "Abbott Gabapentin 500mg",
+    "dosage": "Gabapentin 500mg (10ml Drops)",
+    "category": "Neurology",
+    "price": 166.75
+  },
+  {
+    "id": 341,
+    "name": "Zydus Pregabalin 200mg",
+    "dosage": "Pregabalin 200mg (200ml Syrup)",
+    "category": "Neurology",
+    "price": 293.76
+  },
+  {
+    "id": 342,
+    "name": "Torrent Moxifloxacin 10mg",
+    "dosage": "Moxifloxacin 10mg (15 Caps)",
+    "category": "Eye Care",
+    "price": 144.38
+  },
+  {
+    "id": 343,
+    "name": "Macleods Refresh 250mg",
+    "dosage": "Refresh 250mg (20 Tabs)",
+    "category": "Eye Care",
+    "price": 188.33
+  },
+  {
+    "id": 344,
+    "name": "Intas Ciplox 100mg",
+    "dosage": "Ciplox 100mg (10 Tabs)",
+    "category": "Eye Care",
+    "price": 18.24
+  },
+  {
+    "id": 345,
+    "name": "Ipca Paracetamol 20mg",
+    "dosage": "Paracetamol 20mg (30g Gel)",
+    "category": "Fever & Pain",
+    "price": 21.25
+  },
+  {
+    "id": 346,
+    "name": "Micro Dolo 1000mg",
+    "dosage": "Dolo 1000mg (100ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 63.34
+  },
+  {
+    "id": 347,
+    "name": "Emcure Crocin 650mg",
+    "dosage": "Crocin 650mg (10 Caps)",
+    "category": "Fever & Pain",
+    "price": 38.96
+  },
+  {
+    "id": 348,
+    "name": "Alembic Calpol 40mg",
+    "dosage": "Calpol 40mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 27.22
+  },
+  {
+    "id": 349,
+    "name": "Aristo Calpol 5mg",
+    "dosage": "Calpol 5mg (10ml Drops)",
+    "category": "Fever & Pain",
+    "price": 22.01
+  },
+  {
+    "id": 350,
+    "name": "Wockhardt Pacimol 500mg",
+    "dosage": "Pacimol 500mg (200ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 34.2
+  },
+  {
+    "id": 351,
+    "name": "Biocon Sumo 200mg",
+    "dosage": "Sumo 200mg (15 Caps)",
+    "category": "Fever & Pain",
+    "price": 44.89
+  },
+  {
+    "id": 352,
+    "name": "Apex Pyrigesic 10mg",
+    "dosage": "Pyrigesic 10mg (20 Tabs)",
+    "category": "Fever & Pain",
+    "price": 30.49
+  },
+  {
+    "id": 353,
+    "name": "Cipla Cetirizine 250mg",
+    "dosage": "Cetirizine 250mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 13.5
+  },
+  {
+    "id": 354,
+    "name": "Sun Cetzine 100mg",
+    "dosage": "Cetzine 100mg (30g Gel)",
+    "category": "Allergy",
+    "price": 20.9
+  },
+  {
+    "id": 355,
+    "name": "DrReddy Okacet 20mg",
+    "dosage": "Okacet 20mg (100ml Syrup)",
+    "category": "Allergy",
+    "price": 20.99
+  },
+  {
+    "id": 356,
+    "name": "Lupin Alerid 1000mg",
+    "dosage": "Alerid 1000mg (10 Caps)",
+    "category": "Allergy",
+    "price": 35.17
+  },
+  {
+    "id": 357,
+    "name": "Mankind Levocetirizine 650mg",
+    "dosage": "Levocetirizine 650mg (15 Tabs)",
+    "category": "Allergy",
+    "price": 61.98
+  },
+  {
+    "id": 358,
+    "name": "Alkem Levocet 40mg",
+    "dosage": "Levocet 40mg (10ml Drops)",
+    "category": "Allergy",
+    "price": 39.12
+  },
+  {
+    "id": 359,
+    "name": "Abbott Xyzal 5mg",
+    "dosage": "Xyzal 5mg (200ml Syrup)",
+    "category": "Allergy",
+    "price": 87.99
+  },
+  {
+    "id": 360,
+    "name": "Zydus Allegra 500mg",
+    "dosage": "Allegra 500mg (15 Caps)",
+    "category": "Allergy",
+    "price": 277.5
+  },
+  {
+    "id": 361,
+    "name": "Torrent Allegra 200mg",
+    "dosage": "Allegra 200mg (20 Tabs)",
+    "category": "Allergy",
+    "price": 403.99
+  },
+  {
+    "id": 362,
+    "name": "Macleods Montair 10mg",
+    "dosage": "Montair 10mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 150.15
+  },
+  {
+    "id": 363,
+    "name": "Intas Montek 250mg",
+    "dosage": "Montek 250mg (30g Gel)",
+    "category": "Allergy",
+    "price": 151.88
+  },
+  {
+    "id": 364,
+    "name": "Glenmark Monticope 100mg",
+    "dosage": "Monticope 100mg (100ml Syrup)",
+    "category": "Allergy",
+    "price": 108.68
+  },
+  {
+    "id": 365,
+    "name": "Ipca Omeprazole 20mg",
+    "dosage": "Omeprazole 20mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 60.78
+  },
+  {
+    "id": 366,
+    "name": "Micro Omez 1000mg",
+    "dosage": "Omez 1000mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 132.15
+  },
+  {
+    "id": 367,
+    "name": "Emcure Omez 650mg",
+    "dosage": "Omez 650mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 254.58
+  },
+  {
+    "id": 368,
+    "name": "Alembic Ocid 40mg",
+    "dosage": "Ocid 40mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 84.64
+  },
+  {
+    "id": 369,
+    "name": "Aristo Pantoprazole 5mg",
+    "dosage": "Pantoprazole 5mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 87.99
+  },
+  {
+    "id": 370,
+    "name": "Wockhardt Pan 500mg",
+    "dosage": "Pan 500mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 261.0
+  },
+  {
+    "id": 371,
+    "name": "Biocon Pan 200mg",
+    "dosage": "Pan 200mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 198.5
+  },
+  {
+    "id": 372,
+    "name": "Apex Pantocid 10mg",
+    "dosage": "Pantocid 10mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 134.75
+  },
+  {
+    "id": 373,
+    "name": "Cipla Pantocid 250mg",
+    "dosage": "Pantocid 250mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 184.28
+  },
+  {
+    "id": 374,
+    "name": "Sun Rabeprazole 100mg",
+    "dosage": "Rabeprazole 100mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 62.7
+  },
+  {
+    "id": 375,
+    "name": "DrReddy Razo 20mg",
+    "dosage": "Razo 20mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 220.15
+  },
+  {
+    "id": 376,
+    "name": "Lupin Rablet 1000mg",
+    "dosage": "Rablet 1000mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 280.14
+  },
+  {
+    "id": 377,
+    "name": "Mankind Rablet 650mg",
+    "dosage": "Rablet 650mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 468.68
+  },
+  {
+    "id": 378,
+    "name": "Alkem Esomeprazole 40mg",
+    "dosage": "Esomeprazole 40mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 133.65
+  },
+  {
+    "id": 379,
+    "name": "Abbott Nexpro 5mg",
+    "dosage": "Nexpro 5mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 172.28
+  },
+  {
+    "id": 380,
+    "name": "Zydus Sompraz 500mg",
+    "dosage": "Sompraz 500mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 165.0
+  },
+  {
+    "id": 381,
+    "name": "Torrent Ranitidine 200mg",
+    "dosage": "Ranitidine 200mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 22.44
+  },
+  {
+    "id": 382,
+    "name": "Macleods Aciloc 10mg",
+    "dosage": "Aciloc 10mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 45.05
+  },
+  {
+    "id": 383,
+    "name": "Intas Rantac 250mg",
+    "dosage": "Rantac 250mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 31.19
+  },
+  {
+    "id": 384,
+    "name": "Glenmark Gelusil 100mg",
+    "dosage": "Gelusil 100mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 133.0
+  },
+  {
+    "id": 385,
+    "name": "Ipca Digene 20mg",
+    "dosage": "Digene 20mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 134.89
+  },
+  {
+    "id": 386,
+    "name": "Micro Azithromycin 1000mg",
+    "dosage": "Azithromycin 1000mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 332.67
+  },
+  {
+    "id": 387,
+    "name": "Emcure Azithral 650mg",
+    "dosage": "Azithral 650mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 227.7
+  },
+  {
+    "id": 388,
+    "name": "Alembic Azee 40mg",
+    "dosage": "Azee 40mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 172.04
+  },
+  {
+    "id": 389,
+    "name": "Aristo Amoxicillin 5mg",
+    "dosage": "Amoxicillin 5mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 48.17
+  },
+  {
+    "id": 390,
+    "name": "Wockhardt Mox 500mg",
+    "dosage": "Mox 500mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 137.5
+  },
+  {
+    "id": 391,
+    "name": "Biocon Novamox 200mg",
+    "dosage": "Novamox 200mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 136.16
+  },
+  {
+    "id": 392,
+    "name": "Apex Augmentin 10mg",
+    "dosage": "Augmentin 10mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 156.7
+  },
+  {
+    "id": 393,
+    "name": "Cipla Moxikind 250mg",
+    "dosage": "Moxikind 250mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 155.93
+  },
+  {
+    "id": 394,
+    "name": "Sun Clavam 100mg",
+    "dosage": "Clavam 100mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 166.06
+  },
+  {
+    "id": 395,
+    "name": "DrReddy Cefixime 20mg",
+    "dosage": "Cefixime 20mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 169.57
+  },
+  {
+    "id": 396,
+    "name": "Lupin Taxim 1000mg",
+    "dosage": "Taxim 1000mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 262.63
+  },
+  {
+    "id": 397,
+    "name": "Mankind Zifi 650mg",
+    "dosage": "Zifi 650mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 255.02
+  },
+  {
+    "id": 398,
+    "name": "Alkem Ciprofloxacin 40mg",
+    "dosage": "Ciprofloxacin 40mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 38.88
+  },
+  {
+    "id": 399,
+    "name": "Abbott Ciplox 5mg",
+    "dosage": "Ciplox 5mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 40.14
+  },
+  {
+    "id": 400,
+    "name": "Zydus Ofloxacin 500mg",
+    "dosage": "Ofloxacin 500mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 88.4
+  },
+  {
+    "id": 401,
+    "name": "Torrent Oflox 200mg",
+    "dosage": "Oflox 200mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 82.29
+  },
+  {
+    "id": 402,
+    "name": "Macleods Oflox 10mg",
+    "dosage": "Oflox 10mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 145.53
+  },
+  {
+    "id": 403,
+    "name": "Intas Doxycycline 250mg",
+    "dosage": "Doxycycline 250mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 46.57
+  },
+  {
+    "id": 404,
+    "name": "Glenmark Doxt 100mg",
+    "dosage": "Doxt 100mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 137.18
+  },
+  {
+    "id": 405,
+    "name": "Ipca Metronidazole 20mg",
+    "dosage": "Metronidazole 20mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 30.6
+  },
+  {
+    "id": 406,
+    "name": "Micro Flagyl 1000mg",
+    "dosage": "Flagyl 1000mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 76.73
+  },
+  {
+    "id": 407,
+    "name": "Emcure Cefuroxime 650mg",
+    "dosage": "Cefuroxime 650mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 404.8
+  },
+  {
+    "id": 408,
+    "name": "Alembic Ceftum 40mg",
+    "dosage": "Ceftum 40mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 197.44
+  },
+  {
+    "id": 409,
+    "name": "Aristo Ibuprofen 5mg",
+    "dosage": "Ibuprofen 5mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 24.08
+  },
+  {
+    "id": 410,
+    "name": "Wockhardt Brufen 500mg",
+    "dosage": "Brufen 500mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 35.2
+  },
+  {
+    "id": 411,
+    "name": "Biocon Combiflam 200mg",
+    "dosage": "Combiflam 200mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 67.03
+  },
+  {
+    "id": 412,
+    "name": "Apex Ibugesic 10mg",
+    "dosage": "Ibugesic 10mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 39.85
+  },
+  {
+    "id": 413,
+    "name": "Cipla Diclofenac 250mg",
+    "dosage": "Diclofenac 250mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 32.06
+  },
+  {
+    "id": 414,
+    "name": "Sun Voveran 100mg",
+    "dosage": "Voveran 100mg (15 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 108.3
+  },
+  {
+    "id": 415,
+    "name": "DrReddy Aceclofenac 20mg",
+    "dosage": "Aceclofenac 20mg (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 64.26
+  },
+  {
+    "id": 416,
+    "name": "Lupin Zerodol 1000mg",
+    "dosage": "Zerodol 1000mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 179.66
+  },
+  {
+    "id": 417,
+    "name": "Mankind Zerodol 650mg",
+    "dosage": "Zerodol 650mg (30g Gel)",
+    "category": "Pain & Inflammation",
+    "price": 102.78
+  },
+  {
+    "id": 418,
+    "name": "Alkem Hifenac 40mg",
+    "dosage": "Hifenac 40mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 96.88
+  },
+  {
+    "id": 419,
+    "name": "Abbott Naproxen 5mg",
+    "dosage": "Naproxen 5mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 57.74
+  },
+  {
+    "id": 420,
+    "name": "Zydus Naprosyn 500mg",
+    "dosage": "Naprosyn 500mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 182.0
+  },
+  {
+    "id": 421,
+    "name": "Torrent Etoricoxib 200mg",
+    "dosage": "Etoricoxib 200mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 166.33
+  },
+  {
+    "id": 422,
+    "name": "Macleods Nucoxia 10mg",
+    "dosage": "Nucoxia 10mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 321.86
+  },
+  {
+    "id": 423,
+    "name": "Intas Metformin 250mg",
+    "dosage": "Metformin 250mg (15 Caps)",
+    "category": "Diabetes",
+    "price": 28.35
+  },
+  {
+    "id": 424,
+    "name": "Glenmark Glycomet 100mg",
+    "dosage": "Glycomet 100mg (20 Tabs)",
+    "category": "Diabetes",
+    "price": 57.46
+  },
+  {
+    "id": 425,
+    "name": "Ipca Glycomet 20mg",
+    "dosage": "Glycomet 20mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 106.25
+  },
+  {
+    "id": 426,
+    "name": "Micro Glycomet 1000mg",
+    "dosage": "Glycomet 1000mg (30g Gel)",
+    "category": "Diabetes",
+    "price": 352.08
+  },
+  {
+    "id": 427,
+    "name": "Emcure Glimepiride 650mg",
+    "dosage": "Glimepiride 650mg (100ml Syrup)",
+    "category": "Diabetes",
+    "price": 90.45
+  },
+  {
+    "id": 428,
+    "name": "Alembic Amaryl 40mg",
+    "dosage": "Amaryl 40mg (10 Caps)",
+    "category": "Diabetes",
+    "price": 75.74
+  },
+  {
+    "id": 429,
+    "name": "Aristo Amaryl 5mg",
+    "dosage": "Amaryl 5mg (15 Tabs)",
+    "category": "Diabetes",
+    "price": 125.35
+  },
+  {
+    "id": 430,
+    "name": "Wockhardt Sitagliptin 500mg",
+    "dosage": "Sitagliptin 500mg (10ml Drops)",
+    "category": "Diabetes",
+    "price": 184.0
+  },
+  {
+    "id": 431,
+    "name": "Biocon Janumet 200mg",
+    "dosage": "Janumet 200mg (200ml Syrup)",
+    "category": "Diabetes",
+    "price": 559.1
+  },
+  {
+    "id": 432,
+    "name": "Apex Teneligliptin 10mg",
+    "dosage": "Teneligliptin 10mg (15 Caps)",
+    "category": "Diabetes",
+    "price": 109.73
+  },
+  {
+    "id": 433,
+    "name": "Cipla Ziten 250mg",
+    "dosage": "Ziten 250mg (20 Tabs)",
+    "category": "Diabetes",
+    "price": 200.47
+  },
+  {
+    "id": 434,
+    "name": "Sun Amlodipine 100mg",
+    "dosage": "Amlodipine 100mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 28.88
+  },
+  {
+    "id": 435,
+    "name": "DrReddy Amlong 20mg",
+    "dosage": "Amlong 20mg (30g Gel)",
+    "category": "Blood Pressure & Heart",
+    "price": 51.0
+  },
+  {
+    "id": 436,
+    "name": "Lupin Telmisartan 1000mg",
+    "dosage": "Telmisartan 1000mg (100ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 148.44
+  },
+  {
+    "id": 437,
+    "name": "Mankind Telma 650mg",
+    "dosage": "Telma 650mg (10 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 333.96
+  },
+  {
+    "id": 438,
+    "name": "Alkem Telma 40mg",
+    "dosage": "Telma 40mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 243.81
+  },
+  {
+    "id": 439,
+    "name": "Abbott Losartan 5mg",
+    "dosage": "Losartan 5mg (10ml Drops)",
+    "category": "Blood Pressure & Heart",
+    "price": 36.93
+  },
+  {
+    "id": 440,
+    "name": "Zydus Losar 500mg",
+    "dosage": "Losar 500mg (200ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 209.0
+  },
+  {
+    "id": 441,
+    "name": "Torrent Metoprolol 200mg",
+    "dosage": "Metoprolol 200mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 97.26
+  },
+  {
+    "id": 442,
+    "name": "Macleods Metolar 10mg",
+    "dosage": "Metolar 10mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 166.32
+  },
+  {
+    "id": 443,
+    "name": "Intas Atorvastatin 250mg",
+    "dosage": "Atorvastatin 250mg (10 Tabs)",
+    "category": "Cholesterol",
+    "price": 50.62
+  },
+  {
+    "id": 444,
+    "name": "Glenmark Atorva 100mg",
+    "dosage": "Atorva 100mg (30g Gel)",
+    "category": "Cholesterol",
+    "price": 83.6
+  },
+  {
+    "id": 445,
+    "name": "Ipca Atorva 20mg",
+    "dosage": "Atorva 20mg (100ml Syrup)",
+    "category": "Cholesterol",
+    "price": 182.33
+  },
+  {
+    "id": 446,
+    "name": "Micro Rosuvastatin 1000mg",
+    "dosage": "Rosuvastatin 1000mg (10 Caps)",
+    "category": "Cholesterol",
+    "price": 159.1
+  },
+  {
+    "id": 447,
+    "name": "Emcure Rosuvas 650mg",
+    "dosage": "Rosuvas 650mg (15 Tabs)",
+    "category": "Cholesterol",
+    "price": 371.91
+  },
+  {
+    "id": 448,
+    "name": "Alembic Ecosprin 40mg",
+    "dosage": "Ecosprin 40mg (10ml Drops)",
+    "category": "Blood Pressure & Heart",
+    "price": 12.0
+  },
+  {
+    "id": 449,
+    "name": "Aristo Ecosprin 5mg",
+    "dosage": "Ecosprin 5mg (200ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 68.05
+  },
+  {
+    "id": 450,
+    "name": "Wockhardt Clopidogrel 500mg",
+    "dosage": "Clopidogrel 500mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 142.5
+  },
+  {
+    "id": 451,
+    "name": "Biocon Clopilet 200mg",
+    "dosage": "Clopilet 200mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 201.1
+  },
+  {
+    "id": 452,
+    "name": "Apex Levothyroxine 10mg",
+    "dosage": "Levothyroxine 10mg (10 Tabs)",
+    "category": "Thyroid",
+    "price": 88.55
+  },
+  {
+    "id": 453,
+    "name": "Cipla Thyronorm 250mg",
+    "dosage": "Thyronorm 250mg (30g Gel)",
+    "category": "Thyroid",
+    "price": 111.38
+  },
+  {
+    "id": 454,
+    "name": "Sun Thyronorm 100mg",
+    "dosage": "Thyronorm 100mg (100ml Syrup)",
+    "category": "Thyroid",
+    "price": 153.14
+  },
+  {
+    "id": 455,
+    "name": "DrReddy Thyronorm 20mg",
+    "dosage": "Thyronorm 20mg (10 Caps)",
+    "category": "Thyroid",
+    "price": 157.08
+  },
+  {
+    "id": 456,
+    "name": "Lupin Eltroxin 1000mg",
+    "dosage": "Eltroxin 1000mg (15 Tabs)",
+    "category": "Thyroid",
+    "price": 272.83
+  },
+  {
+    "id": 457,
+    "name": "Mankind Vitamin 650mg",
+    "dosage": "Vitamin 650mg (10ml Drops)",
+    "category": "Vitamins & Supplements",
+    "price": 50.92
+  },
+  {
+    "id": 458,
+    "name": "Alkem Limcee 40mg",
+    "dosage": "Limcee 40mg (200ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 38.48
+  },
+  {
+    "id": 459,
+    "name": "Abbott Celin 5mg",
+    "dosage": "Celin 5mg (15 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 38.9
+  },
+  {
+    "id": 460,
+    "name": "Zydus Becosules 500mg",
+    "dosage": "Becosules 500mg (20 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 99.0
+  },
+  {
+    "id": 461,
+    "name": "Torrent Neurobion 200mg",
+    "dosage": "Neurobion 200mg (10 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 41.9
+  },
+  {
+    "id": 462,
+    "name": "Macleods Shelcal 10mg",
+    "dosage": "Shelcal 10mg (30g Gel)",
+    "category": "Vitamins & Supplements",
+    "price": 132.83
+  },
+  {
+    "id": 463,
+    "name": "Intas Calcimax 250mg",
+    "dosage": "Calcimax 250mg (100ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 188.66
+  },
+  {
+    "id": 464,
+    "name": "Glenmark Uprise 100mg",
+    "dosage": "Uprise 100mg (10 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 110.35
+  },
+  {
+    "id": 465,
+    "name": "Ipca Zincovit 20mg",
+    "dosage": "Zincovit 20mg (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 130.9
+  },
+  {
+    "id": 466,
+    "name": "Micro Revital 1000mg",
+    "dosage": "Revital 1000mg (10ml Drops)",
+    "category": "Vitamins & Supplements",
+    "price": 201.35
+  },
+  {
+    "id": 467,
+    "name": "Emcure Supradyn 650mg",
+    "dosage": "Supradyn 650mg (200ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 139.4
+  },
+  {
+    "id": 468,
+    "name": "Alembic Evion 40mg",
+    "dosage": "Evion 40mg (15 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 46.17
+  },
+  {
+    "id": 469,
+    "name": "Aristo Ondansetron 5mg",
+    "dosage": "Ondansetron 5mg (20 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 46.68
+  },
+  {
+    "id": 470,
+    "name": "Wockhardt Emeset 500mg",
+    "dosage": "Emeset 500mg (10 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 58.0
+  },
+  {
+    "id": 471,
+    "name": "Biocon Domperidone 200mg",
+    "dosage": "Domperidone 200mg (30g Gel)",
+    "category": "Nausea & Vomiting",
+    "price": 34.91
+  },
+  {
+    "id": 472,
+    "name": "Apex Domstal 10mg",
+    "dosage": "Domstal 10mg (100ml Syrup)",
+    "category": "Nausea & Vomiting",
+    "price": 34.03
+  },
+  {
+    "id": 473,
+    "name": "Cipla Loperamide 250mg",
+    "dosage": "Loperamide 250mg (10 Caps)",
+    "category": "Digestive",
+    "price": 16.34
+  },
+  {
+    "id": 474,
+    "name": "Sun Eldoper 100mg",
+    "dosage": "Eldoper 100mg (15 Tabs)",
+    "category": "Digestive",
+    "price": 27.66
+  },
+  {
+    "id": 475,
+    "name": "DrReddy ORS 20mg",
+    "dosage": "ORS 20mg (10ml Drops)",
+    "category": "Hydration",
+    "price": 21.5
+  },
+  {
+    "id": 476,
+    "name": "Lupin Enterogermina 1000mg",
+    "dosage": "Enterogermina 1000mg (200ml Syrup)",
+    "category": "Digestive",
+    "price": 766.58
+  },
+  {
+    "id": 477,
+    "name": "Mankind Econorm 650mg",
+    "dosage": "Econorm 650mg (15 Caps)",
+    "category": "Digestive",
+    "price": 104.36
+  },
+  {
+    "id": 478,
+    "name": "Alkem Duphalac 40mg",
+    "dosage": "Duphalac 40mg (20 Tabs)",
+    "category": "Digestive",
+    "price": 269.73
+  },
+  {
+    "id": 479,
+    "name": "Abbott Cremaffin 5mg",
+    "dosage": "Cremaffin 5mg (10 Tabs)",
+    "category": "Digestive",
+    "price": 160.55
+  },
+  {
+    "id": 480,
+    "name": "Zydus Meftal 500mg",
+    "dosage": "Meftal 500mg (30g Gel)",
+    "category": "Pain & Cramps",
+    "price": 65.0
+  },
+  {
+    "id": 481,
+    "name": "Torrent Cyclopam 200mg",
+    "dosage": "Cyclopam 200mg (100ml Syrup)",
+    "category": "Pain & Cramps",
+    "price": 75.21
+  },
+  {
+    "id": 482,
+    "name": "Macleods Drotin 10mg",
+    "dosage": "Drotin 10mg (10 Caps)",
+    "category": "Pain & Cramps",
+    "price": 105.88
+  },
+  {
+    "id": 483,
+    "name": "Intas Sinarest 250mg",
+    "dosage": "Sinarest 250mg (15 Tabs)",
+    "category": "Cold & Cough",
+    "price": 64.26
+  },
+  {
+    "id": 484,
+    "name": "Glenmark Cheston 100mg",
+    "dosage": "Cheston 100mg (10ml Drops)",
+    "category": "Cold & Cough",
+    "price": 50.69
+  },
+  {
+    "id": 485,
+    "name": "Ipca Wikoryl 20mg",
+    "dosage": "Wikoryl 20mg (200ml Syrup)",
+    "category": "Cold & Cough",
+    "price": 88.83
+  },
+  {
+    "id": 486,
+    "name": "Micro Ascoril 1000mg",
+    "dosage": "Ascoril 1000mg (15 Caps)",
+    "category": "Cold & Cough",
+    "price": 292.32
+  },
+  {
+    "id": 487,
+    "name": "Emcure Benadryl 650mg",
+    "dosage": "Benadryl 650mg (20 Tabs)",
+    "category": "Cold & Cough",
+    "price": 300.56
+  },
+  {
+    "id": 488,
+    "name": "Alembic Grilinctus 40mg",
+    "dosage": "Grilinctus 40mg (10 Tabs)",
+    "category": "Cold & Cough",
+    "price": 101.25
+  },
+  {
+    "id": 489,
+    "name": "Aristo Alex 5mg",
+    "dosage": "Alex 5mg (30g Gel)",
+    "category": "Cold & Cough",
+    "price": 104.2
+  },
+  {
+    "id": 490,
+    "name": "Wockhardt Otrivin 500mg",
+    "dosage": "Otrivin 500mg (100ml Syrup)",
+    "category": "Cold & Cough",
+    "price": 127.4
+  },
+  {
+    "id": 491,
+    "name": "Biocon Salbutamol 200mg",
+    "dosage": "Salbutamol 200mg (10 Caps)",
+    "category": "Respiratory",
+    "price": 17.56
+  },
+  {
+    "id": 492,
+    "name": "Apex Asthalin 10mg",
+    "dosage": "Asthalin 10mg (15 Tabs)",
+    "category": "Respiratory",
+    "price": 177.87
+  },
+  {
+    "id": 493,
+    "name": "Cipla Budecort 250mg",
+    "dosage": "Budecort 250mg (10ml Drops)",
+    "category": "Respiratory",
+    "price": 267.81
+  },
+  {
+    "id": 494,
+    "name": "Sun Foracort 100mg",
+    "dosage": "Foracort 100mg (200ml Syrup)",
+    "category": "Respiratory",
+    "price": 563.16
+  },
+  {
+    "id": 495,
+    "name": "DrReddy Betadine 20mg",
+    "dosage": "Betadine 20mg (15 Caps)",
+    "category": "First Aid & Skin",
+    "price": 146.62
+  },
+  {
+    "id": 496,
+    "name": "Lupin Soframycin 1000mg",
+    "dosage": "Soframycin 1000mg (20 Tabs)",
+    "category": "First Aid & Skin",
+    "price": 158.95
+  },
+  {
+    "id": 497,
+    "name": "Mankind Neosporin 650mg",
+    "dosage": "Neosporin 650mg (10 Tabs)",
+    "category": "First Aid & Skin",
+    "price": 107.52
+  },
+  {
+    "id": 498,
+    "name": "Alkem Burnol 40mg",
+    "dosage": "Burnol 40mg (30g Gel)",
+    "category": "First Aid & Skin",
+    "price": 75.94
+  },
+  {
+    "id": 499,
+    "name": "Abbott Volini 5mg",
+    "dosage": "Volini 5mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 92.32
+  },
+  {
+    "id": 500,
+    "name": "Zydus Moov 500mg",
+    "dosage": "Moov 500mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 137.5
+  },
+  {
+    "id": 501,
+    "name": "Torrent Candid 200mg",
+    "dosage": "Candid 200mg (15 Tabs)",
+    "category": "First Aid & Skin",
+    "price": 202.49
+  },
+  {
+    "id": 502,
+    "name": "Macleods Fluconazole 10mg",
+    "dosage": "Fluconazole 10mg (10ml Drops)",
+    "category": "Antifungal",
+    "price": 15.94
+  },
+  {
+    "id": 503,
+    "name": "Intas Forcan 250mg",
+    "dosage": "Forcan 250mg (200ml Syrup)",
+    "category": "Antifungal",
+    "price": 25.65
+  },
+  {
+    "id": 504,
+    "name": "Glenmark Itraconazole 100mg",
+    "dosage": "Itraconazole 100mg (15 Caps)",
+    "category": "Antifungal",
+    "price": 159.6
+  },
+  {
+    "id": 505,
+    "name": "Ipca Canditral 20mg",
+    "dosage": "Canditral 20mg (20 Tabs)",
+    "category": "Antifungal",
+    "price": 252.45
+  },
+  {
+    "id": 506,
+    "name": "Micro Prednisolone 1000mg",
+    "dosage": "Prednisolone 1000mg (10 Tabs)",
+    "category": "Steroid",
+    "price": 33.49
+  },
+  {
+    "id": 507,
+    "name": "Emcure Wysolone 650mg",
+    "dosage": "Wysolone 650mg (30g Gel)",
+    "category": "Steroid",
+    "price": 44.27
+  },
+  {
+    "id": 508,
+    "name": "Alembic Deflazacort 40mg",
+    "dosage": "Deflazacort 40mg (100ml Syrup)",
+    "category": "Steroid",
+    "price": 100.04
+  },
+  {
+    "id": 509,
+    "name": "Aristo Defcort 5mg",
+    "dosage": "Defcort 5mg (10 Caps)",
+    "category": "Steroid",
+    "price": 84.91
+  },
+  {
+    "id": 510,
+    "name": "Wockhardt Alprazolam 500mg",
+    "dosage": "Alprazolam 500mg (15 Tabs)",
+    "category": "Neurology",
+    "price": 39.2
+  },
+  {
+    "id": 511,
+    "name": "Biocon Escitalopram 200mg",
+    "dosage": "Escitalopram 200mg (10ml Drops)",
+    "category": "Neurology",
+    "price": 97.51
+  },
+  {
+    "id": 512,
+    "name": "Apex Gabapentin 10mg",
+    "dosage": "Gabapentin 10mg (200ml Syrup)",
+    "category": "Neurology",
+    "price": 212.14
+  },
+  {
+    "id": 513,
+    "name": "Cipla Pregabalin 250mg",
+    "dosage": "Pregabalin 250mg (15 Caps)",
+    "category": "Neurology",
+    "price": 156.94
+  },
+  {
+    "id": 514,
+    "name": "Sun Moxifloxacin 100mg",
+    "dosage": "Moxifloxacin 100mg (20 Tabs)",
+    "category": "Eye Care",
+    "price": 171.0
+  },
+  {
+    "id": 515,
+    "name": "DrReddy Refresh 20mg",
+    "dosage": "Refresh 20mg (10 Tabs)",
+    "category": "Eye Care",
+    "price": 131.75
+  },
+  {
+    "id": 516,
+    "name": "Lupin Ciplox 1000mg",
+    "dosage": "Ciplox 1000mg (30g Gel)",
+    "category": "Eye Care",
+    "price": 45.68
+  },
+  {
+    "id": 517,
+    "name": "Alkem Paracetamol 650mg",
+    "dosage": "Paracetamol 650mg (100ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 32.89
+  },
+  {
+    "id": 518,
+    "name": "Abbott Dolo 40mg",
+    "dosage": "Dolo 40mg (10 Caps)",
+    "category": "Fever & Pain",
+    "price": 28.51
+  },
+  {
+    "id": 519,
+    "name": "Zydus Crocin 5mg",
+    "dosage": "Crocin 5mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 24.21
+  },
+  {
+    "id": 520,
+    "name": "Torrent Calpol 500mg",
+    "dosage": "Calpol 500mg (10ml Drops)",
+    "category": "Fever & Pain",
+    "price": 27.6
+  },
+  {
+    "id": 521,
+    "name": "Macleods Calpol 200mg",
+    "dosage": "Calpol 200mg (200ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 58.75
+  },
+  {
+    "id": 522,
+    "name": "Intas Pacimol 10mg",
+    "dosage": "Pacimol 10mg (15 Caps)",
+    "category": "Fever & Pain",
+    "price": 20.79
+  },
+  {
+    "id": 523,
+    "name": "Glenmark Sumo 250mg",
+    "dosage": "Sumo 250mg (20 Tabs)",
+    "category": "Fever & Pain",
+    "price": 36.45
+  },
+  {
+    "id": 524,
+    "name": "Ipca Pyrigesic 100mg",
+    "dosage": "Pyrigesic 100mg (10 Tabs)",
+    "category": "Fever & Pain",
+    "price": 16.72
+  },
+  {
+    "id": 525,
+    "name": "Micro Cetirizine 20mg",
+    "dosage": "Cetirizine 20mg (30g Gel)",
+    "category": "Allergy",
+    "price": 21.25
+  },
+  {
+    "id": 526,
+    "name": "Emcure Cetzine 1000mg",
+    "dosage": "Cetzine 1000mg (100ml Syrup)",
+    "category": "Allergy",
+    "price": 43.54
+  },
+  {
+    "id": 527,
+    "name": "Alembic Okacet 650mg",
+    "dosage": "Okacet 650mg (10 Caps)",
+    "category": "Allergy",
+    "price": 26.44
+  },
+  {
+    "id": 528,
+    "name": "Aristo Alerid 40mg",
+    "dosage": "Alerid 40mg (15 Tabs)",
+    "category": "Allergy",
+    "price": 23.81
+  },
+  {
+    "id": 529,
+    "name": "Wockhardt Levocetirizine 5mg",
+    "dosage": "Levocetirizine 5mg (10ml Drops)",
+    "category": "Allergy",
+    "price": 24.85
+  },
+  {
+    "id": 530,
+    "name": "Biocon Levocet 500mg",
+    "dosage": "Levocet 500mg (200ml Syrup)",
+    "category": "Allergy",
+    "price": 79.8
+  },
+  {
+    "id": 531,
+    "name": "Apex Xyzal 200mg",
+    "dosage": "Xyzal 200mg (15 Caps)",
+    "category": "Allergy",
+    "price": 112.22
+  },
+  {
+    "id": 532,
+    "name": "Cipla Allegra 10mg",
+    "dosage": "Allegra 10mg (20 Tabs)",
+    "category": "Allergy",
+    "price": 256.41
+  },
+  {
+    "id": 533,
+    "name": "Sun Allegra 250mg",
+    "dosage": "Allegra 250mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 151.88
+  },
+  {
+    "id": 534,
+    "name": "DrReddy Montair 100mg",
+    "dosage": "Montair 100mg (30g Gel)",
+    "category": "Allergy",
+    "price": 185.25
+  },
+  {
+    "id": 535,
+    "name": "Lupin Montek 20mg",
+    "dosage": "Montek 20mg (100ml Syrup)",
+    "category": "Allergy",
+    "price": 198.9
+  },
+  {
+    "id": 536,
+    "name": "Mankind Monticope 1000mg",
+    "dosage": "Monticope 1000mg (10 Caps)",
+    "category": "Allergy",
+    "price": 184.22
+  },
+  {
+    "id": 537,
+    "name": "Alkem Omeprazole 650mg",
+    "dosage": "Omeprazole 650mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 115.11
+  },
+  {
+    "id": 538,
+    "name": "Abbott Omez 40mg",
+    "dosage": "Omez 40mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 57.75
+  },
+  {
+    "id": 539,
+    "name": "Zydus Omez 5mg",
+    "dosage": "Omez 5mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 205.32
+  },
+  {
+    "id": 540,
+    "name": "Torrent Ocid 500mg",
+    "dosage": "Ocid 500mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 82.5
+  },
+  {
+    "id": 541,
+    "name": "Macleods Pantoprazole 200mg",
+    "dosage": "Pantoprazole 200mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 170.57
+  },
+  {
+    "id": 542,
+    "name": "Intas Pan 10mg",
+    "dosage": "Pan 10mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 111.65
+  },
+  {
+    "id": 543,
+    "name": "Glenmark Pan 250mg",
+    "dosage": "Pan 250mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 167.91
+  },
+  {
+    "id": 544,
+    "name": "Ipca Pantocid 100mg",
+    "dosage": "Pantocid 100mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 138.32
+  },
+  {
+    "id": 545,
+    "name": "Micro Pantocid 20mg",
+    "dosage": "Pantocid 20mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 196.35
+  },
+  {
+    "id": 546,
+    "name": "Emcure Rabeprazole 1000mg",
+    "dosage": "Rabeprazole 1000mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 159.86
+  },
+  {
+    "id": 547,
+    "name": "Alembic Razo 650mg",
+    "dosage": "Razo 650mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 269.13
+  },
+  {
+    "id": 548,
+    "name": "Aristo Rablet 40mg",
+    "dosage": "Rablet 40mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 246.24
+  },
+  {
+    "id": 549,
+    "name": "Wockhardt Rablet 5mg",
+    "dosage": "Rablet 5mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 180.62
+  },
+  {
+    "id": 550,
+    "name": "Biocon Esomeprazole 500mg",
+    "dosage": "Esomeprazole 500mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 198.0
+  },
+  {
+    "id": 551,
+    "name": "Apex Nexpro 200mg",
+    "dosage": "Nexpro 200mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 154.61
+  },
+  {
+    "id": 552,
+    "name": "Cipla Sompraz 10mg",
+    "dosage": "Sompraz 10mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 158.81
+  },
+  {
+    "id": 553,
+    "name": "Sun Ranitidine 250mg",
+    "dosage": "Ranitidine 250mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 15.8
+  },
+  {
+    "id": 554,
+    "name": "DrReddy Aciloc 100mg",
+    "dosage": "Aciloc 100mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 37.62
+  },
+  {
+    "id": 555,
+    "name": "Lupin Rantac 20mg",
+    "dosage": "Rantac 20mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 49.98
+  },
+  {
+    "id": 556,
+    "name": "Mankind Gelusil 1000mg",
+    "dosage": "Gelusil 1000mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 218.86
+  },
+  {
+    "id": 557,
+    "name": "Alkem Digene 650mg",
+    "dosage": "Digene 650mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 331.68
+  },
+  {
+    "id": 558,
+    "name": "Abbott Azithromycin 40mg",
+    "dosage": "Azithromycin 40mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 139.72
+  },
+  {
+    "id": 559,
+    "name": "Zydus Azithral 5mg",
+    "dosage": "Azithral 5mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 133.38
+  },
+  {
+    "id": 560,
+    "name": "Torrent Azee 500mg",
+    "dosage": "Azee 500mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 118.0
+  },
+  {
+    "id": 561,
+    "name": "Macleods Amoxicillin 200mg",
+    "dosage": "Amoxicillin 200mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 97.26
+  },
+  {
+    "id": 562,
+    "name": "Intas Mox 10mg",
+    "dosage": "Mox 10mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 110.11
+  },
+  {
+    "id": 563,
+    "name": "Glenmark Novamox 250mg",
+    "dosage": "Novamox 250mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 77.96
+  },
+  {
+    "id": 564,
+    "name": "Ipca Augmentin 100mg",
+    "dosage": "Augmentin 100mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 196.84
+  },
+  {
+    "id": 565,
+    "name": "Micro Moxikind 20mg",
+    "dosage": "Moxikind 20mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 161.29
+  },
+  {
+    "id": 566,
+    "name": "Emcure Clavam 1000mg",
+    "dosage": "Clavam 1000mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 549.62
+  },
+  {
+    "id": 567,
+    "name": "Alembic Cefixime 650mg",
+    "dosage": "Cefixime 650mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 199.24
+  },
+  {
+    "id": 568,
+    "name": "Aristo Taxim 40mg",
+    "dosage": "Taxim 40mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 167.67
+  },
+  {
+    "id": 569,
+    "name": "Wockhardt Zifi 5mg",
+    "dosage": "Zifi 5mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 69.16
+  },
+  {
+    "id": 570,
+    "name": "Biocon Ciprofloxacin 500mg",
+    "dosage": "Ciprofloxacin 500mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 60.0
+  },
+  {
+    "id": 571,
+    "name": "Apex Ciplox 200mg",
+    "dosage": "Ciplox 200mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 67.43
+  },
+  {
+    "id": 572,
+    "name": "Cipla Ofloxacin 10mg",
+    "dosage": "Ofloxacin 10mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 57.6
+  },
+  {
+    "id": 573,
+    "name": "Sun Oflox 250mg",
+    "dosage": "Oflox 250mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 70.88
+  },
+  {
+    "id": 574,
+    "name": "DrReddy Oflox 100mg",
+    "dosage": "Oflox 100mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 117.99
+  },
+  {
+    "id": 575,
+    "name": "Lupin Doxycycline 20mg",
+    "dosage": "Doxycycline 20mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 96.9
+  },
+  {
+    "id": 576,
+    "name": "Mankind Doxt 1000mg",
+    "dosage": "Doxt 1000mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 216.96
+  },
+  {
+    "id": 577,
+    "name": "Alkem Metronidazole 650mg",
+    "dosage": "Metronidazole 650mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 54.65
+  },
+  {
+    "id": 578,
+    "name": "Abbott Flagyl 40mg",
+    "dosage": "Flagyl 40mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 22.68
+  },
+  {
+    "id": 579,
+    "name": "Zydus Cefuroxime 5mg",
+    "dosage": "Cefuroxime 5mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 247.0
+  },
+  {
+    "id": 580,
+    "name": "Torrent Ceftum 500mg",
+    "dosage": "Ceftum 500mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 253.5
+  },
+  {
+    "id": 581,
+    "name": "Macleods Ibuprofen 200mg",
+    "dosage": "Ibuprofen 200mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 32.92
+  },
+  {
+    "id": 582,
+    "name": "Intas Brufen 10mg",
+    "dosage": "Brufen 10mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 34.5
+  },
+  {
+    "id": 583,
+    "name": "Glenmark Combiflam 250mg",
+    "dosage": "Combiflam 250mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 37.26
+  },
+  {
+    "id": 584,
+    "name": "Ipca Ibugesic 100mg",
+    "dosage": "Ibugesic 100mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 64.98
+  },
+  {
+    "id": 585,
+    "name": "Micro Diclofenac 20mg",
+    "dosage": "Diclofenac 20mg (15 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 31.88
+  },
+  {
+    "id": 586,
+    "name": "Emcure Voveran 1000mg",
+    "dosage": "Voveran 1000mg (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 260.35
+  },
+  {
+    "id": 587,
+    "name": "Alembic Aceclofenac 650mg",
+    "dosage": "Aceclofenac 650mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 53.13
+  },
+  {
+    "id": 588,
+    "name": "Aristo Zerodol 40mg",
+    "dosage": "Zerodol 40mg (30g Gel)",
+    "category": "Pain & Inflammation",
+    "price": 119.48
+  },
+  {
+    "id": 589,
+    "name": "Wockhardt Zerodol 5mg",
+    "dosage": "Zerodol 5mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 52.18
+  },
+  {
+    "id": 590,
+    "name": "Biocon Hifenac 500mg",
+    "dosage": "Hifenac 500mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 101.2
+  },
+  {
+    "id": 591,
+    "name": "Apex Naproxen 200mg",
+    "dosage": "Naproxen 200mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 118.7
+  },
+  {
+    "id": 592,
+    "name": "Cipla Naprosyn 10mg",
+    "dosage": "Naprosyn 10mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 115.11
+  },
+  {
+    "id": 593,
+    "name": "Sun Etoricoxib 250mg",
+    "dosage": "Etoricoxib 250mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 185.96
+  },
+  {
+    "id": 594,
+    "name": "DrReddy Nucoxia 100mg",
+    "dosage": "Nucoxia 100mg (15 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 250.8
+  },
+  {
+    "id": 595,
+    "name": "Lupin Metformin 20mg",
+    "dosage": "Metformin 20mg (20 Tabs)",
+    "category": "Diabetes",
+    "price": 42.84
+  },
+  {
+    "id": 596,
+    "name": "Mankind Glycomet 1000mg",
+    "dosage": "Glycomet 1000mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 63.95
+  },
+  {
+    "id": 597,
+    "name": "Alkem Glycomet 650mg",
+    "dosage": "Glycomet 650mg (30g Gel)",
+    "category": "Diabetes",
+    "price": 197.66
+  },
+  {
+    "id": 598,
+    "name": "Abbott Glycomet 40mg",
+    "dosage": "Glycomet 40mg (100ml Syrup)",
+    "category": "Diabetes",
+    "price": 194.81
+  },
+  {
+    "id": 599,
+    "name": "Zydus Glimepiride 5mg",
+    "dosage": "Glimepiride 5mg (10 Caps)",
+    "category": "Diabetes",
+    "price": 37.36
+  },
+  {
+    "id": 600,
+    "name": "Torrent Amaryl 500mg",
+    "dosage": "Amaryl 500mg (15 Tabs)",
+    "category": "Diabetes",
+    "price": 119.0
+  },
+  {
+    "id": 601,
+    "name": "Macleods Amaryl 200mg",
+    "dosage": "Amaryl 200mg (10ml Drops)",
+    "category": "Diabetes",
+    "price": 166.33
+  },
+  {
+    "id": 602,
+    "name": "Intas Sitagliptin 10mg",
+    "dosage": "Sitagliptin 10mg (200ml Syrup)",
+    "category": "Diabetes",
+    "price": 234.08
+  },
+  {
+    "id": 603,
+    "name": "Glenmark Janumet 250mg",
+    "dosage": "Janumet 250mg (15 Caps)",
+    "category": "Diabetes",
+    "price": 298.69
+  },
+  {
+    "id": 604,
+    "name": "Ipca Teneligliptin 100mg",
+    "dosage": "Teneligliptin 100mg (20 Tabs)",
+    "category": "Diabetes",
+    "price": 129.96
+  },
+  {
+    "id": 605,
+    "name": "Micro Ziten 20mg",
+    "dosage": "Ziten 20mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 140.25
+  },
+  {
+    "id": 606,
+    "name": "Emcure Amlodipine 1000mg",
+    "dosage": "Amlodipine 1000mg (30g Gel)",
+    "category": "Blood Pressure & Heart",
+    "price": 72.32
+  },
+  {
+    "id": 607,
+    "name": "Alembic Amlong 650mg",
+    "dosage": "Amlong 650mg (100ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 78.94
+  },
+  {
+    "id": 608,
+    "name": "Aristo Telmisartan 40mg",
+    "dosage": "Telmisartan 40mg (10 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 66.83
+  },
+  {
+    "id": 609,
+    "name": "Wockhardt Telma 5mg",
+    "dosage": "Telma 5mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 207.48
+  },
+  {
+    "id": 610,
+    "name": "Biocon Telma 500mg",
+    "dosage": "Telma 500mg (10ml Drops)",
+    "category": "Blood Pressure & Heart",
+    "price": 247.25
+  },
+  {
+    "id": 611,
+    "name": "Apex Losartan 200mg",
+    "dosage": "Losartan 200mg (200ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 98.55
+  },
+  {
+    "id": 612,
+    "name": "Cipla Losar 10mg",
+    "dosage": "Losar 10mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 127.05
+  },
+  {
+    "id": 613,
+    "name": "Sun Metoprolol 250mg",
+    "dosage": "Metoprolol 250mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 78.98
+  },
+  {
+    "id": 614,
+    "name": "DrReddy Metolar 100mg",
+    "dosage": "Metolar 100mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 91.2
+  },
+  {
+    "id": 615,
+    "name": "Lupin Atorvastatin 20mg",
+    "dosage": "Atorvastatin 20mg (30g Gel)",
+    "category": "Cholesterol",
+    "price": 79.69
+  },
+  {
+    "id": 616,
+    "name": "Mankind Atorva 1000mg",
+    "dosage": "Atorva 1000mg (100ml Syrup)",
+    "category": "Cholesterol",
+    "price": 174.17
+  },
+  {
+    "id": 617,
+    "name": "Alkem Atorva 650mg",
+    "dosage": "Atorva 650mg (10 Caps)",
+    "category": "Cholesterol",
+    "price": 229.6
+  },
+  {
+    "id": 618,
+    "name": "Abbott Rosuvastatin 40mg",
+    "dosage": "Rosuvastatin 40mg (15 Tabs)",
+    "category": "Cholesterol",
+    "price": 107.73
+  },
+  {
+    "id": 619,
+    "name": "Zydus Rosuvas 5mg",
+    "dosage": "Rosuvas 5mg (10ml Drops)",
+    "category": "Cholesterol",
+    "price": 149.13
+  },
+  {
+    "id": 620,
+    "name": "Torrent Ecosprin 500mg",
+    "dosage": "Ecosprin 500mg (200ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 12.0
+  },
+  {
+    "id": 621,
+    "name": "Macleods Ecosprin 200mg",
+    "dosage": "Ecosprin 200mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 86.78
+  },
+  {
+    "id": 622,
+    "name": "Intas Clopidogrel 10mg",
+    "dosage": "Clopidogrel 10mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 131.67
+  },
+  {
+    "id": 623,
+    "name": "Glenmark Clopilet 250mg",
+    "dosage": "Clopilet 250mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 75.6
+  },
+  {
+    "id": 624,
+    "name": "Ipca Levothyroxine 100mg",
+    "dosage": "Levothyroxine 100mg (30g Gel)",
+    "category": "Thyroid",
+    "price": 109.25
+  },
+  {
+    "id": 625,
+    "name": "Micro Thyronorm 20mg",
+    "dosage": "Thyronorm 20mg (100ml Syrup)",
+    "category": "Thyroid",
+    "price": 145.86
+  },
+  {
+    "id": 626,
+    "name": "Emcure Thyronorm 1000mg",
+    "dosage": "Thyronorm 1000mg (10 Caps)",
+    "category": "Thyroid",
+    "price": 259.59
+  },
+  {
+    "id": 627,
+    "name": "Alembic Thyronorm 650mg",
+    "dosage": "Thyronorm 650mg (15 Tabs)",
+    "category": "Thyroid",
+    "price": 297.53
+  },
+  {
+    "id": 628,
+    "name": "Aristo Eltroxin 40mg",
+    "dosage": "Eltroxin 40mg (10ml Drops)",
+    "category": "Thyroid",
+    "price": 119.23
+  },
+  {
+    "id": 629,
+    "name": "Wockhardt Vitamin 5mg",
+    "dosage": "Vitamin 5mg (200ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 41.06
+  },
+  {
+    "id": 630,
+    "name": "Biocon Limcee 500mg",
+    "dosage": "Limcee 500mg (15 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 37.5
+  },
+  {
+    "id": 631,
+    "name": "Apex Celin 200mg",
+    "dosage": "Celin 200mg (20 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 75.41
+  },
+  {
+    "id": 632,
+    "name": "Cipla Becosules 10mg",
+    "dosage": "Becosules 10mg (10 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 42.35
+  },
+  {
+    "id": 633,
+    "name": "Sun Neurobion 250mg",
+    "dosage": "Neurobion 250mg (30g Gel)",
+    "category": "Vitamins & Supplements",
+    "price": 35.44
+  },
+  {
+    "id": 634,
+    "name": "DrReddy Shelcal 100mg",
+    "dosage": "Shelcal 100mg (100ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 136.34
+  },
+  {
+    "id": 635,
+    "name": "Lupin Calcimax 20mg",
+    "dosage": "Calcimax 20mg (10 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 201.03
+  },
+  {
+    "id": 636,
+    "name": "Mankind Uprise 1000mg",
+    "dosage": "Uprise 1000mg (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 281.36
+  },
+  {
+    "id": 637,
+    "name": "Alkem Zincovit 650mg",
+    "dosage": "Zincovit 650mg (10ml Drops)",
+    "category": "Vitamins & Supplements",
+    "price": 160.02
+  },
+  {
+    "id": 638,
+    "name": "Abbott Revital 40mg",
+    "dosage": "Revital 40mg (200ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 176.98
+  },
+  {
+    "id": 639,
+    "name": "Zydus Supradyn 5mg",
+    "dosage": "Supradyn 5mg (15 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 53.72
+  },
+  {
+    "id": 640,
+    "name": "Torrent Evion 500mg",
+    "dosage": "Evion 500mg (20 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 68.4
+  },
+  {
+    "id": 641,
+    "name": "Macleods Ondansetron 200mg",
+    "dosage": "Ondansetron 200mg (10 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 41.9
+  },
+  {
+    "id": 642,
+    "name": "Intas Emeset 10mg",
+    "dosage": "Emeset 10mg (30g Gel)",
+    "category": "Nausea & Vomiting",
+    "price": 55.82
+  },
+  {
+    "id": 643,
+    "name": "Glenmark Domperidone 250mg",
+    "dosage": "Domperidone 250mg (100ml Syrup)",
+    "category": "Nausea & Vomiting",
+    "price": 24.57
+  },
+  {
+    "id": 644,
+    "name": "Ipca Domstal 100mg",
+    "dosage": "Domstal 100mg (10 Caps)",
+    "category": "Nausea & Vomiting",
+    "price": 28.42
+  },
+  {
+    "id": 645,
+    "name": "Micro Loperamide 20mg",
+    "dosage": "Loperamide 20mg (15 Tabs)",
+    "category": "Digestive",
+    "price": 26.18
+  },
+  {
+    "id": 646,
+    "name": "Emcure Eldoper 1000mg",
+    "dosage": "Eldoper 1000mg (10ml Drops)",
+    "category": "Digestive",
+    "price": 45.52
+  },
+  {
+    "id": 647,
+    "name": "Alembic ORS 650mg",
+    "dosage": "ORS 650mg (200ml Syrup)",
+    "category": "Hydration",
+    "price": 52.88
+  },
+  {
+    "id": 648,
+    "name": "Aristo Enterogermina 40mg",
+    "dosage": "Enterogermina 40mg (15 Caps)",
+    "category": "Digestive",
+    "price": 321.98
+  },
+  {
+    "id": 649,
+    "name": "Wockhardt Econorm 5mg",
+    "dosage": "Econorm 5mg (20 Tabs)",
+    "category": "Digestive",
+    "price": 61.13
+  },
+  {
+    "id": 650,
+    "name": "Biocon Duphalac 500mg",
+    "dosage": "Duphalac 500mg (10 Tabs)",
+    "category": "Digestive",
+    "price": 185.0
+  },
+  {
+    "id": 651,
+    "name": "Apex Cremaffin 200mg",
+    "dosage": "Cremaffin 200mg (30g Gel)",
+    "category": "Digestive",
+    "price": 324.19
+  },
+  {
+    "id": 652,
+    "name": "Cipla Meftal 10mg",
+    "dosage": "Meftal 10mg (100ml Syrup)",
+    "category": "Pain & Cramps",
+    "price": 52.05
+  },
+  {
+    "id": 653,
+    "name": "Sun Cyclopam 250mg",
+    "dosage": "Cyclopam 250mg (10 Caps)",
+    "category": "Pain & Cramps",
+    "price": 43.07
+  },
+  {
+    "id": 654,
+    "name": "DrReddy Drotin 100mg",
+    "dosage": "Drotin 100mg (15 Tabs)",
+    "category": "Pain & Cramps",
+    "price": 133.0
+  },
+  {
+    "id": 655,
+    "name": "Lupin Sinarest 20mg",
+    "dosage": "Sinarest 20mg (10ml Drops)",
+    "category": "Cold & Cough",
+    "price": 66.47
+  },
+  {
+    "id": 656,
+    "name": "Mankind Cheston 1000mg",
+    "dosage": "Cheston 1000mg (200ml Syrup)",
+    "category": "Cold & Cough",
+    "price": 167.78
+  },
+  {
+    "id": 657,
+    "name": "Alkem Wikoryl 650mg",
+    "dosage": "Wikoryl 650mg (15 Caps)",
+    "category": "Cold & Cough",
+    "price": 104.36
+  },
+  {
+    "id": 658,
+    "name": "Abbott Ascoril 40mg",
+    "dosage": "Ascoril 40mg (20 Tabs)",
+    "category": "Cold & Cough",
+    "price": 186.62
+  },
+  {
+    "id": 659,
+    "name": "Zydus Benadryl 5mg",
+    "dosage": "Benadryl 5mg (10 Tabs)",
+    "category": "Cold & Cough",
+    "price": 81.51
+  },
+  {
+    "id": 660,
+    "name": "Torrent Grilinctus 500mg",
+    "dosage": "Grilinctus 500mg (30g Gel)",
+    "category": "Cold & Cough",
+    "price": 156.25
+  },
+  {
+    "id": 661,
+    "name": "Macleods Alex 200mg",
+    "dosage": "Alex 200mg (100ml Syrup)",
+    "category": "Cold & Cough",
+    "price": 175.06
+  },
+  {
+    "id": 662,
+    "name": "Intas Otrivin 10mg",
+    "dosage": "Otrivin 10mg (10 Caps)",
+    "category": "Cold & Cough",
+    "price": 83.01
+  },
+  {
+    "id": 663,
+    "name": "Glenmark Salbutamol 250mg",
+    "dosage": "Salbutamol 250mg (15 Tabs)",
+    "category": "Respiratory",
+    "price": 15.12
+  },
+  {
+    "id": 664,
+    "name": "Ipca Asthalin 100mg",
+    "dosage": "Asthalin 100mg (10ml Drops)",
+    "category": "Respiratory",
+    "price": 144.21
+  },
+  {
+    "id": 665,
+    "name": "Micro Budecort 20mg",
+    "dosage": "Budecort 20mg (200ml Syrup)",
+    "category": "Respiratory",
+    "price": 557.17
+  },
+  {
+    "id": 666,
+    "name": "Emcure Foracort 1000mg",
+    "dosage": "Foracort 1000mg (15 Caps)",
+    "category": "Respiratory",
+    "price": 890.66
+  },
+  {
+    "id": 667,
+    "name": "Alembic Betadine 650mg",
+    "dosage": "Betadine 650mg (20 Tabs)",
+    "category": "First Aid & Skin",
+    "price": 261.86
+  },
+  {
+    "id": 668,
+    "name": "Aristo Soframycin 40mg",
+    "dosage": "Soframycin 40mg (10 Tabs)",
+    "category": "First Aid & Skin",
+    "price": 46.98
+  },
+  {
+    "id": 669,
+    "name": "Wockhardt Neosporin 5mg",
+    "dosage": "Neosporin 5mg (30g Gel)",
+    "category": "First Aid & Skin",
+    "price": 65.61
+  },
+  {
+    "id": 670,
+    "name": "Biocon Burnol 500mg",
+    "dosage": "Burnol 500mg (100ml Syrup)",
+    "category": "First Aid & Skin",
+    "price": 97.5
+  },
+  {
+    "id": 671,
+    "name": "Apex Volini 200mg",
+    "dosage": "Volini 200mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 126.18
+  },
+  {
+    "id": 672,
+    "name": "Cipla Moov 10mg",
+    "dosage": "Moov 10mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 134.75
+  },
+  {
+    "id": 673,
+    "name": "Sun Candid 250mg",
+    "dosage": "Candid 250mg (10ml Drops)",
+    "category": "First Aid & Skin",
+    "price": 112.56
+  },
+  {
+    "id": 674,
+    "name": "DrReddy Fluconazole 100mg",
+    "dosage": "Fluconazole 100mg (200ml Syrup)",
+    "category": "Antifungal",
+    "price": 25.99
+  },
+  {
+    "id": 675,
+    "name": "Lupin Forcan 20mg",
+    "dosage": "Forcan 20mg (15 Caps)",
+    "category": "Antifungal",
+    "price": 25.5
+  },
+  {
+    "id": 676,
+    "name": "Mankind Itraconazole 1000mg",
+    "dosage": "Itraconazole 1000mg (20 Tabs)",
+    "category": "Antifungal",
+    "price": 383.67
+  },
+  {
+    "id": 677,
+    "name": "Alkem Canditral 650mg",
+    "dosage": "Canditral 650mg (10 Tabs)",
+    "category": "Antifungal",
+    "price": 208.72
+  },
+  {
+    "id": 678,
+    "name": "Abbott Prednisolone 40mg",
+    "dosage": "Prednisolone 40mg (30g Gel)",
+    "category": "Steroid",
+    "price": 22.28
+  },
+  {
+    "id": 679,
+    "name": "Zydus Wysolone 5mg",
+    "dosage": "Wysolone 5mg (100ml Syrup)",
+    "category": "Steroid",
+    "price": 22.48
+  },
+  {
+    "id": 680,
+    "name": "Torrent Deflazacort 500mg",
+    "dosage": "Deflazacort 500mg (10 Caps)",
+    "category": "Steroid",
+    "price": 104.5
+  },
+  {
+    "id": 681,
+    "name": "Macleods Defcort 200mg",
+    "dosage": "Defcort 200mg (15 Tabs)",
+    "category": "Steroid",
+    "price": 174.56
+  },
+  {
+    "id": 682,
+    "name": "Intas Alprazolam 10mg",
+    "dosage": "Alprazolam 10mg (10ml Drops)",
+    "category": "Neurology",
+    "price": 24.79
+  },
+  {
+    "id": 683,
+    "name": "Glenmark Escitalopram 250mg",
+    "dosage": "Escitalopram 250mg (200ml Syrup)",
+    "category": "Neurology",
+    "price": 109.01
+  },
+  {
+    "id": 684,
+    "name": "Ipca Gabapentin 100mg",
+    "dosage": "Gabapentin 100mg (15 Caps)",
+    "category": "Neurology",
+    "price": 165.3
+  },
+  {
+    "id": 685,
+    "name": "Micro Pregabalin 20mg",
+    "dosage": "Pregabalin 20mg (20 Tabs)",
+    "category": "Neurology",
+    "price": 237.15
+  },
+  {
+    "id": 686,
+    "name": "Emcure Moxifloxacin 1000mg",
+    "dosage": "Moxifloxacin 1000mg (10 Tabs)",
+    "category": "Eye Care",
+    "price": 190.31
+  },
+  {
+    "id": 687,
+    "name": "Alembic Refresh 650mg",
+    "dosage": "Refresh 650mg (30g Gel)",
+    "category": "Eye Care",
+    "price": 245.09
+  },
+  {
+    "id": 688,
+    "name": "Aristo Ciplox 40mg",
+    "dosage": "Ciplox 40mg (100ml Syrup)",
+    "category": "Eye Care",
+    "price": 25.27
+  },
+  {
+    "id": 689,
+    "name": "Biocon Paracetamol 5mg",
+    "dosage": "Paracetamol 5mg (10 Caps)",
+    "category": "Fever & Pain",
+    "price": 13.59
+  },
+  {
+    "id": 690,
+    "name": "Apex Dolo 500mg",
+    "dosage": "Dolo 500mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 44.8
+  },
+  {
+    "id": 691,
+    "name": "Cipla Crocin 200mg",
+    "dosage": "Crocin 200mg (10ml Drops)",
+    "category": "Fever & Pain",
+    "price": 32.12
+  },
+  {
+    "id": 692,
+    "name": "Sun Calpol 10mg",
+    "dosage": "Calpol 10mg (200ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 35.11
+  },
+  {
+    "id": 693,
+    "name": "DrReddy Calpol 250mg",
+    "dosage": "Calpol 250mg (15 Caps)",
+    "category": "Fever & Pain",
+    "price": 31.39
+  },
+  {
+    "id": 694,
+    "name": "Lupin Pacimol 100mg",
+    "dosage": "Pacimol 100mg (20 Tabs)",
+    "category": "Fever & Pain",
+    "price": 24.62
+  },
+  {
+    "id": 695,
+    "name": "Mankind Sumo 20mg",
+    "dosage": "Sumo 20mg (10 Tabs)",
+    "category": "Fever & Pain",
+    "price": 25.5
+  },
+  {
+    "id": 696,
+    "name": "Alkem Pyrigesic 1000mg",
+    "dosage": "Pyrigesic 1000mg (30g Gel)",
+    "category": "Fever & Pain",
+    "price": 41.87
+  },
+  {
+    "id": 697,
+    "name": "Abbott Cetirizine 650mg",
+    "dosage": "Cetirizine 650mg (100ml Syrup)",
+    "category": "Allergy",
+    "price": 32.89
+  },
+  {
+    "id": 698,
+    "name": "Zydus Cetzine 40mg",
+    "dosage": "Cetzine 40mg (10 Caps)",
+    "category": "Allergy",
+    "price": 19.6
+  },
+  {
+    "id": 699,
+    "name": "Torrent Okacet 5mg",
+    "dosage": "Okacet 5mg (15 Tabs)",
+    "category": "Allergy",
+    "price": 16.43
+  },
+  {
+    "id": 700,
+    "name": "Macleods Alerid 500mg",
+    "dosage": "Alerid 500mg (10ml Drops)",
+    "category": "Allergy",
+    "price": 24.15
+  },
+  {
+    "id": 701,
+    "name": "Intas Levocetirizine 200mg",
+    "dosage": "Levocetirizine 200mg (200ml Syrup)",
+    "category": "Allergy",
+    "price": 66.33
+  },
+  {
+    "id": 702,
+    "name": "Glenmark Levocet 10mg",
+    "dosage": "Levocet 10mg (15 Caps)",
+    "category": "Allergy",
+    "price": 48.51
+  },
+  {
+    "id": 703,
+    "name": "Ipca Xyzal 250mg",
+    "dosage": "Xyzal 250mg (20 Tabs)",
+    "category": "Allergy",
+    "price": 91.12
+  },
+  {
+    "id": 704,
+    "name": "Micro Allegra 100mg",
+    "dosage": "Allegra 100mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 140.6
+  },
+  {
+    "id": 705,
+    "name": "Emcure Allegra 20mg",
+    "dosage": "Allegra 20mg (30g Gel)",
+    "category": "Allergy",
+    "price": 239.06
+  },
+  {
+    "id": 706,
+    "name": "Alembic Montair 1000mg",
+    "dosage": "Montair 1000mg (100ml Syrup)",
+    "category": "Allergy",
+    "price": 385.95
+  },
+  {
+    "id": 707,
+    "name": "Aristo Montek 650mg",
+    "dosage": "Montek 650mg (10 Caps)",
+    "category": "Allergy",
+    "price": 250.47
+  },
+  {
+    "id": 708,
+    "name": "Wockhardt Monticope 40mg",
+    "dosage": "Monticope 40mg (15 Tabs)",
+    "category": "Allergy",
+    "price": 124.74
+  },
+  {
+    "id": 709,
+    "name": "Biocon Omeprazole 5mg",
+    "dosage": "Omeprazole 5mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 46.16
+  },
+  {
+    "id": 710,
+    "name": "Apex Omez 500mg",
+    "dosage": "Omez 500mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 117.8
+  },
+  {
+    "id": 711,
+    "name": "Cipla Omez 200mg",
+    "dosage": "Omez 200mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 261.84
+  },
+  {
+    "id": 712,
+    "name": "Sun Ocid 10mg",
+    "dosage": "Ocid 10mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 76.23
+  },
+  {
+    "id": 713,
+    "name": "DrReddy Pantoprazole 250mg",
+    "dosage": "Pantoprazole 250mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 64.12
+  },
+  {
+    "id": 714,
+    "name": "Lupin Pan 100mg",
+    "dosage": "Pan 100mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 137.75
+  },
+  {
+    "id": 715,
+    "name": "Mankind Pan 20mg",
+    "dosage": "Pan 20mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 219.9
+  },
+  {
+    "id": 716,
+    "name": "Alkem Pantocid 1000mg",
+    "dosage": "Pantocid 1000mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 234.47
+  },
+  {
+    "id": 717,
+    "name": "Abbott Pantocid 650mg",
+    "dosage": "Pantocid 650mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 371.91
+  },
+  {
+    "id": 718,
+    "name": "Zydus Rabeprazole 40mg",
+    "dosage": "Rabeprazole 40mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 69.86
+  },
+  {
+    "id": 719,
+    "name": "Torrent Razo 5mg",
+    "dosage": "Razo 5mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 217.05
+  },
+  {
+    "id": 720,
+    "name": "Macleods Rablet 500mg",
+    "dosage": "Rablet 500mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 240.0
+  },
+  {
+    "id": 721,
+    "name": "Intas Rablet 200mg",
+    "dosage": "Rablet 200mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 350.12
+  },
+  {
+    "id": 722,
+    "name": "Glenmark Esomeprazole 10mg",
+    "dosage": "Esomeprazole 10mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 84.7
+  },
+  {
+    "id": 723,
+    "name": "Ipca Nexpro 250mg",
+    "dosage": "Nexpro 250mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 130.78
+  },
+  {
+    "id": 724,
+    "name": "Micro Sompraz 100mg",
+    "dosage": "Sompraz 100mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 163.02
+  },
+  {
+    "id": 725,
+    "name": "Emcure Ranitidine 20mg",
+    "dosage": "Ranitidine 20mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 16.83
+  },
+  {
+    "id": 726,
+    "name": "Alembic Aciloc 1000mg",
+    "dosage": "Aciloc 1000mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 95.92
+  },
+  {
+    "id": 727,
+    "name": "Aristo Rantac 650mg",
+    "dosage": "Rantac 650mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 61.1
+  },
+  {
+    "id": 728,
+    "name": "Wockhardt Gelusil 40mg",
+    "dosage": "Gelusil 40mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 192.38
+  },
+  {
+    "id": 729,
+    "name": "Biocon Digene 5mg",
+    "dosage": "Digene 5mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 127.82
+  },
+  {
+    "id": 730,
+    "name": "Apex Azithromycin 500mg",
+    "dosage": "Azithromycin 500mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 207.0
+  },
+  {
+    "id": 731,
+    "name": "Cipla Azithral 200mg",
+    "dosage": "Azithral 200mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 119.7
+  },
+  {
+    "id": 732,
+    "name": "Sun Azee 10mg",
+    "dosage": "Azee 10mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 113.58
+  },
+  {
+    "id": 733,
+    "name": "DrReddy Amoxicillin 250mg",
+    "dosage": "Amoxicillin 250mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 68.44
+  },
+  {
+    "id": 734,
+    "name": "Lupin Mox 100mg",
+    "dosage": "Mox 100mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 91.96
+  },
+  {
+    "id": 735,
+    "name": "Mankind Novamox 20mg",
+    "dosage": "Novamox 20mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 124.95
+  },
+  {
+    "id": 736,
+    "name": "Alkem Augmentin 1000mg",
+    "dosage": "Augmentin 1000mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 323.91
+  },
+  {
+    "id": 737,
+    "name": "Abbott Moxikind 650mg",
+    "dosage": "Moxikind 650mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 396.58
+  },
+  {
+    "id": 738,
+    "name": "Zydus Clavam 40mg",
+    "dosage": "Clavam 40mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 230.85
+  },
+  {
+    "id": 739,
+    "name": "Torrent Cefixime 5mg",
+    "dosage": "Cefixime 5mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 116.71
+  },
+  {
+    "id": 740,
+    "name": "Macleods Taxim 500mg",
+    "dosage": "Taxim 500mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 115.0
+  },
+  {
+    "id": 741,
+    "name": "Intas Zifi 200mg",
+    "dosage": "Zifi 200mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 139.65
+  },
+  {
+    "id": 742,
+    "name": "Glenmark Ciprofloxacin 10mg",
+    "dosage": "Ciprofloxacin 10mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 48.05
+  },
+  {
+    "id": 743,
+    "name": "Ipca Ciplox 250mg",
+    "dosage": "Ciplox 250mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 38.61
+  },
+  {
+    "id": 744,
+    "name": "Micro Ofloxacin 100mg",
+    "dosage": "Ofloxacin 100mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 72.35
+  },
+  {
+    "id": 745,
+    "name": "Emcure Oflox 20mg",
+    "dosage": "Oflox 20mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 73.31
+  },
+  {
+    "id": 746,
+    "name": "Alembic Oflox 1000mg",
+    "dosage": "Oflox 1000mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 390.52
+  },
+  {
+    "id": 747,
+    "name": "Aristo Doxycycline 650mg",
+    "dosage": "Doxycycline 650mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 113.85
+  },
+  {
+    "id": 748,
+    "name": "Wockhardt Doxt 40mg",
+    "dosage": "Doxt 40mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 138.51
+  },
+  {
+    "id": 749,
+    "name": "Biocon Metronidazole 5mg",
+    "dosage": "Metronidazole 5mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 14.82
+  },
+  {
+    "id": 750,
+    "name": "Apex Flagyl 500mg",
+    "dosage": "Flagyl 500mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 35.0
+  },
+  {
+    "id": 751,
+    "name": "Cipla Cefuroxime 200mg",
+    "dosage": "Cefuroxime 200mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 414.96
+  },
+  {
+    "id": 752,
+    "name": "Sun Ceftum 10mg",
+    "dosage": "Ceftum 10mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 165.17
+  },
+  {
+    "id": 753,
+    "name": "DrReddy Ibuprofen 250mg",
+    "dosage": "Ibuprofen 250mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 28.35
+  },
+  {
+    "id": 754,
+    "name": "Lupin Brufen 100mg",
+    "dosage": "Brufen 100mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 27.97
+  },
+  {
+    "id": 755,
+    "name": "Mankind Combiflam 20mg",
+    "dosage": "Combiflam 20mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 77.52
+  },
+  {
+    "id": 756,
+    "name": "Alkem Ibugesic 1000mg",
+    "dosage": "Ibugesic 1000mg (15 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 102.77
+  },
+  {
+    "id": 757,
+    "name": "Abbott Diclofenac 650mg",
+    "dosage": "Diclofenac 650mg (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 56.92
+  },
+  {
+    "id": 758,
+    "name": "Zydus Voveran 40mg",
+    "dosage": "Voveran 40mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 76.95
+  },
+  {
+    "id": 759,
+    "name": "Torrent Aceclofenac 5mg",
+    "dosage": "Aceclofenac 5mg (30g Gel)",
+    "category": "Pain & Inflammation",
+    "price": 32.42
+  },
+  {
+    "id": 760,
+    "name": "Macleods Zerodol 500mg",
+    "dosage": "Zerodol 500mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 153.4
+  },
+  {
+    "id": 761,
+    "name": "Intas Zerodol 200mg",
+    "dosage": "Zerodol 200mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 71.32
+  },
+  {
+    "id": 762,
+    "name": "Glenmark Hifenac 10mg",
+    "dosage": "Hifenac 10mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 99.18
+  },
+  {
+    "id": 763,
+    "name": "Ipca Naproxen 250mg",
+    "dosage": "Naproxen 250mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 65.98
+  },
+  {
+    "id": 764,
+    "name": "Micro Naprosyn 100mg",
+    "dosage": "Naprosyn 100mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 187.72
+  },
+  {
+    "id": 765,
+    "name": "Emcure Etoricoxib 20mg",
+    "dosage": "Etoricoxib 20mg (15 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 184.88
+  },
+  {
+    "id": 766,
+    "name": "Alembic Nucoxia 1000mg",
+    "dosage": "Nucoxia 1000mg (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 602.91
+  },
+  {
+    "id": 767,
+    "name": "Aristo Metformin 650mg",
+    "dosage": "Metformin 650mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 35.42
+  },
+  {
+    "id": 768,
+    "name": "Wockhardt Glycomet 40mg",
+    "dosage": "Glycomet 40mg (30g Gel)",
+    "category": "Diabetes",
+    "price": 42.53
+  },
+  {
+    "id": 769,
+    "name": "Biocon Glycomet 5mg",
+    "dosage": "Glycomet 5mg (100ml Syrup)",
+    "category": "Diabetes",
+    "price": 100.34
+  },
+  {
+    "id": 770,
+    "name": "Apex Glycomet 500mg",
+    "dosage": "Glycomet 500mg (10 Caps)",
+    "category": "Diabetes",
+    "price": 203.5
+  },
+  {
+    "id": 771,
+    "name": "Cipla Glimepiride 200mg",
+    "dosage": "Glimepiride 200mg (15 Tabs)",
+    "category": "Diabetes",
+    "price": 76.81
+  },
+  {
+    "id": 772,
+    "name": "Sun Amaryl 10mg",
+    "dosage": "Amaryl 10mg (10ml Drops)",
+    "category": "Diabetes",
+    "price": 75.27
+  },
+  {
+    "id": 773,
+    "name": "DrReddy Amaryl 250mg",
+    "dosage": "Amaryl 250mg (200ml Syrup)",
+    "category": "Diabetes",
+    "price": 185.96
+  },
+  {
+    "id": 774,
+    "name": "Lupin Sitagliptin 100mg",
+    "dosage": "Sitagliptin 100mg (15 Caps)",
+    "category": "Diabetes",
+    "price": 182.4
+  },
+  {
+    "id": 775,
+    "name": "Mankind Janumet 20mg",
+    "dosage": "Janumet 20mg (20 Tabs)",
+    "category": "Diabetes",
+    "price": 451.35
+  },
+  {
+    "id": 776,
+    "name": "Alkem Teneligliptin 1000mg",
+    "dosage": "Teneligliptin 1000mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 144.64
+  },
+  {
+    "id": 777,
+    "name": "Abbott Ziten 650mg",
+    "dosage": "Ziten 650mg (30g Gel)",
+    "category": "Diabetes",
+    "price": 260.91
+  },
+  {
+    "id": 778,
+    "name": "Zydus Amlodipine 40mg",
+    "dosage": "Amlodipine 40mg (100ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 40.01
+  },
+  {
+    "id": 779,
+    "name": "Torrent Amlong 5mg",
+    "dosage": "Amlong 5mg (10 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 32.6
+  },
+  {
+    "id": 780,
+    "name": "Macleods Telmisartan 500mg",
+    "dosage": "Telmisartan 500mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 105.0
+  },
+  {
+    "id": 781,
+    "name": "Intas Telma 200mg",
+    "dosage": "Telma 200mg (10ml Drops)",
+    "category": "Blood Pressure & Heart",
+    "price": 275.31
+  },
+  {
+    "id": 782,
+    "name": "Glenmark Telma 10mg",
+    "dosage": "Telma 10mg (200ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 314.55
+  },
+  {
+    "id": 783,
+    "name": "Ipca Losartan 250mg",
+    "dosage": "Losartan 250mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 52.65
+  },
+  {
+    "id": 784,
+    "name": "Micro Losar 100mg",
+    "dosage": "Losar 100mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 150.48
+  },
+  {
+    "id": 785,
+    "name": "Emcure Metoprolol 20mg",
+    "dosage": "Metoprolol 20mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 55.25
+  },
+  {
+    "id": 786,
+    "name": "Alembic Metolar 1000mg",
+    "dosage": "Metolar 1000mg (30g Gel)",
+    "category": "Blood Pressure & Heart",
+    "price": 228.38
+  },
+  {
+    "id": 787,
+    "name": "Aristo Atorvastatin 650mg",
+    "dosage": "Atorvastatin 650mg (100ml Syrup)",
+    "category": "Cholesterol",
+    "price": 123.34
+  },
+  {
+    "id": 788,
+    "name": "Wockhardt Atorva 40mg",
+    "dosage": "Atorva 40mg (10 Caps)",
+    "category": "Cholesterol",
+    "price": 78.41
+  },
+  {
+    "id": 789,
+    "name": "Biocon Atorva 5mg",
+    "dosage": "Atorva 5mg (15 Tabs)",
+    "category": "Cholesterol",
+    "price": 142.64
+  },
+  {
+    "id": 790,
+    "name": "Apex Rosuvastatin 500mg",
+    "dosage": "Rosuvastatin 500mg (10ml Drops)",
+    "category": "Cholesterol",
+    "price": 109.25
+  },
+  {
+    "id": 791,
+    "name": "Cipla Rosuvas 200mg",
+    "dosage": "Rosuvas 200mg (200ml Syrup)",
+    "category": "Cholesterol",
+    "price": 398.0
+  },
+  {
+    "id": 792,
+    "name": "Sun Ecosprin 10mg",
+    "dosage": "Ecosprin 10mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 12.0
+  },
+  {
+    "id": 793,
+    "name": "DrReddy Ecosprin 250mg",
+    "dosage": "Ecosprin 250mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 70.47
+  },
+  {
+    "id": 794,
+    "name": "Lupin Clopidogrel 100mg",
+    "dosage": "Clopidogrel 100mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 72.2
+  },
+  {
+    "id": 795,
+    "name": "Mankind Clopilet 20mg",
+    "dosage": "Clopilet 20mg (30g Gel)",
+    "category": "Blood Pressure & Heart",
+    "price": 119.0
+  },
+  {
+    "id": 796,
+    "name": "Alkem Levothyroxine 1000mg",
+    "dosage": "Levothyroxine 1000mg (100ml Syrup)",
+    "category": "Thyroid",
+    "price": 227.61
+  },
+  {
+    "id": 797,
+    "name": "Abbott Thyronorm 650mg",
+    "dosage": "Thyronorm 650mg (10 Caps)",
+    "category": "Thyroid",
+    "price": 183.68
+  },
+  {
+    "id": 798,
+    "name": "Zydus Thyronorm 40mg",
+    "dosage": "Thyronorm 40mg (15 Tabs)",
+    "category": "Thyroid",
+    "price": 175.77
+  },
+  {
+    "id": 799,
+    "name": "Torrent Thyronorm 5mg",
+    "dosage": "Thyronorm 5mg (10ml Drops)",
+    "category": "Thyroid",
+    "price": 119.3
+  },
+  {
+    "id": 800,
+    "name": "Macleods Eltroxin 500mg",
+    "dosage": "Eltroxin 500mg (200ml Syrup)",
+    "category": "Thyroid",
+    "price": 243.2
+  },
+  {
+    "id": 801,
+    "name": "Intas Vitamin 200mg",
+    "dosage": "Vitamin 200mg (15 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 52.37
+  },
+  {
+    "id": 802,
+    "name": "Glenmark Limcee 10mg",
+    "dosage": "Limcee 10mg (20 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 34.65
+  },
+  {
+    "id": 803,
+    "name": "Ipca Celin 250mg",
+    "dosage": "Celin 250mg (10 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 28.35
+  },
+  {
+    "id": 804,
+    "name": "Micro Becosules 100mg",
+    "dosage": "Becosules 100mg (30g Gel)",
+    "category": "Vitamins & Supplements",
+    "price": 52.25
+  },
+  {
+    "id": 805,
+    "name": "Emcure Neurobion 20mg",
+    "dosage": "Neurobion 20mg (100ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 46.41
+  },
+  {
+    "id": 806,
+    "name": "Alembic Shelcal 1000mg",
+    "dosage": "Shelcal 1000mg (10 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 231.12
+  },
+  {
+    "id": 807,
+    "name": "Aristo Calcimax 650mg",
+    "dosage": "Calcimax 650mg (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 380.76
+  },
+  {
+    "id": 808,
+    "name": "Wockhardt Uprise 40mg",
+    "dosage": "Uprise 40mg (10ml Drops)",
+    "category": "Vitamins & Supplements",
+    "price": 122.96
+  },
+  {
+    "id": 809,
+    "name": "Biocon Zincovit 5mg",
+    "dosage": "Zincovit 5mg (200ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 129.06
+  },
+  {
+    "id": 810,
+    "name": "Apex Revital 500mg",
+    "dosage": "Revital 500mg (15 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 172.5
+  },
+  {
+    "id": 811,
+    "name": "Cipla Supradyn 200mg",
+    "dosage": "Supradyn 200mg (20 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 104.14
+  },
+  {
+    "id": 812,
+    "name": "Sun Evion 10mg",
+    "dosage": "Evion 10mg (10 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 29.26
+  },
+  {
+    "id": 813,
+    "name": "DrReddy Ondansetron 250mg",
+    "dosage": "Ondansetron 250mg (30g Gel)",
+    "category": "Nausea & Vomiting",
+    "price": 35.44
+  },
+  {
+    "id": 814,
+    "name": "Lupin Emeset 100mg",
+    "dosage": "Emeset 100mg (100ml Syrup)",
+    "category": "Nausea & Vomiting",
+    "price": 57.3
+  },
+  {
+    "id": 815,
+    "name": "Mankind Domperidone 20mg",
+    "dosage": "Domperidone 20mg (10 Caps)",
+    "category": "Nausea & Vomiting",
+    "price": 26.18
+  },
+  {
+    "id": 816,
+    "name": "Alkem Domstal 1000mg",
+    "dosage": "Domstal 1000mg (15 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 72.47
+  },
+  {
+    "id": 817,
+    "name": "Abbott Loperamide 650mg",
+    "dosage": "Loperamide 650mg (10ml Drops)",
+    "category": "Digestive",
+    "price": 32.0
+  },
+  {
+    "id": 818,
+    "name": "Zydus Eldoper 40mg",
+    "dosage": "Eldoper 40mg (200ml Syrup)",
+    "category": "Digestive",
+    "price": 40.01
+  },
+  {
+    "id": 819,
+    "name": "Torrent ORS 5mg",
+    "dosage": "ORS 5mg (15 Caps)",
+    "category": "Hydration",
+    "price": 20.38
+  },
+  {
+    "id": 820,
+    "name": "Macleods Enterogermina 500mg",
+    "dosage": "Enterogermina 500mg (20 Tabs)",
+    "category": "Digestive",
+    "price": 477.0
+  },
+  {
+    "id": 821,
+    "name": "Intas Econorm 200mg",
+    "dosage": "Econorm 200mg (10 Tabs)",
+    "category": "Digestive",
+    "price": 54.86
+  },
+  {
+    "id": 822,
+    "name": "Glenmark Duphalac 10mg",
+    "dosage": "Duphalac 10mg (30g Gel)",
+    "category": "Digestive",
+    "price": 178.06
+  },
+  {
+    "id": 823,
+    "name": "Ipca Cremaffin 250mg",
+    "dosage": "Cremaffin 250mg (100ml Syrup)",
+    "category": "Digestive",
+    "price": 228.15
+  },
+  {
+    "id": 824,
+    "name": "Micro Meftal 100mg",
+    "dosage": "Meftal 100mg (10 Caps)",
+    "category": "Pain & Cramps",
+    "price": 43.47
+  },
+  {
+    "id": 825,
+    "name": "Emcure Cyclopam 20mg",
+    "dosage": "Cyclopam 20mg (15 Tabs)",
+    "category": "Pain & Cramps",
+    "price": 69.02
+  },
+  {
+    "id": 826,
+    "name": "Alembic Drotin 1000mg",
+    "dosage": "Drotin 1000mg (10ml Drops)",
+    "category": "Pain & Cramps",
+    "price": 218.86
+  },
+  {
+    "id": 827,
+    "name": "Aristo Sinarest 650mg",
+    "dosage": "Sinarest 650mg (200ml Syrup)",
+    "category": "Cold & Cough",
+    "price": 163.44
+  },
+  {
+    "id": 828,
+    "name": "Wockhardt Cheston 40mg",
+    "dosage": "Cheston 40mg (15 Caps)",
+    "category": "Cold & Cough",
+    "price": 70.47
+  },
+  {
+    "id": 829,
+    "name": "Biocon Wikoryl 5mg",
+    "dosage": "Wikoryl 5mg (20 Tabs)",
+    "category": "Cold & Cough",
+    "price": 61.13
+  },
+  {
+    "id": 830,
+    "name": "Apex Ascoril 500mg",
+    "dosage": "Ascoril 500mg (10 Tabs)",
+    "category": "Cold & Cough",
+    "price": 128.0
+  },
+  {
+    "id": 831,
+    "name": "Cipla Benadryl 200mg",
+    "dosage": "Benadryl 200mg (30g Gel)",
+    "category": "Cold & Cough",
+    "price": 164.59
+  },
+  {
+    "id": 832,
+    "name": "Sun Grilinctus 10mg",
+    "dosage": "Grilinctus 10mg (100ml Syrup)",
+    "category": "Cold & Cough",
+    "price": 125.13
+  },
+  {
+    "id": 833,
+    "name": "DrReddy Alex 250mg",
+    "dosage": "Alex 250mg (10 Caps)",
+    "category": "Cold & Cough",
+    "price": 100.24
+  },
+  {
+    "id": 834,
+    "name": "Lupin Otrivin 100mg",
+    "dosage": "Otrivin 100mg (15 Tabs)",
+    "category": "Cold & Cough",
+    "price": 104.27
+  },
+  {
+    "id": 835,
+    "name": "Mankind Salbutamol 20mg",
+    "dosage": "Salbutamol 20mg (10ml Drops)",
+    "category": "Respiratory",
+    "price": 15.64
+  },
+  {
+    "id": 836,
+    "name": "Alkem Asthalin 1000mg",
+    "dosage": "Asthalin 1000mg (200ml Syrup)",
+    "category": "Respiratory",
+    "price": 477.3
+  },
+  {
+    "id": 837,
+    "name": "Abbott Budecort 650mg",
+    "dosage": "Budecort 650mg (15 Caps)",
+    "category": "Respiratory",
+    "price": 654.64
+  },
+  {
+    "id": 838,
+    "name": "Zydus Foracort 40mg",
+    "dosage": "Foracort 40mg (20 Tabs)",
+    "category": "Respiratory",
+    "price": 568.62
+  },
+  {
+    "id": 839,
+    "name": "Torrent Betadine 5mg",
+    "dosage": "Betadine 5mg (10 Tabs)",
+    "category": "First Aid & Skin",
+    "price": 71.01
+  },
+  {
+    "id": 840,
+    "name": "Macleods Soframycin 500mg",
+    "dosage": "Soframycin 500mg (30g Gel)",
+    "category": "First Aid & Skin",
+    "price": 72.5
+  },
+  {
+    "id": 841,
+    "name": "Intas Neosporin 200mg",
+    "dosage": "Neosporin 200mg (100ml Syrup)",
+    "category": "First Aid & Skin",
+    "price": 110.22
+  },
+  {
+    "id": 842,
+    "name": "Glenmark Burnol 10mg",
+    "dosage": "Burnol 10mg (10 Caps)",
+    "category": "First Aid & Skin",
+    "price": 63.53
+  },
+  {
+    "id": 843,
+    "name": "Ipca Volini 250mg",
+    "dosage": "Volini 250mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 108.67
+  },
+  {
+    "id": 844,
+    "name": "Micro Moov 100mg",
+    "dosage": "Moov 100mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 109.25
+  },
+  {
+    "id": 845,
+    "name": "Emcure Candid 20mg",
+    "dosage": "Candid 20mg (200ml Syrup)",
+    "category": "First Aid & Skin",
+    "price": 234.17
+  },
+  {
+    "id": 846,
+    "name": "Alembic Fluconazole 1000mg",
+    "dosage": "Fluconazole 1000mg (15 Caps)",
+    "category": "Antifungal",
+    "price": 41.11
+  },
+  {
+    "id": 847,
+    "name": "Aristo Forcan 650mg",
+    "dosage": "Forcan 650mg (20 Tabs)",
+    "category": "Antifungal",
+    "price": 45.54
+  },
+  {
+    "id": 848,
+    "name": "Wockhardt Itraconazole 40mg",
+    "dosage": "Itraconazole 40mg (10 Tabs)",
+    "category": "Antifungal",
+    "price": 113.4
+  },
+  {
+    "id": 849,
+    "name": "Biocon Canditral 5mg",
+    "dosage": "Canditral 5mg (30g Gel)",
+    "category": "Antifungal",
+    "price": 127.36
+  },
+  {
+    "id": 850,
+    "name": "Apex Prednisolone 500mg",
+    "dosage": "Prednisolone 500mg (100ml Syrup)",
+    "category": "Steroid",
+    "price": 28.6
+  },
+  {
+    "id": 851,
+    "name": "Cipla Wysolone 200mg",
+    "dosage": "Wysolone 200mg (10 Caps)",
+    "category": "Steroid",
+    "price": 30.72
+  },
+  {
+    "id": 852,
+    "name": "Sun Deflazacort 10mg",
+    "dosage": "Deflazacort 10mg (15 Tabs)",
+    "category": "Steroid",
+    "price": 102.41
+  },
+  {
+    "id": 853,
+    "name": "DrReddy Defcort 250mg",
+    "dosage": "Defcort 250mg (10ml Drops)",
+    "category": "Steroid",
+    "price": 97.03
+  },
+  {
+    "id": 854,
+    "name": "Lupin Alprazolam 100mg",
+    "dosage": "Alprazolam 100mg (200ml Syrup)",
+    "category": "Neurology",
+    "price": 40.43
+  },
+  {
+    "id": 855,
+    "name": "Mankind Escitalopram 20mg",
+    "dosage": "Escitalopram 20mg (15 Caps)",
+    "category": "Neurology",
+    "price": 108.38
+  },
+  {
+    "id": 856,
+    "name": "Alkem Gabapentin 1000mg",
+    "dosage": "Gabapentin 1000mg (20 Tabs)",
+    "category": "Neurology",
+    "price": 397.37
+  },
+  {
+    "id": 857,
+    "name": "Abbott Pregabalin 650mg",
+    "dosage": "Pregabalin 650mg (10 Tabs)",
+    "category": "Neurology",
+    "price": 196.08
+  },
+  {
+    "id": 858,
+    "name": "Zydus Moxifloxacin 40mg",
+    "dosage": "Moxifloxacin 40mg (30g Gel)",
+    "category": "Eye Care",
+    "price": 126.56
+  },
+  {
+    "id": 859,
+    "name": "Torrent Refresh 5mg",
+    "dosage": "Refresh 5mg (100ml Syrup)",
+    "category": "Eye Care",
+    "price": 124.43
+  },
+  {
+    "id": 860,
+    "name": "Macleods Ciplox 500mg",
+    "dosage": "Ciplox 500mg (10 Caps)",
+    "category": "Eye Care",
+    "price": 26.4
+  },
+  {
+    "id": 861,
+    "name": "Glenmark Paracetamol 200mg",
+    "dosage": "Paracetamol 200mg (15 Tabs)",
+    "category": "Fever & Pain",
+    "price": 27.93
+  },
+  {
+    "id": 862,
+    "name": "Ipca Dolo 10mg",
+    "dosage": "Dolo 10mg (10ml Drops)",
+    "category": "Fever & Pain",
+    "price": 28.34
+  },
+  {
+    "id": 863,
+    "name": "Micro Crocin 250mg",
+    "dosage": "Crocin 250mg (200ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 35.91
+  },
+  {
+    "id": 864,
+    "name": "Emcure Calpol 100mg",
+    "dosage": "Calpol 100mg (15 Caps)",
+    "category": "Fever & Pain",
+    "price": 27.36
+  },
+  {
+    "id": 865,
+    "name": "Alembic Calpol 20mg",
+    "dosage": "Calpol 20mg (20 Tabs)",
+    "category": "Fever & Pain",
+    "price": 47.43
+  },
+  {
+    "id": 866,
+    "name": "Aristo Pacimol 1000mg",
+    "dosage": "Pacimol 1000mg (10 Tabs)",
+    "category": "Fever & Pain",
+    "price": 27.4
+  },
+  {
+    "id": 867,
+    "name": "Wockhardt Sumo 650mg",
+    "dosage": "Sumo 650mg (30g Gel)",
+    "category": "Fever & Pain",
+    "price": 47.44
+  },
+  {
+    "id": 868,
+    "name": "Biocon Pyrigesic 40mg",
+    "dosage": "Pyrigesic 40mg (100ml Syrup)",
+    "category": "Fever & Pain",
+    "price": 23.17
+  },
+  {
+    "id": 869,
+    "name": "Apex Cetirizine 5mg",
+    "dosage": "Cetirizine 5mg (10 Caps)",
+    "category": "Allergy",
+    "price": 13.59
+  },
+  {
+    "id": 870,
+    "name": "Cipla Cetzine 500mg",
+    "dosage": "Cetzine 500mg (15 Tabs)",
+    "category": "Allergy",
+    "price": 30.8
+  },
+  {
+    "id": 871,
+    "name": "Sun Okacet 200mg",
+    "dosage": "Okacet 200mg (10ml Drops)",
+    "category": "Allergy",
+    "price": 21.8
+  },
+  {
+    "id": 872,
+    "name": "DrReddy Alerid 10mg",
+    "dosage": "Alerid 10mg (200ml Syrup)",
+    "category": "Allergy",
+    "price": 30.72
+  },
+  {
+    "id": 873,
+    "name": "Lupin Levocetirizine 250mg",
+    "dosage": "Levocetirizine 250mg (15 Caps)",
+    "category": "Allergy",
+    "price": 35.44
+  },
+  {
+    "id": 874,
+    "name": "Mankind Levocet 100mg",
+    "dosage": "Levocet 100mg (20 Tabs)",
+    "category": "Allergy",
+    "price": 57.46
+  },
+  {
+    "id": 875,
+    "name": "Alkem Xyzal 20mg",
+    "dosage": "Xyzal 20mg (10 Tabs)",
+    "category": "Allergy",
+    "price": 63.75
+  },
+  {
+    "id": 876,
+    "name": "Abbott Allegra 1000mg",
+    "dosage": "Allegra 1000mg (30g Gel)",
+    "category": "Allergy",
+    "price": 352.08
+  },
+  {
+    "id": 877,
+    "name": "Zydus Allegra 650mg",
+    "dosage": "Allegra 650mg (100ml Syrup)",
+    "category": "Allergy",
+    "price": 370.01
+  },
+  {
+    "id": 878,
+    "name": "Torrent Montair 40mg",
+    "dosage": "Montair 40mg (10 Caps)",
+    "category": "Allergy",
+    "price": 173.75
+  },
+  {
+    "id": 879,
+    "name": "Macleods Montek 5mg",
+    "dosage": "Montek 5mg (15 Tabs)",
+    "category": "Allergy",
+    "price": 155.61
+  },
+  {
+    "id": 880,
+    "name": "Intas Monticope 500mg",
+    "dosage": "Monticope 500mg (10ml Drops)",
+    "category": "Allergy",
+    "price": 126.5
+  },
+  {
+    "id": 881,
+    "name": "Glenmark Omeprazole 200mg",
+    "dosage": "Omeprazole 200mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 123.19
+  },
+  {
+    "id": 882,
+    "name": "Ipca Omez 10mg",
+    "dosage": "Omez 10mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 71.61
+  },
+  {
+    "id": 883,
+    "name": "Micro Omez 250mg",
+    "dosage": "Omez 250mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 212.62
+  },
+  {
+    "id": 884,
+    "name": "Emcure Ocid 100mg",
+    "dosage": "Ocid 100mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 41.8
+  },
+  {
+    "id": 885,
+    "name": "Alembic Pantoprazole 20mg",
+    "dosage": "Pantoprazole 20mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 100.94
+  },
+  {
+    "id": 886,
+    "name": "Aristo Pan 1000mg",
+    "dosage": "Pan 1000mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 286.99
+  },
+  {
+    "id": 887,
+    "name": "Wockhardt Pan 650mg",
+    "dosage": "Pan 650mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 276.91
+  },
+  {
+    "id": 888,
+    "name": "Biocon Pantocid 40mg",
+    "dosage": "Pantocid 40mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 158.76
+  },
+  {
+    "id": 889,
+    "name": "Apex Pantocid 5mg",
+    "dosage": "Pantocid 5mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 149.13
+  },
+  {
+    "id": 890,
+    "name": "Cipla Rabeprazole 500mg",
+    "dosage": "Rabeprazole 500mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 142.5
+  },
+  {
+    "id": 891,
+    "name": "Sun Razo 200mg",
+    "dosage": "Razo 200mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 276.81
+  },
+  {
+    "id": 892,
+    "name": "DrReddy Rablet 10mg",
+    "dosage": "Rablet 10mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 221.76
+  },
+  {
+    "id": 893,
+    "name": "Lupin Rablet 250mg",
+    "dosage": "Rablet 250mg (10 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 131.62
+  },
+  {
+    "id": 894,
+    "name": "Mankind Esomeprazole 100mg",
+    "dosage": "Esomeprazole 100mg (30g Gel)",
+    "category": "Acidity & GERD",
+    "price": 104.5
+  },
+  {
+    "id": 895,
+    "name": "Alkem Nexpro 20mg",
+    "dosage": "Nexpro 20mg (100ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 171.28
+  },
+  {
+    "id": 896,
+    "name": "Abbott Sompraz 1000mg",
+    "dosage": "Sompraz 1000mg (10 Caps)",
+    "category": "Acidity & GERD",
+    "price": 276.33
+  },
+  {
+    "id": 897,
+    "name": "Zydus Ranitidine 650mg",
+    "dosage": "Ranitidine 650mg (15 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 31.88
+  },
+  {
+    "id": 898,
+    "name": "Torrent Aciloc 40mg",
+    "dosage": "Aciloc 40mg (10ml Drops)",
+    "category": "Acidity & GERD",
+    "price": 41.92
+  },
+  {
+    "id": 899,
+    "name": "Macleods Rantac 5mg",
+    "dosage": "Rantac 5mg (200ml Syrup)",
+    "category": "Acidity & GERD",
+    "price": 49.28
+  },
+  {
+    "id": 900,
+    "name": "Intas Gelusil 500mg",
+    "dosage": "Gelusil 500mg (15 Caps)",
+    "category": "Acidity & GERD",
+    "price": 187.5
+  },
+  {
+    "id": 901,
+    "name": "Glenmark Digene 200mg",
+    "dosage": "Digene 200mg (20 Tabs)",
+    "category": "Acidity & GERD",
+    "price": 247.78
+  },
+  {
+    "id": 902,
+    "name": "Ipca Azithromycin 10mg",
+    "dosage": "Azithromycin 10mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 88.55
+  },
+  {
+    "id": 903,
+    "name": "Micro Azithral 250mg",
+    "dosage": "Azithral 250mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 101.25
+  },
+  {
+    "id": 904,
+    "name": "Emcure Azee 100mg",
+    "dosage": "Azee 100mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 116.58
+  },
+  {
+    "id": 905,
+    "name": "Alembic Amoxicillin 20mg",
+    "dosage": "Amoxicillin 20mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 72.93
+  },
+  {
+    "id": 906,
+    "name": "Aristo Mox 1000mg",
+    "dosage": "Mox 1000mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 234.47
+  },
+  {
+    "id": 907,
+    "name": "Wockhardt Novamox 650mg",
+    "dosage": "Novamox 650mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 152.75
+  },
+  {
+    "id": 908,
+    "name": "Biocon Augmentin 40mg",
+    "dosage": "Augmentin 40mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 284.71
+  },
+  {
+    "id": 909,
+    "name": "Apex Moxikind 5mg",
+    "dosage": "Moxikind 5mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 152.83
+  },
+  {
+    "id": 910,
+    "name": "Cipla Clavam 500mg",
+    "dosage": "Clavam 500mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 342.0
+  },
+  {
+    "id": 911,
+    "name": "Sun Cefixime 200mg",
+    "dosage": "Cefixime 200mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 104.74
+  },
+  {
+    "id": 912,
+    "name": "DrReddy Taxim 10mg",
+    "dosage": "Taxim 10mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 110.69
+  },
+  {
+    "id": 913,
+    "name": "Lupin Zifi 250mg",
+    "dosage": "Zifi 250mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 98.28
+  },
+  {
+    "id": 914,
+    "name": "Mankind Ciprofloxacin 100mg",
+    "dosage": "Ciprofloxacin 100mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 40.13
+  },
+  {
+    "id": 915,
+    "name": "Alkem Ciplox 20mg",
+    "dosage": "Ciplox 20mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 61.88
+  },
+  {
+    "id": 916,
+    "name": "Abbott Ofloxacin 1000mg",
+    "dosage": "Ofloxacin 1000mg (10ml Drops)",
+    "category": "Antibiotic",
+    "price": 119.06
+  },
+  {
+    "id": 917,
+    "name": "Zydus Oflox 650mg",
+    "dosage": "Oflox 650mg (200ml Syrup)",
+    "category": "Antibiotic",
+    "price": 180.26
+  },
+  {
+    "id": 918,
+    "name": "Torrent Oflox 40mg",
+    "dosage": "Oflox 40mg (15 Caps)",
+    "category": "Antibiotic",
+    "price": 164.03
+  },
+  {
+    "id": 919,
+    "name": "Macleods Doxycycline 5mg",
+    "dosage": "Doxycycline 5mg (20 Tabs)",
+    "category": "Antibiotic",
+    "price": 66.69
+  },
+  {
+    "id": 920,
+    "name": "Intas Doxt 500mg",
+    "dosage": "Doxt 500mg (10 Tabs)",
+    "category": "Antibiotic",
+    "price": 95.0
+  },
+  {
+    "id": 921,
+    "name": "Glenmark Metronidazole 200mg",
+    "dosage": "Metronidazole 200mg (30g Gel)",
+    "category": "Antibiotic",
+    "price": 29.92
+  },
+  {
+    "id": 922,
+    "name": "Ipca Flagyl 10mg",
+    "dosage": "Flagyl 10mg (100ml Syrup)",
+    "category": "Antibiotic",
+    "price": 28.03
+  },
+  {
+    "id": 923,
+    "name": "Micro Cefuroxime 250mg",
+    "dosage": "Cefuroxime 250mg (10 Caps)",
+    "category": "Antibiotic",
+    "price": 237.6
+  },
+  {
+    "id": 924,
+    "name": "Emcure Ceftum 100mg",
+    "dosage": "Ceftum 100mg (15 Tabs)",
+    "category": "Antibiotic",
+    "price": 207.48
+  },
+  {
+    "id": 925,
+    "name": "Alembic Ibuprofen 20mg",
+    "dosage": "Ibuprofen 20mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 29.32
+  },
+  {
+    "id": 926,
+    "name": "Aristo Brufen 1000mg",
+    "dosage": "Brufen 1000mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 92.57
+  },
+  {
+    "id": 927,
+    "name": "Wockhardt Combiflam 650mg",
+    "dosage": "Combiflam 650mg (15 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 91.08
+  },
+  {
+    "id": 928,
+    "name": "Biocon Ibugesic 40mg",
+    "dosage": "Ibugesic 40mg (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 65.61
+  },
+  {
+    "id": 929,
+    "name": "Apex Diclofenac 5mg",
+    "dosage": "Diclofenac 5mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 15.44
+  },
+  {
+    "id": 930,
+    "name": "Cipla Voveran 500mg",
+    "dosage": "Voveran 500mg (30g Gel)",
+    "category": "Pain & Inflammation",
+    "price": 118.75
+  },
+  {
+    "id": 931,
+    "name": "Sun Aceclofenac 200mg",
+    "dosage": "Aceclofenac 200mg (100ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 54.46
+  },
+  {
+    "id": 932,
+    "name": "DrReddy Zerodol 10mg",
+    "dosage": "Zerodol 10mg (10 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 99.95
+  },
+  {
+    "id": 933,
+    "name": "Lupin Zerodol 250mg",
+    "dosage": "Zerodol 250mg (15 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 61.43
+  },
+  {
+    "id": 934,
+    "name": "Mankind Hifenac 100mg",
+    "dosage": "Hifenac 100mg (10ml Drops)",
+    "category": "Pain & Inflammation",
+    "price": 80.41
+  },
+  {
+    "id": 935,
+    "name": "Alkem Naproxen 20mg",
+    "dosage": "Naproxen 20mg (200ml Syrup)",
+    "category": "Pain & Inflammation",
+    "price": 137.28
+  },
+  {
+    "id": 936,
+    "name": "Abbott Naprosyn 1000mg",
+    "dosage": "Naprosyn 1000mg (15 Caps)",
+    "category": "Pain & Inflammation",
+    "price": 296.89
+  },
+  {
+    "id": 937,
+    "name": "Zydus Etoricoxib 650mg",
+    "dosage": "Etoricoxib 650mg (20 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 330.17
+  },
+  {
+    "id": 938,
+    "name": "Torrent Nucoxia 40mg",
+    "dosage": "Nucoxia 40mg (10 Tabs)",
+    "category": "Pain & Inflammation",
+    "price": 178.2
+  },
+  {
+    "id": 939,
+    "name": "Macleods Metformin 5mg",
+    "dosage": "Metformin 5mg (30g Gel)",
+    "category": "Diabetes",
+    "price": 21.61
+  },
+  {
+    "id": 940,
+    "name": "Intas Glycomet 500mg",
+    "dosage": "Glycomet 500mg (100ml Syrup)",
+    "category": "Diabetes",
+    "price": 54.6
+  },
+  {
+    "id": 941,
+    "name": "Glenmark Glycomet 200mg",
+    "dosage": "Glycomet 200mg (10 Caps)",
+    "category": "Diabetes",
+    "price": 137.16
+  },
+  {
+    "id": 942,
+    "name": "Ipca Glycomet 10mg",
+    "dosage": "Glycomet 10mg (15 Tabs)",
+    "category": "Diabetes",
+    "price": 199.43
+  },
+  {
+    "id": 943,
+    "name": "Micro Glimepiride 250mg",
+    "dosage": "Glimepiride 250mg (10ml Drops)",
+    "category": "Diabetes",
+    "price": 42.69
+  },
+  {
+    "id": 944,
+    "name": "Emcure Amaryl 100mg",
+    "dosage": "Amaryl 100mg (200ml Syrup)",
+    "category": "Diabetes",
+    "price": 122.74
+  },
+  {
+    "id": 945,
+    "name": "Alembic Amaryl 20mg",
+    "dosage": "Amaryl 20mg (15 Caps)",
+    "category": "Diabetes",
+    "price": 184.88
+  },
+  {
+    "id": 946,
+    "name": "Aristo Sitagliptin 1000mg",
+    "dosage": "Sitagliptin 1000mg (20 Tabs)",
+    "category": "Diabetes",
+    "price": 438.48
+  },
+  {
+    "id": 947,
+    "name": "Wockhardt Janumet 650mg",
+    "dosage": "Janumet 650mg (10 Tabs)",
+    "category": "Diabetes",
+    "price": 373.18
+  },
+  {
+    "id": 948,
+    "name": "Biocon Teneligliptin 40mg",
+    "dosage": "Teneligliptin 40mg (30g Gel)",
+    "category": "Diabetes",
+    "price": 96.19
+  },
+  {
+    "id": 949,
+    "name": "Apex Ziten 5mg",
+    "dosage": "Ziten 5mg (100ml Syrup)",
+    "category": "Diabetes",
+    "price": 132.45
+  },
+  {
+    "id": 950,
+    "name": "Cipla Amlodipine 500mg",
+    "dosage": "Amlodipine 500mg (10 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 41.8
+  },
+  {
+    "id": 951,
+    "name": "Sun Amlong 200mg",
+    "dosage": "Amlong 200mg (15 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 67.03
+  },
+  {
+    "id": 952,
+    "name": "DrReddy Telmisartan 10mg",
+    "dosage": "Telmisartan 10mg (10ml Drops)",
+    "category": "Blood Pressure & Heart",
+    "price": 66.41
+  },
+  {
+    "id": 953,
+    "name": "Lupin Telma 250mg",
+    "dosage": "Telma 250mg (200ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 307.8
+  },
+  {
+    "id": 954,
+    "name": "Mankind Telma 100mg",
+    "dosage": "Telma 100mg (15 Caps)",
+    "category": "Blood Pressure & Heart",
+    "price": 245.1
+  },
+  {
+    "id": 955,
+    "name": "Alkem Losartan 20mg",
+    "dosage": "Losartan 20mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 79.56
+  },
+  {
+    "id": 956,
+    "name": "Abbott Losar 1000mg",
+    "dosage": "Losar 1000mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 167.47
+  },
+  {
+    "id": 957,
+    "name": "Zydus Metoprolol 650mg",
+    "dosage": "Metoprolol 650mg (30g Gel)",
+    "category": "Blood Pressure & Heart",
+    "price": 102.78
+  },
+  {
+    "id": 958,
+    "name": "Torrent Metolar 40mg",
+    "dosage": "Metolar 40mg (100ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 126.36
+  },
+  {
+    "id": 959,
+    "name": "Macleods Atorvastatin 5mg",
+    "dosage": "Atorvastatin 5mg (10 Caps)",
+    "category": "Cholesterol",
+    "price": 50.94
+  },
+  {
+    "id": 960,
+    "name": "Intas Atorva 500mg",
+    "dosage": "Atorva 500mg (15 Tabs)",
+    "category": "Cholesterol",
+    "price": 123.2
+  },
+  {
+    "id": 961,
+    "name": "Glenmark Atorva 200mg",
+    "dosage": "Atorva 200mg (10ml Drops)",
+    "category": "Cholesterol",
+    "price": 189.28
+  },
+  {
+    "id": 962,
+    "name": "Ipca Rosuvastatin 10mg",
+    "dosage": "Rosuvastatin 10mg (200ml Syrup)",
+    "category": "Cholesterol",
+    "price": 138.99
+  },
+  {
+    "id": 963,
+    "name": "Micro Rosuvas 250mg",
+    "dosage": "Rosuvas 250mg (15 Caps)",
+    "category": "Cholesterol",
+    "price": 212.62
+  },
+  {
+    "id": 964,
+    "name": "Emcure Ecosprin 100mg",
+    "dosage": "Ecosprin 100mg (20 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 12.0
+  },
+  {
+    "id": 965,
+    "name": "Alembic Ecosprin 20mg",
+    "dosage": "Ecosprin 20mg (10 Tabs)",
+    "category": "Blood Pressure & Heart",
+    "price": 49.3
+  },
+  {
+    "id": 966,
+    "name": "Aristo Clopidogrel 1000mg",
+    "dosage": "Clopidogrel 1000mg (30g Gel)",
+    "category": "Blood Pressure & Heart",
+    "price": 180.8
+  },
+  {
+    "id": 967,
+    "name": "Wockhardt Clopilet 650mg",
+    "dosage": "Clopilet 650mg (100ml Syrup)",
+    "category": "Blood Pressure & Heart",
+    "price": 184.18
+  },
+  {
+    "id": 968,
+    "name": "Biocon Levothyroxine 40mg",
+    "dosage": "Levothyroxine 40mg (10 Caps)",
+    "category": "Thyroid",
+    "price": 102.47
+  },
+  {
+    "id": 969,
+    "name": "Apex Thyronorm 5mg",
+    "dosage": "Thyronorm 5mg (15 Tabs)",
+    "category": "Thyroid",
+    "price": 114.11
+  },
+  {
+    "id": 970,
+    "name": "Cipla Thyronorm 500mg",
+    "dosage": "Thyronorm 500mg (10ml Drops)",
+    "category": "Thyroid",
+    "price": 178.25
+  },
+  {
+    "id": 971,
+    "name": "Sun Thyronorm 200mg",
+    "dosage": "Thyronorm 200mg (200ml Syrup)",
+    "category": "Thyroid",
+    "price": 318.4
+  },
+  {
+    "id": 972,
+    "name": "DrReddy Eltroxin 10mg",
+    "dosage": "Eltroxin 10mg (15 Caps)",
+    "category": "Thyroid",
+    "price": 147.84
+  },
+  {
+    "id": 973,
+    "name": "Lupin Vitamin 250mg",
+    "dosage": "Vitamin 250mg (20 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 42.52
+  },
+  {
+    "id": 974,
+    "name": "Mankind Limcee 100mg",
+    "dosage": "Limcee 100mg (10 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 19.0
+  },
+  {
+    "id": 975,
+    "name": "Alkem Celin 20mg",
+    "dosage": "Celin 20mg (30g Gel)",
+    "category": "Vitamins & Supplements",
+    "price": 44.62
+  },
+  {
+    "id": 976,
+    "name": "Abbott Becosules 1000mg",
+    "dosage": "Becosules 1000mg (100ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 108.86
+  },
+  {
+    "id": 977,
+    "name": "Zydus Neurobion 650mg",
+    "dosage": "Neurobion 650mg (10 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 58.44
+  },
+  {
+    "id": 978,
+    "name": "Torrent Shelcal 40mg",
+    "dosage": "Shelcal 40mg (15 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 156.49
+  },
+  {
+    "id": 979,
+    "name": "Macleods Calcimax 5mg",
+    "dosage": "Calcimax 5mg (10ml Drops)",
+    "category": "Vitamins & Supplements",
+    "price": 152.68
+  },
+  {
+    "id": 980,
+    "name": "Intas Uprise 500mg",
+    "dosage": "Uprise 500mg (200ml Syrup)",
+    "category": "Vitamins & Supplements",
+    "price": 250.8
+  },
+  {
+    "id": 981,
+    "name": "Glenmark Zincovit 200mg",
+    "dosage": "Zincovit 200mg (15 Caps)",
+    "category": "Vitamins & Supplements",
+    "price": 164.59
+  },
+  {
+    "id": 982,
+    "name": "Ipca Revital 10mg",
+    "dosage": "Revital 10mg (20 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 159.39
+  },
+  {
+    "id": 983,
+    "name": "Micro Supradyn 250mg",
+    "dosage": "Supradyn 250mg (10 Tabs)",
+    "category": "Vitamins & Supplements",
+    "price": 39.15
+  },
+  {
+    "id": 984,
+    "name": "Emcure Evion 100mg",
+    "dosage": "Evion 100mg (30g Gel)",
+    "category": "Vitamins & Supplements",
+    "price": 36.1
+  },
+  {
+    "id": 985,
+    "name": "Alembic Ondansetron 20mg",
+    "dosage": "Ondansetron 20mg (100ml Syrup)",
+    "category": "Nausea & Vomiting",
+    "price": 46.41
+  },
+  {
+    "id": 986,
+    "name": "Aristo Emeset 1000mg",
+    "dosage": "Emeset 1000mg (10 Caps)",
+    "category": "Nausea & Vomiting",
+    "price": 97.14
+  },
+  {
+    "id": 987,
+    "name": "Wockhardt Domperidone 650mg",
+    "dosage": "Domperidone 650mg (15 Tabs)",
+    "category": "Nausea & Vomiting",
+    "price": 49.59
+  },
+  {
+    "id": 988,
+    "name": "Biocon Domstal 40mg",
+    "dosage": "Domstal 40mg (10ml Drops)",
+    "category": "Nausea & Vomiting",
+    "price": 31.67
+  },
+  {
+    "id": 989,
+    "name": "Apex Loperamide 5mg",
+    "dosage": "Loperamide 5mg (200ml Syrup)",
+    "category": "Digestive",
+    "price": 25.81
+  },
+  {
+    "id": 990,
+    "name": "Cipla Eldoper 500mg",
+    "dosage": "Eldoper 500mg (15 Caps)",
+    "category": "Digestive",
+    "price": 39.0
+  },
+  {
+    "id": 991,
+    "name": "Sun ORS 200mg",
+    "dosage": "ORS 200mg (20 Tabs)",
+    "category": "Hydration",
+    "price": 39.5
+  },
+  {
+    "id": 992,
+    "name": "DrReddy Enterogermina 10mg",
+    "dosage": "Enterogermina 10mg (10 Tabs)",
+    "category": "Digestive",
+    "price": 204.05
+  },
+  {
+    "id": 993,
+    "name": "Lupin Econorm 250mg",
+    "dosage": "Econorm 250mg (30g Gel)",
+    "category": "Digestive",
+    "price": 46.41
+  },
+  {
+    "id": 994,
+    "name": "Mankind Duphalac 100mg",
+    "dosage": "Duphalac 100mg (100ml Syrup)",
+    "category": "Digestive",
+    "price": 182.78
+  },
+  {
+    "id": 995,
+    "name": "Alkem Cremaffin 20mg",
+    "dosage": "Cremaffin 20mg (10 Caps)",
+    "category": "Digestive",
+    "price": 243.1
+  },
+  {
+    "id": 996,
+    "name": "Abbott Meftal 1000mg",
+    "dosage": "Meftal 1000mg (15 Tabs)",
+    "category": "Pain & Cramps",
+    "price": 110.84
+  },
+  {
+    "id": 997,
+    "name": "Zydus Cyclopam 650mg",
+    "dosage": "Cyclopam 650mg (10ml Drops)",
+    "category": "Pain & Cramps",
+    "price": 84.38
+  },
+  {
+    "id": 998,
+    "name": "Torrent Drotin 40mg",
+    "dosage": "Drotin 40mg (200ml Syrup)",
+    "category": "Pain & Cramps",
+    "price": 192.38
+  },
+  {
+    "id": 999,
+    "name": "Macleods Sinarest 5mg",
+    "dosage": "Sinarest 5mg (15 Caps)",
+    "category": "Cold & Cough",
+    "price": 62.99
+  },
+  {
+    "id": 1000,
+    "name": "Intas Cheston 500mg",
+    "dosage": "Cheston 500mg (20 Tabs)",
+    "category": "Cold & Cough",
+    "price": 104.4
+  }
+]

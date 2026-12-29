@@ -1,59 +1,42 @@
 <?php
 
-include "db.php";
-
+require_once __DIR__ . "/db.php";
 
 // =====================================================
 // GET REQUIREMENT DETAILS
 // =====================================================
 
-$blood_group = trim($_POST['blood_group'] ?? '');
-$city        = trim($_POST['city'] ?? '');
-$patient_name = trim($_POST['patient_name'] ?? '');
+$blood_group   = trim($_POST['blood_group'] ?? '');
+$city          = trim($_POST['city'] ?? '');
+$patient_name  = trim($_POST['patient_name'] ?? '');
 $hospital_name = trim($_POST['hospital_name'] ?? '');
-$units       = (int)($_POST['units'] ?? 0);
-$contact     = trim($_POST['contact'] ?? '');
-
+$units         = (int)($_POST['units'] ?? 0);
+$contact       = trim($_POST['contact'] ?? '');
 
 // =====================================================
 // PATIENT LOCATION
 // =====================================================
 
-$patient_latitude =
-    trim($_POST['latitude'] ?? '');
-
-$patient_longitude =
-    trim($_POST['longitude'] ?? '');
-
+$patient_latitude  = trim($_POST['latitude'] ?? '');
+$patient_longitude = trim($_POST['longitude'] ?? '');
 
 // =====================================================
 // VALIDATION
 // =====================================================
 
 if ($blood_group === '') {
-
     die("Blood group was not provided.");
-
 }
 
 if ($city === '') {
-
     die("City was not provided.");
-
 }
 
-
 // =====================================================
-// 3 MONTH COOLDOWN
+// 3 MONTH COOLDOWN (PostgreSQL PDO)
 // =====================================================
 
-// A donor is eligible if:
-// 1. They have never donated before
-// OR
-// 2. Their last donation was at least 3 months ago
-
-$today = date('Y-m-d');
-
+$cutoffDate = date('Y-m-d', strtotime('-3 months'));
 
 // =====================================================
 // SEARCH DONORS
@@ -76,53 +59,31 @@ $sql = "
         last_donation
     FROM donors
     WHERE
-        LOWER(TRIM(blood_group)) = LOWER(TRIM(?))
-        AND LOWER(TRIM(city)) = LOWER(TRIM(?))
+        LOWER(TRIM(blood_group)) = LOWER(TRIM(:blood_group))
+        AND LOWER(TRIM(city)) = LOWER(TRIM(:city))
         AND available = 1
         AND (
             last_donation IS NULL
-            OR last_donation = ''
-            OR last_donation <= DATE_SUB(?, INTERVAL 3 MONTH)
+            OR last_donation <= :cutoff_date
         )
     ORDER BY name ASC
 ";
 
-
-$stmt = $conn->prepare($sql);
-
-
-if (!$stmt) {
-
-    die(
-        "Database error: " .
-        htmlspecialchars($conn->error)
-    );
-
+try {
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        'blood_group' => $blood_group,
+        'city'        => $city,
+        'cutoff_date' => $cutoffDate
+    ]);
+    $donors = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $donorCount = count($donors);
+} catch (PDOException $e) {
+    error_log("Find Donors Query Error: " . $e->getMessage());
+    die("Search service currently unavailable. Please try again later.");
 }
-
-
-$stmt->bind_param(
-    "sss",
-    $blood_group,
-    $city,
-    $today
-);
-
-
-if (!$stmt->execute()) {
-
-    die(
-        "Search failed: " .
-        htmlspecialchars($stmt->error)
-    );
-
-}
-
-
-$result = $stmt->get_result();
 
 ?>
-
 
 <!DOCTYPE html>
 
@@ -434,7 +395,7 @@ echo htmlspecialchars(
 
 <?php
 
-if ($result->num_rows === 0) {
+if ($donorCount === 0) {
 
 ?>
 
@@ -493,7 +454,7 @@ else {
 ✅
 <?php
 
-echo $result->num_rows;
+echo $donorCount;
 
 ?>
 
@@ -504,7 +465,7 @@ Eligible Donor(s) Found
 
 <?php
 
-while ($row = $result->fetch_assoc()) {
+foreach ($donors as $row) {
 
 ?>
 
@@ -679,8 +640,6 @@ Never recorded
 
 }
 
-
-$stmt->close();
 
 ?>
 

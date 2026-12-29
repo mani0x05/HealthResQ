@@ -64,16 +64,12 @@ $sql = "
     ORDER BY hospital_name ASC
 ";
 
-$result = $conn->query($sql);
-
-if ($result) {
-
-    while ($row = $result->fetch_assoc()) {
-
-        $hospitals[] = $row;
-
-    }
-
+try {
+    $stmt = $pdo->query($sql);
+    $hospitals = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log("Hospital Query Error: " . $e->getMessage());
+    $hospitals = [];
 }
 
 
@@ -85,42 +81,26 @@ GET DOCTORS FOR HOSPITAL
 
 function getDoctors($conn, $hospitalId, $specialization)
 {
-
     $doctors = [];
 
     $sql = "
         SELECT *
         FROM hospital_doctors
-        WHERE hospital_id = ?
-        AND LOWER(TRIM(specialization))
-        = LOWER(TRIM(?))
+        WHERE hospital_id = :hid
+        AND LOWER(TRIM(specialization)) = LOWER(TRIM(:spec))
     ";
 
-    $stmt = $conn->prepare($sql);
-
-    if (!$stmt) {
-        return $doctors;
+    try {
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([
+            'hid'  => (int)$hospitalId,
+            'spec' => $specialization
+        ]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        error_log("getDoctors Error: " . $e->getMessage());
+        return [];
     }
-
-    $stmt->bind_param(
-        "is",
-        $hospitalId,
-        $specialization
-    );
-
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    while ($row = $result->fetch_assoc()) {
-
-        $doctors[] = $row;
-
-    }
-
-    $stmt->close();
-
-    return $doctors;
 }
 
 
@@ -132,39 +112,20 @@ GET BEDS FOR HOSPITAL
 
 function getBeds($conn, $hospitalId)
 {
-
-    $beds = [];
-
     $sql = "
         SELECT *
         FROM hospital_beds
-        WHERE hospital_id = ?
+        WHERE hospital_id = :hid
     ";
 
-    $stmt = $conn->prepare($sql);
-
-    if (!$stmt) {
-        return $beds;
+    try {
+        $stmt = $conn->prepare($sql);
+        $stmt->execute(['hid' => (int)$hospitalId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        error_log("getBeds Error: " . $e->getMessage());
+        return [];
     }
-
-    $stmt->bind_param(
-        "i",
-        $hospitalId
-    );
-
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    while ($row = $result->fetch_assoc()) {
-
-        $beds[] = $row;
-
-    }
-
-    $stmt->close();
-
-    return $beds;
 }
 
 
@@ -1459,7 +1420,7 @@ else {
 }
 
 
-$conn->close();
+// $conn is a PDO instance; closed automatically at end of request
 
 ?>
 

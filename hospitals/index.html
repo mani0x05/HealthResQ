@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Hospital Portal | HealthResQ</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Small helpers for SPA tab switching & inline actions */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+    }
+    .login-overlay.active { display: flex; }
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1565c0;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN SCREEN (matches hospital_login.php) ================= -->
+  <div id="loginOverlay" class="login-page login-overlay">
+    <div class="login-container">
+      <div class="login-icon">🏥</div>
+      <h1>Hospital Portal</h1>
+      <p class="login-subtitle">Emergency Healthcare Management System</p>
+
+      <div id="loginError" class="error-box" style="display:none;"></div>
+
+      <form id="loginForm">
+        <label>Hospital Username</label>
+        <input
+          type="text"
+          id="loginUsername"
+          placeholder="Enter username"
+          value="citycare"
+          required
+          autocomplete="username"
+        />
+
+        <label>Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter password"
+          value="password"
+          required
+          autocomplete="current-password"
+        />
+
+        <button type="submit" class="login-button">🔐 Login</button>
+      </form>
+
+      <p style="text-align:center;margin-top:18px;font-size:13px;color:#6b7280;">
+        Demo Logins (password: <strong>password</strong>):<br />
+        <strong>citycare</strong> &bull; <strong>apollo</strong> &bull; <strong>yashoda</strong>
+      </p>
+      <p style="text-align:center;margin-top:12px;">
+        <a href="../index.html" style="color:#1565c0;text-decoration:none;font-weight:bold;font-size:14px;">
+          ← Back to HealthResQ Home
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div>
+      <h2>🏥 Healthcare Hospital Portal</h2>
+      <span id="topbarSubtitle">Emergency Healthcare Management System</span>
+    </div>
+
+    <div class="top-right">
+      <span id="welcomeText">Welcome, City Care Emergency Hospital</span>
+      <a href="../index.html" class="back-btn">← Portal Home</a>
+      <button type="button" class="logout-btn" style="border:none;cursor:pointer;font-size:14px;" onclick="logoutHospital()">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= LAYOUT ================= -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="#dashboard" class="active" data-tab="dashboard" onclick="switchTab('dashboard'); return false;">
+        🏠 Dashboard
+      </a>
+      <a href="#beds" data-tab="beds" onclick="switchTab('beds'); return false;">
+        🛏️ Bed Availability
+      </a>
+      <a href="#doctors" data-tab="doctors" onclick="switchTab('doctors'); return false;">
+        👨‍⚕️ Doctors
+      </a>
+      <a href="#patients" data-tab="patients" onclick="switchTab('patients'); return false;">
+        🚑 Incoming Patients
+      </a>
+      <a href="../index.html">
+        🌐 Main Website
+      </a>
+      <a href="#logout" onclick="logoutHospital(); return false;">
+        🚪 Logout
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- ===== TAB 1: DASHBOARD (matches hospital_dashboard.php) ===== -->
+      <div id="view-dashboard" class="tab-view active">
+        <div class="page-heading">
+          <div>
+            <h1>Hospital Dashboard</h1>
+            <p class="page-description" style="margin-bottom:0;">
+              Manage your hospital's emergency resources and incoming patients.
+            </p>
+          </div>
+
+          <div class="emergency-status" id="emergencyStatusBadge">
+            <span class="status-green">● Emergency Available</span>
+          </div>
+        </div>
+
+        <div class="cards" id="dashboardCards"></div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <h2>🏥 Hospital Information</h2>
+            <div id="hospitalInfoPanel"></div>
+          </section>
+
+          <section class="panel">
+            <h2>⚡ Quick Actions</h2>
+            <a href="#beds" class="action-button" onclick="switchTab('beds'); return false;">
+              🛏️ Update Bed Availability
+            </a>
+            <a href="#doctors" class="action-button" onclick="switchTab('doctors'); return false;">
+              👨‍⚕️ Manage Doctors
+            </a>
+            <a href="#patients" class="action-button" onclick="switchTab('patients'); return false;">
+              🚑 View Incoming Patients
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <!-- ===== TAB 2: BED AVAILABILITY (matches update_availability.php) ===== -->
+      <div id="view-beds" class="tab-view">
+        <h1>Bed Availability</h1>
+        <p class="page-description">Update the current availability of hospital beds.</p>
+
+        <div id="bedMessage" class="success-box" style="display:none;"></div>
+        <div id="bedError" class="error-box" style="display:none;"></div>
+
+        <section class="panel">
+          <form id="bedsForm">
+            <h2>🛏️ General Beds</h2>
+            <div class="form-grid">
+              <div>
+                <label>Total General Beds</label>
+                <input type="number" id="general_total" min="0" required />
+              </div>
+              <div>
+                <label>Available General Beds</label>
+                <input type="number" id="general_available" min="0" required />
+              </div>
+            </div>
+
+            <h2>🏥 ICU Beds</h2>
+            <div class="form-grid">
+              <div>
+                <label>Total ICU Beds</label>
+                <input type="number" id="icu_total" min="0" required />
+              </div>
+              <div>
+                <label>Available ICU Beds</label>
+                <input type="number" id="icu_available" min="0" required />
+              </div>
+            </div>
+
+            <h2>🚨 Emergency Beds</h2>
+            <div class="form-grid">
+              <div>
+                <label>Total Emergency Beds</label>
+                <input type="number" id="emergency_total" min="0" required />
+              </div>
+              <div>
+                <label>Available Emergency Beds</label>
+                <input type="number" id="emergency_available" min="0" required />
+              </div>
+            </div>
+
+            <button type="submit" class="primary-button">💾 Save Bed Availability</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>🚨 Emergency Service</h2>
+          <form id="emergencyForm">
+            <label class="checkbox-label">
+              <input type="checkbox" id="emergency_service_toggle" />
+              Emergency Department Available
+            </label>
+            <button type="submit" class="primary-button">Update Emergency Status</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- ===== TAB 3: DOCTORS (matches doctors.php) ===== -->
+      <div id="view-doctors" class="tab-view">
+        <h1>Doctor Management</h1>
+        <p class="page-description">Add doctors and manage their current availability.</p>
+
+        <div id="doctorMessage" class="success-box" style="display:none;"></div>
+        <div id="doctorError" class="error-box" style="display:none;"></div>
+
+        <section class="panel">
+          <h2>➕ Add Doctor</h2>
+          <form id="addDoctorForm">
+            <div class="form-grid">
+              <div>
+                <label>Doctor Name</label>
+                <input type="text" id="doctor_name" placeholder="Dr. Example" required />
+              </div>
+              <div>
+                <label>Specialization</label>
+                <input type="text" id="specialization" placeholder="Cardiology" required />
+              </div>
+            </div>
+            <button type="submit" class="primary-button">Add Doctor</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>👨‍⚕️ Doctors List</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Doctor</th>
+                  <th>Specialization</th>
+                  <th>Availability</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="doctorsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== TAB 4: INCOMING PATIENTS (matches incoming_patients.php) ===== -->
+      <div id="view-patients" class="tab-view">
+        <div class="page-heading">
+          <div>
+            <h1>Incoming Patients</h1>
+            <p class="page-description" style="margin-bottom:0;">
+              Patients and ambulances sent to this hospital will appear here.
+            </p>
+          </div>
+          <button type="button" class="small-button" style="padding:10px 16px;" onclick="addDemoPatient()">
+            + Simulate Incoming Patient
+          </button>
+        </div>
+
+        <div id="patientMessage" class="success-box" style="display:none;"></div>
+
+        <section class="panel">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Emergency</th>
+                  <th>Specialization</th>
+                  <th>Ambulance</th>
+                  <th>Driver</th>
+                  <th>ETA</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast-msg"></div>
+
+  <script>
+    const STORAGE_KEY = 'healthresq_hospital_portal_multi_v1';
+
+    const DEFAULT_STATE = {
+      loggedIn: true,
+      activeUsername: 'citycare',
+      hospitals: {
+        citycare: {
+          hospital: {
+            hospital_name: 'City Care Emergency Hospital',
+            username: 'citycare',
+            password: 'password',
+            address: 'Main Road',
+            city: 'Hyderabad',
+            phone: '9876543210',
+            emergency_available: 1
+          },
+          beds: {
+            general_total: 50, general_available: 30,
+            icu_total: 10, icu_available: 5,
+            emergency_total: 10, emergency_available: 7
+          },
+          doctors: [
+            { id: 1, doctor_name: 'Dr. Rahul Sharma', specialization: 'Cardiology', available: 1 },
+            { id: 2, doctor_name: 'Dr. Priya Reddy', specialization: 'Neurology', available: 1 },
+            { id: 3, doctor_name: 'Dr. Arjun Kumar', specialization: 'General Medicine', available: 1 }
+          ],
+          patients: [
+            {
+              id: 101,
+              patient_name: 'Suresh Reddy',
+              age: 58,
+              gender: 'Male',
+              emergency_type: 'Acute Chest Pain',
+              required_specialization: 'Cardiology',
+              ambulance_number: 'TS-09-EM-1081',
+              driver_name: 'Rajesh Goud',
+              driver_phone: '+91-9876543210',
+              eta_minutes: 6,
+              status: 'Incoming'
+            }
+          ]
+        },
+        apollo: {
+          hospital: {
+            hospital_name: 'Apollo Hospitals',
+            username: 'apollo',
+            password: 'password',
+            address: 'Jubilee Hills',
+            city: 'Hyderabad',
+            phone: '9848012345',
+            emergency_available: 1
+          },
+          beds: {
+            general_total: 120, general_available: 48,
+            icu_total: 30, icu_available: 11,
+            emergency_total: 20, emergency_available: 9
+          },
+          doctors: [
+            { id: 1, doctor_name: 'Dr. Ramesh Nair', specialization: 'Cardiology', available: 1 },
+            { id: 2, doctor_name: 'Dr. Kavitha Rao', specialization: 'Emergency Medicine', available: 1 },
+            { id: 3, doctor_name: 'Dr. Vikram Joshi', specialization: 'Orthopedics', available: 0 }
+          ],
+          patients: [
+            {
+              id: 201,
+              patient_name: 'Lakshmi Devi',
+              age: 62,
+              gender: 'Female',
+              emergency_type: 'Stroke Symptoms',
+              required_specialization: 'Neurology',
+              ambulance_number: 'TS-09-EM-1092',
+              driver_name: 'Srinivas Rao',
+              driver_phone: '+91-9848099887',
+              eta_minutes: 8,
+              status: 'Incoming'
+            }
+          ]
+        },
+        yashoda: {
+          hospital: {
+            hospital_name: 'Yashoda Hospitals',
+            username: 'yashoda',
+            password: 'password',
+            address: 'Somajiguda',
+            city: 'Hyderabad',
+            phone: '9849054321',
+            emergency_available: 1
+          },
+          beds: {
+            general_total: 90, general_available: 36,
+            icu_total: 24, icu_available: 8,
+            emergency_total: 16, emergency_available: 6
+          },
+          doctors: [
+            { id: 1, doctor_name: 'Dr. Meena Kumari', specialization: 'Neurology', available: 1 },
+            { id: 2, doctor_name: 'Dr. Sanjay Verma', specialization: 'Pulmonology', available: 1 },
+            { id: 3, doctor_name: 'Dr. Deepa Reddy', specialization: 'General Medicine', available: 1 }
+          ],
+          patients: [
+            {
+              id: 301,
+              patient_name: 'Raghavendra Rao',
+              age: 45,
+              gender: 'Male',
+              emergency_type: 'Road Traffic Trauma',
+              required_specialization: 'Orthopedics',
+              ambulance_number: 'TS-09-EM-1055',
+              driver_name: 'Prakash Naik',
+              driver_phone: '+91-9849011223',
+              eta_minutes: 10,
+              status: 'Incoming'
+            }
+          ]
+        }
+      }
+    };
+
+    let rootState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_STATE);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rootState));
+    }
+
+    function current() {
+      return rootState.hospitals[rootState.activeUsername] || rootState.hospitals.citycare;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2500);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.sidebar a[data-tab]').forEach(a => {
+        a.classList.toggle('active', a.dataset.tab === tab);
+      });
+      document.querySelectorAll('.tab-view').forEach(v => {
+        v.classList.toggle('active', v.id === `view-${tab}`);
+      });
+
+      const subMap = {
+        dashboard: 'Emergency Healthcare Management System',
+        beds: 'Bed & Emergency Management',
+        doctors: 'Doctor Management',
+        patients: 'Incoming Ambulance & Patient Requests'
+      };
+      document.getElementById('topbarSubtitle').textContent = subMap[tab] || subMap.dashboard;
+    }
+
+    function logoutHospital() {
+      rootState.loggedIn = false;
+      saveState();
+      renderAll();
+    }
+
+    /* Login Handler */
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassword').value;
+      const errBox = document.getElementById('loginError');
+      const record = rootState.hospitals[user];
+
+      if (record && record.hospital.password === pass) {
+        errBox.style.display = 'none';
+        rootState.activeUsername = user;
+        rootState.loggedIn = true;
+        saveState();
+        renderAll();
+        switchTab('dashboard');
+        showToast(`Logged in as ${record.hospital.hospital_name}.`);
+      } else {
+        errBox.textContent = 'Invalid username or password.';
+        errBox.style.display = 'block';
+      }
+    });
+
+    /* Bed Availability Handler */
+    document.getElementById('bedsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const state = current();
+      const msgBox = document.getElementById('bedMessage');
+      const errBox = document.getElementById('bedError');
+      msgBox.style.display = 'none';
+      errBox.style.display = 'none';
+
+      const general_total = Math.max(0, Number(document.getElementById('general_total').value));
+      const general_available = Math.max(0, Number(document.getElementById('general_available').value));
+      const icu_total = Math.max(0, Number(document.getElementById('icu_total').value));
+      const icu_available = Math.max(0, Number(document.getElementById('icu_available').value));
+      const emergency_total = Math.max(0, Number(document.getElementById('emergency_total').value));
+      const emergency_available = Math.max(0, Number(document.getElementById('emergency_available').value));
+
+      if (
+        general_available > general_total ||
+        icu_available > icu_total ||
+        emergency_available > emergency_total
+      ) {
+        errBox.textContent = 'Available beds cannot be greater than total beds.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      state.beds = {
+        general_total,
+        general_available,
+        icu_total,
+        icu_available,
+        emergency_total,
+        emergency_available
+      };
+      saveState();
+      renderAll();
+      msgBox.textContent = 'Bed availability updated successfully.';
+      msgBox.style.display = 'block';
+      showToast('Bed availability saved!');
+    });
+
+    /* Emergency Service Toggle */
+    document.getElementById('emergencyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const state = current();
+      state.hospital.emergency_available = document.getElementById('emergency_service_toggle').checked ? 1 : 0;
+      saveState();
+      renderAll();
+      const msgBox = document.getElementById('bedMessage');
+      msgBox.textContent = 'Emergency service status updated.';
+      msgBox.style.display = 'block';
+      showToast('Emergency status updated!');
+    });
+
+    /* Add Doctor */
+    document.getElementById('addDoctorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const state = current();
+      const name = document.getElementById('doctor_name').value.trim();
+      const spec = document.getElementById('specialization').value.trim();
+      const msgBox = document.getElementById('doctorMessage');
+      const errBox = document.getElementById('doctorError');
+      msgBox.style.display = 'none';
+      errBox.style.display = 'none';
+
+      if (!name || !spec) {
+        errBox.textContent = 'Please enter doctor name and specialization.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      state.doctors.push({ id: Date.now(), doctor_name: name, specialization: spec, available: 1 });
+      document.getElementById('addDoctorForm').reset();
+      saveState();
+      renderAll();
+      msgBox.textContent = 'Doctor added successfully.';
+      msgBox.style.display = 'block';
+    });
+
+    function toggleDoctor(id) {
+      const state = current();
+      const d = state.doctors.find(x => x.id === id);
+      if (d) {
+        d.available = d.available ? 0 : 1;
+        saveState();
+        renderAll();
+        const msgBox = document.getElementById('doctorMessage');
+        msgBox.textContent = 'Doctor availability updated.';
+        msgBox.style.display = 'block';
+      }
+    }
+
+    function deleteDoctor(id) {
+      if (!confirm('Remove this doctor?')) return;
+      const state = current();
+      state.doctors = state.doctors.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      const msgBox = document.getElementById('doctorMessage');
+      msgBox.textContent = 'Doctor removed.';
+      msgBox.style.display = 'block';
+    }
+
+    function updatePatientStatus(id, status) {
+      const state = current();
+      const p = state.patients.find(x => x.id === id);
+      if (p) {
+        p.status = status;
+        saveState();
+        renderAll();
+        const msgBox = document.getElementById('patientMessage');
+        msgBox.textContent = 'Patient status updated.';
+        msgBox.style.display = 'block';
+      }
+    }
+
+    function addDemoPatient() {
+      const state = current();
+      const samples = [
+        {
+          patient_name: 'Anitha Rao',
+          age: 34,
+          gender: 'Female',
+          emergency_type: 'Road Traffic Trauma',
+          required_specialization: 'Neurology',
+          ambulance_number: 'TS-09-EM-1044',
+          driver_name: 'Kiran Kumar',
+          driver_phone: '+91-9848011223',
+          eta_minutes: 9
+        },
+        {
+          patient_name: 'Karthik Varma',
+          age: 27,
+          gender: 'Male',
+          emergency_type: 'Asthma Distress',
+          required_specialization: 'General Medicine',
+          ambulance_number: 'TS-09-EM-1022',
+          driver_name: 'Mahesh Babu',
+          driver_phone: '+91-9848044556',
+          eta_minutes: 12
+        }
+      ];
+      const pick = samples[Math.floor(Math.random() * samples.length)];
+      state.patients.unshift({ id: Date.now(), ...pick, status: 'Incoming' });
+      saveState();
+      renderAll();
+      showToast(`Incoming alert: ${pick.patient_name}`);
+    }
+
+    function renderAll() {
+      const state = current();
+      document.getElementById('loginOverlay').classList.toggle('active', !rootState.loggedIn);
+      document.getElementById('welcomeText').textContent = `Welcome, ${state.hospital.hospital_name}`;
+
+      const emBadge = document.getElementById('emergencyStatusBadge');
+      emBadge.innerHTML = state.hospital.emergency_available
+        ? '<span class="status-green">● Emergency Available</span>'
+        : '<span class="status-red">● Emergency Unavailable</span>';
+
+      const b = state.beds;
+      const docTotal = state.doctors.length;
+      const docAvail = state.doctors.filter(d => d.available).length;
+      const incomingCount = state.patients.filter(p => p.status === 'Incoming').length;
+
+      document.getElementById('dashboardCards').innerHTML = `
+        <div class="dashboard-card">
+          <div class="card-icon">🛏️</div>
+          <h3>General Beds</h3>
+          <strong>${b.general_available}</strong>
+          <p>Available / ${b.general_total} Total</p>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-icon">🏥</div>
+          <h3>ICU Beds</h3>
+          <strong>${b.icu_available}</strong>
+          <p>Available / ${b.icu_total} Total</p>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-icon">🚨</div>
+          <h3>Emergency Beds</h3>
+          <strong>${b.emergency_available}</strong>
+          <p>Available / ${b.emergency_total} Total</p>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-icon">👨‍⚕️</div>
+          <h3>Doctors Available</h3>
+          <strong>${docAvail}</strong>
+          <p>Available / ${docTotal} Total</p>
+        </div>
+        <div class="dashboard-card">
+          <div class="card-icon">🚑</div>
+          <h3>Incoming Patients</h3>
+          <strong>${incomingCount}</strong>
+          <p>Currently Incoming</p>
+        </div>
+      `;
+
+      document.getElementById('hospitalInfoPanel').innerHTML = `
+        <div class="info-row"><span>Hospital Name</span><strong>${state.hospital.hospital_name}</strong></div>
+        <div class="info-row"><span>Address</span><strong>${state.hospital.address}</strong></div>
+        <div class="info-row"><span>City</span><strong>${state.hospital.city}</strong></div>
+        <div class="info-row"><span>Phone</span><strong>${state.hospital.phone}</strong></div>
+        <div class="info-row"><span>Emergency</span><strong>${state.hospital.emergency_available ? 'Available' : 'Unavailable'}</strong></div>
+      `;
+
+      document.getElementById('general_total').value = b.general_total;
+      document.getElementById('general_available').value = b.general_available;
+      document.getElementById('icu_total').value = b.icu_total;
+      document.getElementById('icu_available').value = b.icu_available;
+      document.getElementById('emergency_total').value = b.emergency_total;
+      document.getElementById('emergency_available').value = b.emergency_available;
+      document.getElementById('emergency_service_toggle').checked = Boolean(state.hospital.emergency_available);
+
+      const docBody = document.getElementById('doctorsTableBody');
+      docBody.innerHTML = state.doctors.length
+        ? state.doctors.map(d => `
+            <tr>
+              <td>${d.doctor_name}</td>
+              <td>${d.specialization}</td>
+              <td>${d.available ? '<span class="status-green">Available</span>' : '<span class="status-red">Unavailable</span>'}</td>
+              <td>
+                <div class="inline-form">
+                  <button type="button" class="small-button" onclick="toggleDoctor(${d.id})">Toggle</button>
+                  <button type="button" class="delete-button" onclick="deleteDoctor(${d.id})">Delete</button>
+                </div>
+              </td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4">No doctors added yet.</td></tr>';
+
+      const patBody = document.getElementById('patientsTableBody');
+      patBody.innerHTML = state.patients.length
+        ? state.patients.map(p => {
+            const statusHtml = p.status === 'Incoming'
+              ? '<span class="status-orange">Incoming</span>'
+              : p.status === 'Arrived'
+                ? '<span class="status-green">Arrived</span>'
+                : '<span class="status-red">Cancelled</span>';
+
+            const actionHtml = p.status === 'Incoming'
+              ? `<div class="inline-form">
+                   <button type="button" class="small-button" onclick="updatePatientStatus(${p.id}, 'Arrived')">Arrived</button>
+                   <button type="button" class="delete-button" onclick="updatePatientStatus(${p.id}, 'Cancelled')">Cancel</button>
+                 </div>`
+              : 'Completed';
+
+            return `
+              <tr>
+                <td>
+                  <strong>${p.patient_name}</strong><br />
+                  Age: ${p.age}<br />
+                  ${p.gender}
+                </td>
+                <td>${p.emergency_type || '-'}</td>
+                <td>${p.required_specialization || '-'}</td>
+                <td>${p.ambulance_number || '-'}</td>
+                <td>${p.driver_name || '-'}<br />${p.driver_phone || ''}</td>
+                <td>${p.eta_minutes !== null ? `${p.eta_minutes} min` : '-'}</td>
+                <td>${statusHtml}</td>
+                <td>${actionHtml}</td>
+              </tr>
+            `;
+          }).join('')
+        : '<tr><td colspan="8">🚑 No incoming patients currently.</td></tr>';
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

@@ -2,14 +2,13 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Driver Registration | Ambulance Service</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase-config.js"></script>
 
 <style>
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -145,7 +144,6 @@ select {
 }
 
 @media(max-width:700px) {
-
     .form-grid {
         grid-template-columns: 1fr;
     }
@@ -167,483 +165,215 @@ select {
         padding: 25px;
     }
 }
-
 </style>
-
 </head>
 
 <body>
 
 <div class="container">
+    <h1>🚑 Driver Registration</h1>
+    <p class="subtitle">Create your ambulance driver account</p>
 
-<h1>🚑 Driver Registration</h1>
+    <form id="registerForm">
+        <div class="form-grid">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="full_name" placeholder="Enter your full name" required>
+            </div>
 
-<p class="subtitle">
-Create your ambulance driver account
-</p>
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10" required>
+            </div>
 
-<form id="registerForm">
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Create password" minlength="6" required>
+            </div>
 
-<div class="form-grid">
+            <div class="input-group full">
+                <label>Ambulance Number</label>
+                <div class="vehicle-row">
+                    <input type="text" id="ambulance_number" placeholder="Example: TS09AB1001" autocomplete="off" required>
+                    <button type="button" id="verifyVehicleBtn">Verify Ambulance</button>
+                </div>
+                <p id="vehicleVerificationMessage"></p>
+            </div>
 
-<div class="input-group">
+            <div class="input-group">
+                <label>Ambulance Type</label>
+                <select id="ambulance_type" required>
+                    <option value="">Select ambulance type</option>
+                    <option value="Basic Life Support">Basic Life Support</option>
+                    <option value="Advanced Life Support">Advanced Life Support</option>
+                    <option value="ICU Ambulance">ICU Ambulance</option>
+                </select>
+            </div>
 
-<label>Full Name</label>
+            <div class="input-group">
+                <label>Driving Experience</label>
+                <input type="number" id="experience_years" min="0" max="50" placeholder="Years" required>
+            </div>
+        </div>
 
-<input
-type="text"
-id="full_name"
-placeholder="Enter your full name"
-required>
+        <button type="submit" id="registerBtn" disabled>Register & Continue →</button>
+        <p id="message"></p>
+    </form>
 
+    <div class="login">
+        Already registered? <a href="login.html">Driver Login</a>
+    </div>
 </div>
-
-
-<div class="input-group">
-
-<label>Mobile Number</label>
-
-<input
-type="tel"
-id="phone"
-placeholder="10-digit mobile number"
-maxlength="10"
-required>
-
-</div>
-
-
-<div class="input-group">
-
-<label>Password</label>
-
-<input
-type="password"
-id="password"
-placeholder="Create password"
-minlength="6"
-required>
-
-</div>
-
-
-<div class="input-group full">
-
-<label>Ambulance Number</label>
-
-<div class="vehicle-row">
-
-<input
-type="text"
-id="ambulance_number"
-placeholder="Example: TS09AB1001"
-autocomplete="off"
-required>
-
-<button
-type="button"
-id="verifyVehicleBtn">
-
-Verify Ambulance
-
-</button>
-
-</div>
-
-<p id="vehicleVerificationMessage"></p>
-
-</div>
-
-
-<div class="input-group">
-
-<label>Ambulance Type</label>
-
-<select id="ambulance_type" required>
-
-<option value="">
-Select ambulance type
-</option>
-
-<option value="Basic Life Support">
-Basic Life Support
-</option>
-
-<option value="Advanced Life Support">
-Advanced Life Support
-</option>
-
-<option value="ICU Ambulance">
-ICU Ambulance
-</option>
-
-</select>
-
-</div>
-
-
-<div class="input-group">
-
-<label>Driving Experience</label>
-
-<input
-type="number"
-id="experience_years"
-min="0"
-max="50"
-placeholder="Years"
-required>
-
-</div>
-
-</div>
-
-
-<button
-type="submit"
-id="registerBtn"
-disabled>
-
-Register & Continue →
-
-</button>
-
-<p id="message"></p>
-
-</form>
-
-
-<div class="login">
-
-Already registered?
-<a href="login.html">Driver Login</a>
-
-</div>
-
-</div>
-
 
 <script>
-
 let ambulanceVerified = false;
 
-
-const ambulanceInput =
-document.getElementById("ambulance_number");
-
-const verifyBtn =
-document.getElementById("verifyVehicleBtn");
-
-const verificationMessage =
-document.getElementById("vehicleVerificationMessage");
-
-const registerBtn =
-document.getElementById("registerBtn");
-
+const ambulanceInput = document.getElementById("ambulance_number");
+const verifyBtn = document.getElementById("verifyVehicleBtn");
+const verificationMessage = document.getElementById("vehicleVerificationMessage");
+const registerBtn = document.getElementById("registerBtn");
 
 /* Reset verification if number changes */
-
-ambulanceInput.addEventListener("input", function() {
-
+ambulanceInput.addEventListener("input", function () {
     ambulanceVerified = false;
-
     registerBtn.disabled = true;
-
     verificationMessage.innerText = "";
-
 });
 
-
-/* VERIFY AMBULANCE */
-
-verifyBtn.addEventListener("click", async function() {
-
-    const ambulanceNumber =
-        ambulanceInput.value.trim().toUpperCase();
+/* VERIFY AMBULANCE (Supabase) */
+verifyBtn.addEventListener("click", async function () {
+    const ambulanceNumber = ambulanceInput.value.trim().toUpperCase();
 
     if (ambulanceNumber === "") {
-
-        verificationMessage.innerText =
-            "Please enter ambulance number.";
-
+        verificationMessage.innerText = "Please enter ambulance number.";
         verificationMessage.style.color = "red";
+        return;
+    }
 
+    // 1. Check demo range: TS09AB1001 to TS09AB1020
+    const match = ambulanceNumber.match(/^TS09AB(\d{4})$/);
+    const num = match ? parseInt(match[1], 10) : 0;
+
+    if (!match || num < 1001 || num > 1020) {
+        ambulanceVerified = false;
+        registerBtn.disabled = true;
+        verificationMessage.innerText = "❌ This number not found in Emergency vehicles.";
+        verificationMessage.style.color = "red";
+        return;
+    }
+
+    if (!window.supabaseClient) {
+        verificationMessage.innerText = "❌ Supabase client not loaded.";
+        verificationMessage.style.color = "red";
         return;
     }
 
     verifyBtn.disabled = true;
-
     verifyBtn.innerText = "Verifying...";
-
-    verificationMessage.innerText =
-        "Checking vehicle...";
-
+    verificationMessage.innerText = "Checking vehicle...";
     verificationMessage.style.color = "orange";
-
     ambulanceVerified = false;
-
     registerBtn.disabled = true;
 
-
     try {
+        // 2. Check if already registered in Supabase
+        const { data, error } = await window.supabaseClient
+            .from("ambulance_drivers")
+            .select("id")
+            .eq("ambulance_number", ambulanceNumber);
 
-        const formData = new FormData();
-
-        formData.append(
-            "ambulance_number",
-            ambulanceNumber
-        );
-
-
-        const response = await fetch(
-            "verify_ambulance.php",
-            {
-                method: "POST",
-                body: formData
-            }
-        );
-
-
-        const result =
-            await response.json();
-
-
-        console.log(
-            "Verification result:",
-            result
-        );
-
-
-        if (
-            result.success &&
-            result.verified
-        ) {
-
+        if (error) {
+            console.error("Verification error:", error);
+            verificationMessage.innerText = "❌ " + error.message;
+            verificationMessage.style.color = "red";
+        } else if (data && data.length > 0) {
+            verificationMessage.innerText = "❌ This ambulance number is already registered.";
+            verificationMessage.style.color = "red";
+        } else {
             ambulanceVerified = true;
-
             registerBtn.disabled = false;
-
             verificationMessage.innerHTML =
-                "✅ Ambulance verified successfully." +
-                "<br>Type: " +
-                result.vehicle_type +
-                "<br>Emergency Service: YES" +
-                "<br>Status: ACTIVE";
-
-            verificationMessage.style.color =
-                "green";
-
+                "✅ Ambulance verified successfully.<br>Emergency Service: YES<br>Status: ACTIVE";
+            verificationMessage.style.color = "green";
         }
-
-        else {
-
-            ambulanceVerified = false;
-
-            registerBtn.disabled = true;
-
-            verificationMessage.innerText =
-                "❌ " +
-                result.message;
-
-            verificationMessage.style.color =
-                "red";
-        }
-
-
-    }
-
-    catch(error) {
-
+    } catch (error) {
         console.error(error);
-
-        ambulanceVerified = false;
-
-        registerBtn.disabled = true;
-
-        verificationMessage.innerText =
-            "❌ Unable to connect to verification server.";
-
-        verificationMessage.style.color =
-            "red";
+        verificationMessage.innerText = "❌ Unable to connect to Supabase.";
+        verificationMessage.style.color = "red";
     }
-
 
     verifyBtn.disabled = false;
-
-    verifyBtn.innerText =
-        "Verify Ambulance";
-
+    verifyBtn.innerText = "Verify Ambulance";
 });
-
-
-/* REGISTRATION */
-
-document
-.getElementById("registerForm")
-.addEventListener("submit", async function(e) {
-
+/* REGISTRATION (Supabase) */
+document.getElementById("registerForm").addEventListener("submit", async function (e) {
     e.preventDefault();
 
-    const message =
-        document.getElementById("message");
-
+    const message = document.getElementById("message");
 
     if (!ambulanceVerified) {
-
-        message.innerText =
-            "Please verify your ambulance first.";
-
+        message.innerText = "Please verify your ambulance first.";
         message.style.color = "red";
-
         return;
     }
 
-
-    const phone =
-        document.getElementById("phone")
-        .value.trim();
-
+    const phone = document.getElementById("phone").value.trim();
 
     if (!/^[6-9][0-9]{9}$/.test(phone)) {
-
-        message.innerText =
-            "Enter a valid 10-digit Indian mobile number.";
-
+        message.innerText = "Enter a valid 10-digit Indian mobile number.";
         message.style.color = "red";
-
         return;
     }
 
-
-    const data = {
-
-        full_name:
-            document.getElementById("full_name")
-            .value.trim(),
-
+    const payload = {
+        full_name: document.getElementById("full_name").value.trim(),
         phone: phone,
-
-
-        password:
-            document.getElementById("password")
-            .value,
-
-        ambulance_number:
-            ambulanceInput.value
-            .trim()
-            .toUpperCase(),
-
-        ambulance_type:
-            document.getElementById("ambulance_type")
-            .value,
-
-        experience_years:
-            document.getElementById("experience_years")
-            .value
-
+        password_hash: document.getElementById("password").value,
+        ambulance_number: ambulanceInput.value.trim().toUpperCase(),
+        ambulance_type: document.getElementById("ambulance_type").value,
+        experience_years: parseInt(document.getElementById("experience_years").value, 10) || 0,
+        status: "offline",
+        verification_status: "verified"
     };
 
-
     registerBtn.disabled = true;
-
-    registerBtn.innerText =
-        "Creating Account...";
-
+    registerBtn.innerText = "Creating Account...";
 
     try {
+        const { data: inserted, error } = await window.supabaseClient
+            .from("ambulance_drivers")
+            .insert([payload])
+            .select("id")
+            .single();
 
-        const response =
-            await fetch(
-                "driver_register.php",
-                {
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    body:
-                        JSON.stringify(data)
-                }
-            );
-
-
-        const result =
-            await response.json();
-
-
-        if (result.success) {
-
-            localStorage.setItem(
-                "driver_phone",
-                phone
-            );
-
-            if (result.driver_id) {
-
-                localStorage.setItem(
-                    "driver_id",
-                    result.driver_id
-                );
+        if (error) {
+            console.error("Registration error:", error);
+            message.innerText = error.message || "Registration failed.";
+            message.style.color = "red";
+        } else {
+            localStorage.setItem("driver_phone", phone);
+            if (inserted && inserted.id) {
+                localStorage.setItem("driver_id", inserted.id);
             }
+            localStorage.setItem("registration_success", "true");
 
-            localStorage.setItem(
-                "registration_success",
-                "true"
-            );
-
-
-            message.innerText =
-                "Registration successful! Redirecting...";
-
+            message.innerText = "Registration successful! Redirecting...";
             message.style.color = "green";
 
-
-            setTimeout(function() {
-
-                window.location.href =
-                    "registration_success.html";
-
+            setTimeout(function () {
+                window.location.href = "registration_success.html";
             }, 700);
-
         }
-
-        else {
-
-            message.innerText =
-                result.message ||
-                "Registration failed.";
-
-            message.style.color = "red";
-
-        }
-
-
-    }
-
-    catch(error) {
-
+    } catch (error) {
         console.error(error);
-
-        message.innerText =
-            "Unable to connect to server.";
-
+        message.innerText = "Unable to connect to Supabase.";
         message.style.color = "red";
-
     }
 
-
-    registerBtn.disabled =
-        !ambulanceVerified;
-
-    registerBtn.innerText =
-        "Register & Continue →";
-
+    registerBtn.disabled = !ambulanceVerified;
+    registerBtn.innerText = "Register & Continue →";
 });
-
 </script>
 
 </body>
-
 </html>

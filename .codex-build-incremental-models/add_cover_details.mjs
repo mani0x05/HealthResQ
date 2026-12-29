@@ -1,0 +1,11 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { FileBlob, PresentationFile } from "@oai/artifact-tool";
+const workspace="C:/xampp/htdocs/HEALTHCARE", skill="C:/Users/oppo/.codex/plugins/cache/openai-primary-runtime/presentations/26.1025.11240/skills/presentations", python="C:/Users/oppo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe";
+const source=path.join(workspace,"deliverables","incremental_process_models_software_engineering.pptx"), finalPath=path.join(workspace,"deliverables","incremental_process_models_software_engineering_with_details.pptx"), candidatePath=path.join(workspace,".codex-build-incremental-models","details-candidate.pptx");
+const deck=await PresentationFile.importPptx(await FileBlob.load(source)); const slide=deck.slides.items[0];
+const d=slide.shapes.add({geometry:"textbox",position:{left:76,top:450,width:580,height:88},fill:"none",line:{style:"solid",fill:"none",width:0}});
+d.text="Name: B. Suraj\nRoll No: 25H51A6771\nSection: CSD-B"; d.text.style={fontFamily:"Aptos",fontSize:17,color:"#1A365D",bold:true};
+const check=await deck.inspect({select:"$.slides[0].elements[?(@.text == 'Name: B. Suraj\\nRoll No: 25H51A6771\\nSection: CSD-B')]",include:["id","text","position"]}); if(check.recordCount!==1) throw new Error("Could not verify cover details.");
+const {finalizePresentation}=await import(pathToFileURL(path.join(skill,"container_tools","artifact_tool_utils.mjs")).href); await fs.mkdir(path.join(workspace,".codex-finalizer"),{recursive:true}); await (await PresentationFile.exportPptx(deck)).save(candidatePath); await finalizePresentation({explicitTotalSlideCount:10,requiredNativeTableOwnerSlides:[],workspaceDir:workspace,candidatePath,finalPath,pythonExecutable:python,integrityValidatorPath:path.join(skill,"container_tools","inspect_presentation_package_integrity.py"),layoutValidatorPath:path.join(skill,"container_tools","inspect_presentation_layout_geometry.py"),layoutArgs:["--expected-slide-size-emu","12192000,6858000","--validate-bullet-geometry","--validate-heading-fit"],fontPolicy:{basis:"design",families:["Aptos"]},verifyArtifactToolImport:true,receiptPath:path.join(workspace,".codex-finalizer","incremental-models-with-details.validation.json")});

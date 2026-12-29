@@ -15,6 +15,8 @@ href="../style.css">
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
 
 
 <style>
@@ -458,24 +460,10 @@ document.addEventListener(
     "DOMContentLoaded",
     function(){
 
-        /*
-         * IMPORTANT:
-         * Remove old booking status.
-         * This prevents old accepted bookings
-         * from showing popup when page opens.
-         */
-
-  
-
-        /*
-         * Load selected driver
-         */
-
         const selectedDriver =
             localStorage.getItem(
                 "selected_driver_id"
             );
-
 
         if(!selectedDriver){
 
@@ -485,22 +473,15 @@ document.addEventListener(
 
         }
 
-
-        /*
-         * Load saved GPS location
-         */
-
         const savedLat =
             localStorage.getItem(
                 "user_latitude"
             );
 
-
         const savedLng =
             localStorage.getItem(
                 "user_longitude"
             );
-
 
         if(
             savedLat &&
@@ -510,23 +491,16 @@ document.addEventListener(
             pickupLatitude =
                 parseFloat(savedLat);
 
-
             pickupLongitude =
                 parseFloat(savedLng);
-
 
             document.getElementById(
                 "location"
             ).value =
-
                 "Current Location (" +
-
                 pickupLatitude.toFixed(5) +
-
                 ", " +
-
                 pickupLongitude.toFixed(5) +
-
                 ")";
 
         }
@@ -542,7 +516,6 @@ document.addEventListener(
 
 function getLocation(){
 
-
     if(!navigator.geolocation){
 
         alert(
@@ -553,58 +526,40 @@ function getLocation(){
 
     }
 
-
     navigator.geolocation.getCurrentPosition(
 
         function(position){
 
-
             pickupLatitude =
                 position.coords.latitude;
-
 
             pickupLongitude =
                 position.coords.longitude;
 
-
             document.getElementById(
                 "location"
             ).value =
-
                 "Current Location (" +
-
                 pickupLatitude.toFixed(5) +
-
                 ", " +
-
                 pickupLongitude.toFixed(5) +
-
                 ")";
-
-
-            /*
-             * Save location
-             */
 
             localStorage.setItem(
                 "user_latitude",
                 pickupLatitude
             );
 
-
             localStorage.setItem(
                 "user_longitude",
                 pickupLongitude
             );
 
-
         },
-
 
         function(error){
 
             console.log(error);
-
 
             alert(
                 "Unable to access location. Please enable GPS."
@@ -612,15 +567,10 @@ function getLocation(){
 
         },
 
-
         {
-
             enableHighAccuracy:true,
-
             timeout:10000,
-
             maximumAge:0
-
         }
 
     );
@@ -630,672 +580,193 @@ function getLocation(){
 
 
 /* ==================================================
-   CHECK DRIVER ACCEPTANCE
+   CHECK DRIVER ACCEPTANCE (SUPABASE)
 ================================================== */
 
-function checkBookingStatus(){
+async function checkBookingStatus() {
+    const bookingId = localStorage.getItem("booking_id");
+    if (!bookingId) return;
 
+    const { data, error } = await window.supabaseClient
+        .from("ambulance_bookings")
+        .select("id, status, driver_id")
+        .eq("id", parseInt(bookingId, 10))
+        .single();
 
-    const bookingId =
-        localStorage.getItem(
-            "booking_id"
-        );
-
-
-    /*
-     * If there is no NEW booking,
-     * don't check anything.
-     */
-
-    if(!bookingId){
-
+    if (error || !data) {
+        console.error("Status check error:", error);
         return;
-
     }
 
+    if (data.status === "accepted" && data.driver_id) {
+        document.getElementById("rideStatus").innerHTML = "✅ Driver Accepted Your Ride";
 
-    fetch(
+        const { data: driver } = await window.supabaseClient
+            .from("ambulance_drivers")
+            .select("full_name, phone, ambulance_number, ambulance_type")
+            .eq("id", data.driver_id)
+            .single();
 
-        "http://localhost/Healthcare%20Drivers/get_booking_status.php?booking_id="
-        + bookingId
+        if (driver) {
+            document.getElementById("driverName").innerText = driver.full_name;
+            document.getElementById("driverPhone").innerText = driver.phone;
+            document.getElementById("driverPhone").href = "tel:" + driver.phone;
+            document.getElementById("ambulanceNumber").innerText = driver.ambulance_number;
+            document.getElementById("ambulanceType").innerText = driver.ambulance_type;
+            document.getElementById("driverDetails").style.display = "block";
 
-    )
+            clearInterval(bookingStatusInterval);
 
+            const savedBooking = JSON.parse(localStorage.getItem("ambulanceBooking") || "{}");
+            savedBooking.status = "accepted";
+            savedBooking.driver = {
+                name: driver.full_name,
+                phone: driver.phone,
+                ambulance_number: driver.ambulance_number,
+                ambulance_type: driver.ambulance_type
+            };
+            localStorage.setItem("ambulanceBooking", JSON.stringify(savedBooking));
 
-    .then(
-        response => response.json()
-    )
-
-
-    .then(
-        data => {
-
-
-            console.log(
-                "Booking Status:",
-                data
+            alert(
+                "🚑 Driver accepted your ride!\n\n" +
+                "Driver: " + driver.full_name +
+                "\nAmbulance: " + driver.ambulance_number
             );
-
-
-            if(!data.success){
-
-                return;
-
-            }
-
-
-
-            /* ========================================
-               DRIVER ACCEPTED
-            ======================================== */
-
-            if(
-                data.status === "accepted"
-            ){
-
-
-                document.getElementById(
-                    "rideStatus"
-                ).innerHTML =
-
-                    "✅ Driver Accepted Your Ride";
-
-
-
-                const driver =
-                    data.driver;
-
-
-
-                if(driver){
-
-
-                    document.getElementById(
-                        "driverName"
-                    ).innerText =
-
-                        driver.name;
-
-
-
-                    document.getElementById(
-                        "driverPhone"
-                    ).innerText =
-
-                        driver.phone;
-
-
-
-                    document.getElementById(
-                        "driverPhone"
-                    ).href =
-
-                        "tel:" +
-                        driver.phone;
-
-
-
-                    document.getElementById(
-                        "ambulanceNumber"
-                    ).innerText =
-
-                        driver.ambulance_number;
-
-
-
-                    document.getElementById(
-                        "ambulanceType"
-                    ).innerText =
-
-                        driver.ambulance_type;
-
-
-
-                    document.getElementById(
-                        "driverDetails"
-                    ).style.display =
-
-                        "block";
-
-
-
-                    /*
-                     * STOP POLLING
-                     */
-
-                    clearInterval(
-                        bookingStatusInterval
-                    );
-
-
-
-                    /*
-                     * SHOW POPUP ONLY NOW
-                     */
-
-                    alert(
-
-                        "🚑 Driver accepted your ride!\n\n" +
-
-                        "Driver: " +
-
-                        driver.name +
-
-                        "\nAmbulance: " +
-
-                        driver.ambulance_number
-
-                    );
-
-                }
-
-            }
-
         }
-
-    )
-
-
-    .catch(
-        error => {
-
-            console.error(
-                "Status check error:",
-                error
-            );
-
-        }
-    );
-
+    }
 }
-
-const savedBooking = JSON.parse(
-    localStorage.getItem("ambulanceBooking") || "{}"
-);
-
-savedBooking.status = "accepted";
-
-savedBooking.driver = {
-    name: data.driver.name,
-    phone: data.driver.phone,
-    ambulance_number: data.driver.ambulance_number,
-    ambulance_type: data.driver.ambulance_type
-};
-
-localStorage.setItem(
-    "ambulanceBooking",
-    JSON.stringify(savedBooking)
-);
-
 
 
 
 /* ==================================================
-   BOOK AMBULANCE
+   BOOK AMBULANCE (SUPABASE)
 ================================================== */
 
 async function bookAmbulance(){
-
-
-    /* ========================================
-       GET VALUES
-    ======================================== */
-
 
     const emergency =
         document.getElementById(
             "emergencyType"
         ).value;
 
-
     const location =
         document.getElementById(
             "location"
         ).value.trim();
-
 
     const phone =
         document.getElementById(
             "phone"
         ).value.trim();
 
-
     const driverId =
         localStorage.getItem(
             "selected_driver_id"
         );
 
-
-
-    /* ========================================
-       VALIDATION
-    ======================================== */
-
-
     if(!driverId){
-
-        alert(
-            "Please select an ambulance first."
-        );
-
+        alert("Please select an ambulance first.");
         return;
-
     }
-
-
 
     if(!phone){
-
-        alert(
-            "Please enter contact number."
-        );
-
+        alert("Please enter contact number.");
         return;
-
     }
 
-
-
-    if(
-        !/^[6-9][0-9]{9}$/.test(phone)
-    ){
-
-        alert(
-            "Please enter a valid 10-digit Indian mobile number."
-        );
-
+    if(!/^[6-9][0-9]{9}$/.test(phone)){
+        alert("Please enter a valid 10-digit Indian mobile number.");
         return;
-
     }
-
-
 
     if(!location){
-
-        alert(
-            "Please enter pickup location."
-        );
-
+        alert("Please enter pickup location.");
         return;
-
     }
 
-
-
-    if(
-        pickupLatitude === null ||
-        pickupLongitude === null
-    ){
-
-        alert(
-            "Please click the location button and allow GPS access."
-        );
-
+    if(pickupLatitude === null || pickupLongitude === null){
+        alert("Please click the location button and allow GPS access.");
         return;
-
     }
 
-
-
-    /* ========================================
-       BUTTON LOADING
-    ======================================== */
-
-
-    const button =
-        document.querySelector(
-            ".book-btn"
-        );
-
-
+    const button = document.querySelector(".book-btn");
     button.disabled = true;
+    button.innerText = "🚑 SENDING REQUEST...";
 
+    try {
+        const bookingCode = "AMB" + Date.now();
 
-    button.innerText =
-        "🚑 SENDING REQUEST...";
-
-
-
-    /* ========================================
-       SEND BOOKING
-    ======================================== */
-
-    try{
-
-
-        const response =
-
-            await fetch(
-
-                "http://localhost/Healthcare%20Drivers/create_booking.php",
-
+        const { data: created, error } = await window.supabaseClient
+            .from("ambulance_bookings")
+            .insert([
                 {
-
-                    method:"POST",
-
-
-                    headers:{
-
-                        "Content-Type":
-                            "application/json"
-
-                    },
-
-
-                    body:JSON.stringify({
-
-                        /*
-                         * Automatic value.
-                         * No patient-name field required.
-                         */
-
-                        patient_name:
-                            "Emergency Patient",
-
-
-                        patient_phone:
-                            phone,
-
-
-                        emergency_type:
-                            emergency,
-
-
-                        pickup_address:
-                            location,
-
-
-                        pickup_latitude:
-                            pickupLatitude,
-
-
-                        pickup_longitude:
-                            pickupLongitude,
-
-
-                        /*
-                         * No hospital required.
-                         */
-
-                        hospital_name:
-                            "",
-
-
-                        hospital_latitude:
-                            null,
-
-
-                        hospital_longitude:
-                            null,
-
-
-                        driver_id:
-                            parseInt(driverId)
-
-                    })
-
+                    booking_code: bookingCode,
+                    patient_name: "Emergency Patient",
+                    patient_phone: phone,
+                    emergency_type: emergency,
+                    pickup_address: location,
+                    pickup_latitude: pickupLatitude,
+                    pickup_longitude: pickupLongitude,
+                    driver_id: parseInt(driverId, 10),
+                    status: "searching"
                 }
-
-            );
-
-
-
-        const result =
-            await response.json();
-
-
-
-        console.log(
-            "Booking Response:",
-            result
-        );
-
-
-
-        /* ========================================
-           BOOKING SUCCESS
-        ======================================== */
-
-
-        if(result.success){
-
-
-            /*
-             * SHOW BOOKING RESULT
-             */
-
-            document.getElementById(
-                "bookingId"
-            ).innerText =
-
-                result.booking_code;
-
-
-
-            document.getElementById(
-                "showEmergency"
-            ).innerText =
-
-                emergency;
-
-
-
-            document.getElementById(
-                "showLocation"
-            ).innerText =
-
-                location;
-
-
-
-            document.getElementById(
-                "rideStatus"
-            ).innerText =
-
-                "Searching for nearby ambulance...";
-
-
-
-            document.getElementById(
-                "result"
-            ).style.display =
-
-                "block";
-
-
-
-            /*
-             * Create booking object
-             */
-
-            const booking = {
-
-
-                booking_id:
-                    result.booking_id,
-
-
-                booking_code:
-                    result.booking_code,
-
-
-                driver_id:
-                    driverId,
-
-
-                emergency:
-                    emergency,
-
-
-                location:
-                    location,
-
-
-                latitude:
-                    pickupLatitude,
-
-
-                longitude:
-                    pickupLongitude,
-
-
-                phone:
-                    phone,
-
-
-                status:
-                    "searching"
-
-            };
-
-
-
-            localStorage.setItem(
-
-                "ambulanceBooking",
-
-                JSON.stringify(booking)
-
-            );
-
-
-
-            /*
-             * SAVE NEW BOOKING ID
-             */
-
-            localStorage.setItem(
-
-                "booking_id",
-
-                result.booking_id
-
-            );
-
-
-
-            localStorage.setItem(
-
-                "booking_code",
-
-                result.booking_code
-
-            );
-
-
-
-            /*
-             * ==================================
-             * START STATUS CHECKING
-             * ONLY AFTER BOOKING SUCCESS
-             * ==================================
-             */
-
-            clearInterval(
-                bookingStatusInterval
-            );
-
-
-            /*
-             * Check once immediately
-             */
-
-            checkBookingStatus();
-
-
-
-            /*
-             * Then check every 3 seconds
-             */
-
-            bookingStatusInterval =
-
-                setInterval(
-
-                    checkBookingStatus,
-
-                    3000
-
-                );
-
-
-
-            /*
-             * BUTTON
-             */
-
-            button.innerText =
-                "✅ REQUEST SENT";
-
-
-            button.disabled =
-                true;
-
-
-
-            /*
-             * BOOKING SUCCESS MESSAGE
-             */
-
-            alert(
-                "🚑 Ambulance request sent successfully!"
-            );
-
+            ])
+            .select()
+            .single();
+
+        if (error) {
+            console.error(error);
+            alert(error.message || "Unable to book ambulance.");
+            button.disabled = false;
+            button.innerText = "🚑 REQUEST AMBULANCE";
+            return;
         }
 
+        await window.supabaseClient
+            .from("ambulance_booking_requests")
+            .insert([
+                {
+                    booking_id: created.id,
+                    driver_id: parseInt(driverId, 10),
+                    request_status: "sent"
+                }
+            ]);
 
-        /* ========================================
-           BOOKING FAILED
-        ======================================== */
+        document.getElementById("bookingId").innerText = created.booking_code;
+        document.getElementById("showEmergency").innerText = emergency;
+        document.getElementById("showLocation").innerText = location;
+        document.getElementById("rideStatus").innerText = "Searching for nearby ambulance...";
+        document.getElementById("result").style.display = "block";
 
-        else{
+        const booking = {
+            booking_id: created.id,
+            booking_code: created.booking_code,
+            driver_id: driverId,
+            emergency: emergency,
+            location: location,
+            latitude: pickupLatitude,
+            longitude: pickupLongitude,
+            phone: phone,
+            status: "searching"
+        };
 
+        localStorage.setItem("ambulanceBooking", JSON.stringify(booking));
+        localStorage.setItem("booking_id", created.id);
+        localStorage.setItem("booking_code", created.booking_code);
 
-            alert(
+        clearInterval(bookingStatusInterval);
+        checkBookingStatus();
+        bookingStatusInterval = setInterval(checkBookingStatus, 3000);
 
-                result.message ||
+        button.innerText = "✅ REQUEST SENT";
+        button.disabled = true;
+        alert("🚑 Ambulance request sent successfully!");
 
-                "Unable to book ambulance."
-
-            );
-
-
-            button.disabled =
-                false;
-
-
-            button.innerText =
-                "🚑 REQUEST AMBULANCE";
-
-        }
-
-    }
-
-
-    /* ========================================
-       SERVER ERROR
-    ======================================== */
-
-    catch(error){
-
-
-        console.error(
-            error
-        );
-
-
-        alert(
-            "Unable to connect to ambulance server."
-        );
-
-
-        button.disabled =
-            false;
-
-
-        button.innerText =
-            "🚑 REQUEST AMBULANCE";
-
+    } catch (error) {
+        console.error(error);
+        alert("Unable to connect to ambulance server.");
+        button.disabled = false;
+        button.innerText = "🚑 REQUEST AMBULANCE";
     }
 
 }

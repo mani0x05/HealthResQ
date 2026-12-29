@@ -8,6 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Blood Donor Registration</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
 
 <style>
 
@@ -117,8 +119,6 @@ button:hover {
 
 
 <form
-    action="register_donor.php"
-    method="POST"
     id="donorForm"
 >
 
@@ -570,27 +570,62 @@ window.addEventListener(
 
 /* Check location before submission */
 
-donorForm.addEventListener(
-    "submit",
-    function(event) {
+donorForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-        if (
-            donorLatInput.value === "" ||
-            donorLngInput.value === ""
-        ) {
-
-            event.preventDefault();
-
-            alert(
-                "Please allow location access first."
-            );
-
-            getDonorLocation();
-
-        }
-
+    if (donorLatInput.value === "" || donorLngInput.value === "") {
+        alert("Please allow location access first.");
+        getDonorLocation();
+        return;
     }
-);
+
+    const submitBtn = donorForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Registering...";
+
+    const getSelectedText = (id) => {
+        const el = document.getElementById(id);
+        return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : "";
+    };
+
+    const { error } = await window.supabaseClient
+        .from("donors")
+        .insert([
+            {
+                name: donorForm.name.value.trim(),
+                age: parseInt(donorForm.age.value, 10) || null,
+                gender: donorForm.gender.value,
+                blood_group: donorForm.blood_group.value,
+                phone: donorForm.phone.value.trim(),
+                email: donorForm.email.value.trim() || null,
+                country: getSelectedText("country") || null,
+                state: getSelectedText("state") || null,
+                district: getSelectedText("district") || null,
+                city: donorForm.city.value.trim(),
+                mandal: getSelectedText("mandal") || null,
+                village: getSelectedText("village") || null,
+                pin_code: donorForm.pin_code.value.trim() || null,
+                weight: donorForm.weight.value ? parseFloat(donorForm.weight.value) : null,
+                last_donation: donorForm.last_donation.value || null,
+                medical_conditions: donorForm.medical_conditions.value.trim() || null,
+                available: donorForm.available.value === "Yes" ? 1 : 0,
+                emergency_contact: donorForm.emergency_contact.checked ? 1 : 0,
+                latitude: parseFloat(donorLatInput.value),
+                longitude: parseFloat(donorLngInput.value)
+            }
+        ]);
+
+    if (error) {
+        console.error("Donor insert error:", error);
+        alert("Registration failed: " + error.message);
+        submitBtn.disabled = false;
+        submitBtn.innerText = "🩸 Register as Blood Donor";
+        return;
+    }
+
+    alert("✅ Registered as a blood donor successfully!");
+    window.location.href = "registration_success.html";
+});
 
 
 /* =====================================================

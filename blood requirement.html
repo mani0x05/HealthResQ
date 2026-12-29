@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blood Requirement</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
 </head>
 
 <body>
@@ -20,7 +21,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
     <div class="card form-card">
 
-        <form action="find_donors.php" method="POST">
+        <form id="requirementForm">
 
             <label>Patient Name</label>
             <input type="text" name="patient_name"
@@ -69,6 +70,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
         </form>
 
+        <div id="donorResults" style="margin-top: 25px;"></div>
+
         <br>
 
         <a href="blood.html">← Back to Blood Services</a>
@@ -80,6 +83,77 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 <footer>
     © 2026 Emergency Healthcare Assistance
 </footer>
+
+<script>
+document.getElementById("requirementForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const bloodGroup   = this.blood_group.value.trim();
+    const city         = this.city.value.trim();
+    const patientName  = this.patient_name.value.trim();
+    const hospitalName = this.hospital_name.value.trim();
+    const units        = this.units.value;
+    const resultsDiv   = document.getElementById("donorResults");
+
+    // 3-month cooldown (same logic as your find_donors.php)
+    const cutoff = new Date();
+    cutoff.setMonth(cutoff.getMonth() - 3);
+    const cutoffDate = cutoff.toISOString().split("T")[0];
+
+    resultsDiv.innerHTML = "<p>Searching for eligible donors...</p>";
+
+    const { data: donors, error } = await window.supabaseClient
+        .from("donors")
+        .select("id, name, age, gender, blood_group, phone, email, city, state, available, latitude, longitude, last_donation")
+        .ilike("blood_group", bloodGroup)
+        .ilike("city", city)
+        .eq("available", 1)
+        .or(`last_donation.is.null,last_donation.lte.${cutoffDate}`)
+        .order("name", { ascending: true });
+
+    if (error) {
+        console.error(error);
+        resultsDiv.innerHTML = "<p style='color:#c1121f;'>Search service unavailable. Please try again later.</p>";
+        return;
+    }
+
+    if (!donors || donors.length === 0) {
+        resultsDiv.innerHTML = `
+            <div class="card">
+                <h2>❌ No Available Donors Found</h2>
+                <p>No eligible donor found for <strong>${bloodGroup}</strong> in <strong>${city}</strong>.</p>
+                <p>Donors who donated within the last 3 months are automatically excluded.</p>
+            </div>`;
+        return;
+    }
+
+    let html = `
+        <div class="card" style="margin-bottom:15px;">
+            <h3>Blood Requirement</h3>
+            <p><strong>Patient:</strong> ${patientName} | <strong>Hospital:</strong> ${hospitalName} | <strong>Units:</strong> ${units}</p>
+        </div>
+        <h2>✅ ${donors.length} Eligible Donor(s) Found</h2>
+    `;
+
+    donors.forEach((row) => {
+        html += `
+            <div class="card" style="margin-top:15px; padding:20px; background:#fff; border-radius:12px;">
+                <h3 style="color:#c1121f; margin-top:0;">🩸 ${row.name}</h3>
+                <p><strong>Blood Group:</strong> ${row.blood_group}</p>
+                <p><strong>Age:</strong> ${row.age ?? "N/A"} | <strong>Gender:</strong> ${row.gender ?? "N/A"}</p>
+                <p><strong>City:</strong> ${row.city}</p>
+                <p><strong>Phone:</strong> ${row.phone}</p>
+                <p><strong>Last Donation:</strong> ${row.last_donation || "Never recorded"}</p>
+                <a href="tel:${row.phone}" style="display:inline-block; margin-top:10px; padding:10px 18px; background:#c1121f; color:#fff; border-radius:7px; text-decoration:none;">
+                    📞 Call Donor
+                </a>
+            </div>
+        `;
+    });
+
+    resultsDiv.innerHTML = html;
+});
+</script>
 
 </body>
 </html>
