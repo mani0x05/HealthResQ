@@ -61,10 +61,6 @@
         <span>Pharmacy & Drugs</span>
       </button>
 
-      <button class="nav-tab" data-tab="tracking">
-        <i class="fa-solid fa-map-location-dot"></i>
-        <span>Live GPS Tracking</span>
-      </button>
 
       <button class="nav-tab" data-tab="prescription">
         <i class="fa-solid fa-file-prescription"></i>
@@ -130,30 +126,6 @@
       </div>
     </section>
 
-    <!-- ================= TAB 2: LIVE TRACKING ================= -->
-    <section id="view-tracking" class="tab-view">
-      <div class="card-panel" style="position:relative;padding:0;overflow:hidden;">
-        <!-- Dynamic ETA countdown pill -->
-        <div id="etaPill" class="eta-pill">
-          <i class="fa-solid fa-route"></i>
-          <span id="etaPillText">ETA: ~5 MINS</span>
-        </div>
-
-        <!-- Leaflet Map Container -->
-        <div id="trackingMap"></div>
-      </div>
-      
-      <div style="display:flex;justify-content:space-between;align-items:center;background:#ffffff;padding:16px 24px;border-radius:var(--radius-md);border:1px solid var(--border);flex-wrap:wrap;gap:12px;">
-        <div style="display:flex;gap:20px;font-size:0.9rem;flex-wrap:wrap;">
-          <div><i class="fa-solid fa-circle" style="color:var(--primary);font-size:0.6rem;"></i> <strong>Vehicle:</strong> TS-09-EM-1081</div>
-          <div><i class="fa-solid fa-location-arrow" style="color:var(--secondary);font-size:0.8rem;"></i> <strong>Speed:</strong> 48 km/h</div>
-          <div><i class="fa-solid fa-signal" style="color:var(--success);font-size:0.8rem;"></i> <strong>Telemetry:</strong> Live GPS Active</div>
-        </div>
-        <button class="btn-outline" onclick="window.TrackingModule.playArrivalChime()">
-          <i class="fa-solid fa-volume-high"></i> Test Arrival Chime
-        </button>
-      </div>
-    </section>
 
     <!-- ================= TAB 3: PRESCRIPTION OCR ================= -->
     <section id="view-prescription" class="tab-view">
@@ -231,10 +203,6 @@
               <span>Grand Total:</span>
               <span id="cartGrandTotal" style="color:var(--primary);">₹0.00</span>
             </div>
-
-            <button id="btnPrescriptionCheckout" class="btn-primary" style="width:100%;padding:14px;">
-              <i class="fa-solid fa-truck-fast"></i> Place Prescription Order
-            </button>
           </div>
         </div>
 
@@ -258,11 +226,10 @@
           </p>
 
           <!-- Camera Stream Box with Laser Line -->
-          <div class="camera-viewport-wrap">
-            <video id="cameraVideo" autoplay playsinline muted></video>
-            <div class="scanner-laser-line"></div>
+          <div class="camera-viewport-wrap" style="position:relative; width:100%; min-height:260px; background:#000; border-radius:10px; overflow:hidden;">
+          <video id="cameraVideo" autoplay playsinline muted style="width:100%; height:100%; min-height:260px; object-fit:cover; display:block;"></video>
+          <div class="scanner-laser-line"></div>
           </div>
-
           <!-- Controls -->
           <div style="display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap;">
             <button id="btnCaptureDrug" class="btn-primary" style="padding:14px 28px;font-size:1rem;">
@@ -325,10 +292,22 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="app.js"></script>
-  <script src="modules/tracking.js"></script>
   <script src="modules/medicines.js"></script>
   <script src="modules/prescription.js"></script>
   <script src="modules/camera.js"></script>
+  <script src="modules/camera.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Show the Pharmacy & Drugs section immediately
+      const defaultSection = document.getElementById('pharmacy-drugs') || document.getElementById('pharmacySection');
+      if (defaultSection) defaultSection.style.display = 'block';
+
+      // If your page uses tab buttons, automatically click the default tab
+      const defaultTabBtn = document.querySelector('[data-tab="pharmacy-drugs"], #pharmacyDrugsTab');
+      if (defaultTabBtn) defaultTabBtn.click();
+    });
+  </script>
 
 </body>
 </html>
