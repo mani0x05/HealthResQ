@@ -1737,6 +1737,70 @@
         .healthcare-services .card {
             border-color: #fecdd3 !important;
         }
+        .app-download-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px;
+}
+
+.app-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 26px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.app-download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.32);
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+.app-download-btn:active {
+  transform: translateY(0);
+}
+
+.android-icon {
+  width: 28px;
+  height: 28px;
+  color: #3ddc84;
+  flex-shrink: 0;
+}
+
+.btn-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.btn-text small {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.btn-text strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.btn-arrow {
+  margin-left: 6px;
+  font-size: 1.1rem;
+  color: #3ddc84;
+  font-weight: 700;
+}
 
     </style>
 </head>
@@ -3786,5 +3850,18 @@ ${escapeHtml(doc.contentPreview || 'Clinical Document Attached: ' + doc.fileName
             initUserSession();
         });
     </script>
+<!-- Classic Download Android App Section -->
+<div class="app-download-wrap">
+  <a href="downloads/healthcare-app.apk" download="HealthResQ.apk" class="app-download-btn">
+    <svg class="android-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+    </svg>
+    <span class="btn-text">
+      <small>GET IT FOR ANDROID</small>
+      <strong>Download App</strong>
+    </span>
+    <span class="btn-arrow">↓</span>
+  </a>
+</div>
 </body>
 </html>
